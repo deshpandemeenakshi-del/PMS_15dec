@@ -51,8 +51,15 @@ const GoalSetting = () => {
   };
 
   const handleRejectGoal = (goalId) => {
-    updateGoal(goalId, { reviewer1Status: 'Rejected', status: 'Rejected' });
-    toast({ title: 'Success', description: 'Goal rejected' });
+    const reason = prompt('Please provide a reason for rejection:');
+    if (reason) {
+      updateGoal(goalId, { 
+        reviewer1Status: 'Rejected', 
+        status: 'Rejected',
+        rejectionReason: reason 
+      });
+      toast({ title: 'Success', description: 'Goal rejected' });
+    }
   };
 
   return (
