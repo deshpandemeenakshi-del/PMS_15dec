@@ -1,53 +1,41 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import React from "react";
+import "./App.css";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AppProvider } from "./context/AppContext";
+import Header from "./components/Header";
+import Navigation from "./components/Navigation";
+import Dashboard from "./pages/Dashboard";
+import Employees from "./pages/Employees";
+import GoalSetting from "./pages/GoalSetting";
+import Reviews from "./pages/Reviews";
+import Reports from "./pages/Reports";
+import Reminders from "./pages/Reminders";
+import AuditLog from "./pages/AuditLog";
+import { Toaster } from "./components/ui/toaster";
 
 function App() {
   return (
-    <div className="App">
+    <AppProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <div className="min-h-screen bg-gray-50">
+          <Header />
+          <Navigation />
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <Routes>
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/employees" element={<Employees />} />
+              <Route path="/goal-setting" element={<GoalSetting />} />
+              <Route path="/reviews" element={<Reviews />} />
+              <Route path="/reports" element={<Reports />} />
+              <Route path="/reminders" element={<Reminders />} />
+              <Route path="/audit" element={<AuditLog />} />
+            </Routes>
+          </main>
+          <Toaster />
+        </div>
       </BrowserRouter>
-    </div>
+    </AppProvider>
   );
 }
 
