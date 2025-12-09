@@ -340,12 +340,25 @@ const MyGoals = () => {
                           <Input
                             type="number"
                             min="0"
-                            max="100"
+                            max={kra.weightage || 100}
                             placeholder="Weightage %"
                             value={kpi.weightage}
                             onChange={(e) => {
+                              const value = parseFloat(e.target.value) || 0;
+                              const kraWeightage = parseFloat(kra.weightage) || 0;
+                              
+                              // Prevent KPI from exceeding its KRA weightage
+                              if (value > kraWeightage) {
+                                toast({ 
+                                  title: 'Invalid Weightage', 
+                                  description: `KPI weightage cannot exceed KRA weightage (${kraWeightage}%)`,
+                                  variant: 'destructive'
+                                });
+                                return;
+                              }
+                              
                               const newKras = [...kras];
-                              newKras[kraIndex].kpis[kpiIndex].weightage = parseFloat(e.target.value) || 0;
+                              newKras[kraIndex].kpis[kpiIndex].weightage = value;
                               setKras(newKras);
                             }}
                           />
