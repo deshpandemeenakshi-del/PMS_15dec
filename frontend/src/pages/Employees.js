@@ -1,0 +1,163 @@
+import React, { useState } from 'react';
+import { useApp } from '../context/AppContext';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import { Label } from '../components/ui/label';
+import { Plus, Download, Upload, Edit, Trash2 } from 'lucide-react';
+import * as XLSX from 'xlsx';
+import { toast } from '../hooks/use-toast';
+
+const Employees = () => {
+  const { employees, addEmployee, updateEmployee, deleteEmployee } = useApp();
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [formData, setFormData] = useState({});
+
+  const handleInputChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleAddEmployee = () => {
+    addEmployee(formData);
+    setFormData({});
+    setIsAddDialogOpen(false);
+    toast({ title: 'Success', description: 'Employee added successfully' });
+  };
+
+  const handleExport = () => {
+    const ws = XLSX.utils.json_to_sheet(employees);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Employees');
+    XLSX.writeFile(wb, 'employees.xlsx');
+    toast({ title: 'Success', description: 'Employees exported successfully' });
+  };
+
+  const handleImport = (e) => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      const bstr = evt.target.result;
+      const wb = XLSX.read(bstr, { type: 'binary' });
+      const wsname = wb.SheetNames[0];
+      const ws = wb.Sheets[wsname];
+      const data = XLSX.utils.sheet_to_json(ws);
+      data.forEach(emp => addEmployee(emp));
+      toast({ title: 'Success', description: `Imported ${data.length} employees` });
+    };
+    reader.readAsBinaryString(file);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h2 className="text-3xl font-bold text-gray-900">Employee Management</h2>
+        <div className="flex gap-2">
+          <input
+            type="file"
+            id="import"
+            className="hidden"
+            accept=".xlsx,.csv"
+            onChange={handleImport}
+          />
+          <Button variant="outline" onClick={() => document.getElementById('import').click()}>
+            <Upload className="h-4 w-4 mr-2" />
+            Import
+          </Button>
+          <Button variant="outline" onClick={handleExport}>
+            <Download className="h-4 w-4 mr-2" />
+            Export
+          </Button>
+          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+            <DialogTrigger asChild>
+              <Button>
+                <Plus className="h-4 w-4 mr-2" />
+                Add Employee
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Add New Employee</DialogTitle>
+              </DialogHeader>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>Employee Code</Label>
+                  <Input name="employeeCode" onChange={handleInputChange} />
+                </div>
+                <div>
+                  <Label>Name</Label>
+                  <Input name="name" onChange={handleInputChange} />
+                </div>
+                <div>
+                  <Label>Email</Label>
+                  <Input name="email" type="email" onChange={handleInputChange} />
+                </div>
+                <div>
+                  <Label>Department</Label>
+                  <Input name="dept" onChange={handleInputChange} />
+                </div>
+                <div>
+                  <Label>Sub-Department</Label>
+                  <Input name="subDept" onChange={handleInputChange} />
+                </div>
+                <div>
+                  <Label>Designation</Label>
+                  <Input name="designation" onChange={handleInputChange} />
+                </div>
+                <div>
+                  <Label>Reporting Manager</Label>
+                  <Input name="reportingManager" onChange={handleInputChange} />
+                </div>
+                <div>
+                  <Label>Reviewer1</Label>
+                  <Input name="reviewer1" onChange={handleInputChange} />
+                </div>
+              </div>
+              <Button onClick={handleAddEmployee} className="mt-4">Add Employee</Button>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
+
+      <Card>
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-50 border-b">
+                <tr>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">Code</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">Name</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">Department</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">Designation</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">Manager</th>
+                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-600 uppercase">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {employees.map((emp) => (
+                  <tr key={emp.id} className="hover:bg-gray-50">
+                    <td className="px-4 py-3 text-sm">{emp.employeeCode}</td>
+                    <td className="px-4 py-3 text-sm font-medium">{emp.name}</td>
+                    <td className="px-4 py-3 text-sm">{emp.dept}</td>
+                    <td className="px-4 py-3 text-sm">{emp.designation}</td>
+                    <td className="px-4 py-3 text-sm">{emp.reportingManager}</td>
+                    <td className="px-4 py-3 text-sm text-right">
+                      <Button variant="ghost" size="sm">
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={() => deleteEmployee(emp.id)}>
+                        <Trash2 className="h-4 w-4 text-red-600" />
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default Employees;
