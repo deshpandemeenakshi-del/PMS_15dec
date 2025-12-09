@@ -1,7 +1,7 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AppProvider } from "./context/AppContext";
+import { AppProvider, useApp } from "./context/AppContext";
 import Header from "./components/Header";
 import Navigation from "./components/Navigation";
 import Dashboard from "./pages/Dashboard";
@@ -14,6 +14,15 @@ import Reminders from "./pages/Reminders";
 import AuditLog from "./pages/AuditLog";
 import { Toaster } from "./components/ui/toaster";
 
+const RoleBasedRedirect = () => {
+  const { currentRole } = useApp();
+  
+  if (currentRole === 'Employee') {
+    return <Navigate to="/my-goals" replace />;
+  }
+  return <Navigate to="/dashboard" replace />;
+};
+
 function App() {
   return (
     <AppProvider>
@@ -23,7 +32,7 @@ function App() {
           <Navigation />
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <Routes>
-              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/" element={<RoleBasedRedirect />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/my-goals" element={<MyGoals />} />
               <Route path="/employees" element={<Employees />} />
