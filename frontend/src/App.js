@@ -7,6 +7,7 @@ import Navigation from "./components/Navigation";
 import Dashboard from "./pages/Dashboard";
 import Employees from "./pages/Employees";
 import GoalSetting from "./pages/GoalSetting";
+import MyGoals from "./pages/MyGoals";
 import Reviews from "./pages/Reviews";
 import Reports from "./pages/Reports";
 import Reminders from "./pages/Reminders";
@@ -24,6 +25,7 @@ function App() {
             <Routes>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/my-goals" element={<MyGoals />} />
               <Route path="/employees" element={<Employees />} />
               <Route path="/goal-setting" element={<GoalSetting />} />
               <Route path="/reviews" element={<Reviews />} />
