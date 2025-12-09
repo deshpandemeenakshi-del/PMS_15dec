@@ -277,8 +277,18 @@ const MyGoals = () => {
                             placeholder="0"
                             value={kra.weightage}
                             onChange={(e) => {
+                              const value = parseFloat(e.target.value) || 0;
+                              // Prevent exceeding 100%
+                              if (value > 100) {
+                                toast({ 
+                                  title: 'Invalid Weightage', 
+                                  description: 'KRA weightage cannot exceed 100%',
+                                  variant: 'destructive'
+                                });
+                                return;
+                              }
                               const newKras = [...kras];
-                              newKras[kraIndex].weightage = parseFloat(e.target.value) || 0;
+                              newKras[kraIndex].weightage = value;
                               setKras(newKras);
                             }}
                           />
