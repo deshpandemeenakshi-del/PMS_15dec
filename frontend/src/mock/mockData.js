@@ -88,6 +88,7 @@ export const mockData = {
         {
           id: 'KRA1',
           kra: 'System Performance Improvement',
+          weightage: 50,
           kpis: [
             {
               id: 'KPI1',
@@ -106,6 +107,7 @@ export const mockData = {
         {
           id: 'KRA2',
           kra: 'Code Quality & Documentation',
+          weightage: 50,
           kpis: [
             {
               id: 'KPI3',
@@ -136,6 +138,7 @@ export const mockData = {
         {
           id: 'KRA1',
           kra: 'UI/UX Enhancement',
+          weightage: 75,
           kpis: [
             {
               id: 'KPI1',
