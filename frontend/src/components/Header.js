@@ -17,7 +17,7 @@ const ROLES = [
 ];
 
 const Header = () => {
-  const { currentRole, currentUser, switchRole } = useApp();
+  const { currentRole, currentUser, switchRole, employees } = useApp();
 
   const getInitials = (name) => {
     return name
@@ -25,6 +25,13 @@ const Header = () => {
       .map(n => n[0])
       .join('')
       .toUpperCase();
+  };
+
+  const handleEmployeeChange = (employeeCode) => {
+    const selectedEmployee = employees.find(emp => emp.employeeCode === employeeCode);
+    if (selectedEmployee) {
+      switchRole(currentRole, selectedEmployee);
+    }
   };
 
   return (
@@ -42,7 +49,7 @@ const Header = () => {
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <span className="text-sm text-gray-600">Role:</span>
-              <Select value={currentRole} onValueChange={(value) => switchRole(value)}>
+              <Select value={currentRole} onValueChange={(value) => switchRole(value, currentUser)}>
                 <SelectTrigger className="w-[180px]">
                   <SelectValue />
                 </SelectTrigger>
@@ -50,6 +57,22 @@ const Header = () => {
                   {ROLES.map(role => (
                     <SelectItem key={role} value={role}>
                       {role}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">User:</span>
+              <Select value={currentUser?.employeeCode} onValueChange={handleEmployeeChange}>
+                <SelectTrigger className="w-[200px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {employees.map(emp => (
+                    <SelectItem key={emp.employeeCode} value={emp.employeeCode}>
+                      {emp.name} ({emp.employeeCode})
                     </SelectItem>
                   ))}
                 </SelectContent>
