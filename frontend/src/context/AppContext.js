@@ -1,0 +1,219 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { mockData } from '../mock/mockData';
+
+const AppContext = createContext();
+
+export const useApp = () => {
+  const context = useContext(AppContext);
+  if (!context) {
+    throw new Error('useApp must be used within AppProvider');
+  }
+  return context;
+};
+
+const STORAGE_KEYS = {
+  EMPLOYEES: 'pms_employees',
+  GOALS: 'pms_goals',
+  REVIEWS: 'pms_reviews',
+  CYCLES: 'pms_cycles',
+  AUDIT_LOG: 'pms_audit_log',
+  REMINDERS: 'pms_reminders',
+  CURRENT_ROLE: 'pms_current_role',
+  CURRENT_USER: 'pms_current_user'
+};
+
+export const AppProvider = ({ children }) => {
+  // Initialize state from localStorage or mock data
+  const [employees, setEmployees] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.EMPLOYEES);
+    return stored ? JSON.parse(stored) : mockData.employees;
+  });
+
+  const [goals, setGoals] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.GOALS);
+    return stored ? JSON.parse(stored) : mockData.goals;
+  });
+
+  const [reviews, setReviews] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.REVIEWS);
+    return stored ? JSON.parse(stored) : mockData.reviews;
+  });
+
+  const [cycles, setCycles] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.CYCLES);
+    return stored ? JSON.parse(stored) : mockData.cycles;
+  });
+
+  const [auditLog, setAuditLog] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.AUDIT_LOG);
+    return stored ? JSON.parse(stored) : [];
+  });
+
+  const [reminders, setReminders] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.REMINDERS);
+    return stored ? JSON.parse(stored) : [];
+  });
+
+  const [currentRole, setCurrentRole] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.CURRENT_ROLE);
+    return stored || 'Employee';
+  });
+
+  const [currentUser, setCurrentUser] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+    return stored ? JSON.parse(stored) : employees[0];
+  });
+
+  // Persist to localStorage whenever state changes
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
+  }, [employees]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.GOALS, JSON.stringify(goals));
+  }, [goals]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.REVIEWS, JSON.stringify(reviews));
+  }, [reviews]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.CYCLES, JSON.stringify(cycles));
+  }, [cycles]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.AUDIT_LOG, JSON.stringify(auditLog));
+  }, [auditLog]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.REMINDERS, JSON.stringify(reminders));
+  }, [reminders]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.CURRENT_ROLE, currentRole);
+  }, [currentRole]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+  }, [currentUser]);
+
+  // Add audit log entry
+  const addAuditLog = (action, details) => {
+    const entry = {
+      id: Date.now().toString(),
+      timestamp: new Date().toISOString(),
+      user: currentUser.name,
+      role: currentRole,
+      action,
+      details
+    };
+    setAuditLog(prev => [entry, ...prev]);
+  };
+
+  // Role switching
+  const switchRole = (newRole, user = null) => {
+    setCurrentRole(newRole);
+    if (user) {
+      setCurrentUser(user);
+    }
+    addAuditLog('Role Switched', `Changed role to ${newRole}`);
+  };
+
+  // Employee operations
+  const addEmployee = (employee) => {
+    const newEmployee = {
+      ...employee,
+      id: Date.now().toString()
+    };
+    setEmployees(prev => [...prev, newEmployee]);
+    addAuditLog('Employee Added', `Added ${employee.name}`);
+    return newEmployee;
+  };
+
+  const updateEmployee = (id, updates) => {
+    setEmployees(prev => prev.map(emp => emp.id === id ? { ...emp, ...updates } : emp));
+    addAuditLog('Employee Updated', `Updated employee ${id}`);
+  };
+
+  const deleteEmployee = (id) => {
+    const emp = employees.find(e => e.id === id);
+    setEmployees(prev => prev.filter(emp => emp.id !== id));
+    addAuditLog('Employee Deleted', `Deleted ${emp?.name}`);
+  };
+
+  // Goal operations
+  const addGoal = (goal) => {
+    const newGoal = {
+      ...goal,
+      id: Date.now().toString(),
+      status: 'Draft',
+      createdAt: new Date().toISOString()
+    };
+    setGoals(prev => [...prev, newGoal]);
+    addAuditLog('Goal Created', `Created goal for ${goal.employeeCode}`);
+    return newGoal;
+  };
+
+  const updateGoal = (id, updates) => {
+    setGoals(prev => prev.map(g => g.id === id ? { ...g, ...updates } : g));
+    addAuditLog('Goal Updated', `Updated goal ${id}`);
+  };
+
+  const submitGoal = (id) => {
+    setGoals(prev => prev.map(g => g.id === id ? { ...g, status: 'Submitted', submittedAt: new Date().toISOString() } : g));
+    addAuditLog('Goal Submitted', `Submitted goal ${id}`);
+  };
+
+  // Review operations
+  const addReview = (review) => {
+    const newReview = {
+      ...review,
+      id: Date.now().toString(),
+      createdAt: new Date().toISOString()
+    };
+    setReviews(prev => [...prev, newReview]);
+    addAuditLog('Review Created', `Created review for goal ${review.goalId}`);
+    return newReview;
+  };
+
+  const updateReview = (id, updates) => {
+    setReviews(prev => prev.map(r => r.id === id ? { ...r, ...updates } : r));
+    addAuditLog('Review Updated', `Updated review ${id}`);
+  };
+
+  // Reminder operations
+  const addReminder = (reminder) => {
+    const newReminder = {
+      ...reminder,
+      id: Date.now().toString(),
+      createdAt: new Date().toISOString()
+    };
+    setReminders(prev => [...prev, newReminder]);
+    addAuditLog('Reminder Sent', `Sent reminder: ${reminder.message}`);
+    return newReminder;
+  };
+
+  const value = {
+    employees,
+    goals,
+    reviews,
+    cycles,
+    auditLog,
+    reminders,
+    currentRole,
+    currentUser,
+    switchRole,
+    addEmployee,
+    updateEmployee,
+    deleteEmployee,
+    addGoal,
+    updateGoal,
+    submitGoal,
+    addReview,
+    updateReview,
+    addReminder,
+    addAuditLog
+  };
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+};
