@@ -386,7 +386,22 @@ const MyGoals = () => {
                   <Button variant="outline" onClick={handleSaveGoal}>
                     Save as Draft
                   </Button>
-                  <Button onClick={handleSubmitGoal} disabled={totalKRAWeightage !== 100}>
+                  <Button 
+                    onClick={() => {
+                      if (totalKRAWeightage !== 100) {
+                        // Show validation errors
+                        validateGoal();
+                        toast({ 
+                          title: 'Cannot Submit Goal', 
+                          description: 'Please fix all validation errors before submitting',
+                          variant: 'destructive'
+                        });
+                      } else {
+                        handleSubmitGoal();
+                      }
+                    }}
+                    className={totalKRAWeightage !== 100 ? 'opacity-50 cursor-not-allowed' : ''}
+                  >
                     <Send className="h-4 w-4 mr-2" />
                     Submit for Review
                   </Button>
