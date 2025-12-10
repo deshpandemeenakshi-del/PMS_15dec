@@ -734,9 +734,14 @@ const MyGoals = () => {
               <Button 
                 onClick={() => {
                   if (!canSubmit) {
+                    const errors = [];
+                    if (kras.length < 2) errors.push('Add at least 2 KRAs');
+                    if (kras.length > 10) errors.push('Maximum 10 KRAs allowed');
+                    if (totalWeightage !== 100) errors.push(`Total weightage must be 100% (currently ${totalWeightage}%)`);
+                    
                     toast({ 
                       title: 'Cannot Submit', 
-                      description: `Total weightage must be 100% (currently ${totalWeightage}%)`,
+                      description: errors.join('. '),
                       variant: 'destructive'
                     });
                   } else {
