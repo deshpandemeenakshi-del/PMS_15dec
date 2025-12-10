@@ -5,25 +5,46 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Label } from '../components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { Progress } from '../components/ui/progress';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { Alert, AlertDescription } from '../components/ui/alert';
-import { Plus, Trash2, Send, AlertCircle, Users } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { Plus, Edit, Trash2, Send, AlertCircle, CheckCircle, Clock, Upload, FileText } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import { toast } from '../hooks/use-toast';
 
 const MyGoals = () => {
-  const { goals, addGoal, updateGoal, submitGoal, currentUser, employees, cycles } = useApp();
-  const [activeTab, setActiveTab] = useState('current');
-  const [editingGoal, setEditingGoal] = useState(null);
-  const [kras, setKras] = useState([{ kra: '', weightage: 0, kpis: [{ kpi: '', target: '', weightage: 0 }] }]);
-  const [validationErrors, setValidationErrors] = useState([]);
+  const { goals, addGoal, updateGoal, submitGoal, currentUser, employees, cycles, reviews, addReview, updateReview } = useApp();
+  const [isAddKRAModalOpen, setIsAddKRAModalOpen] = useState(false);
+  const [editingKRAIndex, setEditingKRAIndex] = useState(null);
+  const [kraFormData, setKraFormData] = useState({
+    kra: '',
+    weightage: 0,
+    description: '',
+    kpis: [{ kpi: '', target: '', weightage: 0 }]
+  });
+  const [kras, setKras] = useState([]);
+  const [currentGoal, setCurrentGoal] = useState(null);
+  const [selfAssessment, setSelfAssessment] = useState({
+    rating: '',
+    summary: '',
+    evidence: []
+  });
 
   const currentCycle = cycles.cycles.find(c => c.isActive);
   const myGoals = goals.filter(g => g.employeeCode === currentUser.employeeCode);
-  const currentGoals = myGoals.filter(g => g.cycle === currentCycle?.id);
-  const pastGoals = myGoals.filter(g => g.cycle !== currentCycle?.id);
+  const myCurrentGoal = myGoals.find(g => g.cycle === currentCycle?.id);
+  const myReview = reviews.find(r => r.employeeCode === currentUser.employeeCode && r.cycle === currentCycle?.id);
 
-  // Get reviewers list
+  // Initialize from existing goal
+  useEffect(() => {
+    if (myCurrentGoal) {
+      setCurrentGoal(myCurrentGoal);
+      setKras(myCurrentGoal.kras || []);
+    }
+  }, [myCurrentGoal]);
+
+  // Get reviewers
   const getReviewers = () => {
     const reviewers = [];
     if (currentUser.reviewer1) {
@@ -47,148 +68,388 @@ const MyGoals = () => {
 
   const reviewers = getReviewers();
 
-  // Load draft goal if exists
-  useEffect(() => {
-    const draftGoal = currentGoals.find(g => g.status === 'Draft' || g.status === 'Rejected');
-    if (draftGoal && !editingGoal) {
-      setEditingGoal(draftGoal);
-      setKras(draftGoal.kras);
-    }
-  }, [currentGoals, editingGoal]);
+  // Calculate progress
+  const getProgress = () => {
+    if (!kras.length) return 0;
+    const completedKRAs = kras.filter(k => k.status === 'Approved' || k.status === 'Submitted').length;
+    return Math.round((completedKRAs / kras.length) * 100);
+  };
 
-  // Validation
-  const validateGoal = () => {
-    const errors = [];
+  // Get current stage
+  const getCurrentStage = () => {
+    if (!currentGoal) return 'goal-setting';
+    if (currentGoal.status === 'Draft') return 'goal-setting';
+    if (currentGoal.status === 'Submitted') return 'reviewer-approval';
+    if (currentGoal.status === 'Approved' && !myReview?.selfRating) return 'self-assessment';
+    if (myReview?.selfRating) return 'final-review';
+    return 'goal-setting';
+  };
+
+  const currentStage = getCurrentStage();
+
+  // Timeline stages
+  const stages = [
+    { id: 'goal-setting', label: 'Goal Setting', icon: FileText },
+    { id: 'reviewer-approval', label: 'Reviewer Approval', icon: Clock },
+    { id: 'self-assessment', label: 'Self Assessment', icon: Edit },
+    { id: 'final-review', label: 'Final Review', icon: CheckCircle }
+  ];
+
+  // Pending actions
+  const getPendingActions = () => {
+    const actions = [];
     
-    // Check total KRA weightage = 100
-    const totalKRAWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
-    if (totalKRAWeightage !== 100) {
-      errors.push(`Total KRA weightage must be exactly 100% (currently ${totalKRAWeightage}%)`);
+    if (!currentGoal || currentGoal.status === 'Draft') {
+      actions.push('Define Goals and Submit for Review');
     }
+    
+    if (currentGoal?.status === 'Rejected') {
+      actions.push('Revise Rejected Goals');
+    }
+    
+    if (currentGoal?.status === 'Approved' && !myReview?.selfRating) {
+      actions.push('Complete Self-Assessment');
+    }
+    
+    if (kras.length === 0) {
+      actions.push('Add your first KRA');
+    }
+    
+    return actions;
+  };
 
-    // Check each KRA's KPI weightages match KRA weightage
-    kras.forEach((kra, kraIdx) => {
-      const kraWeightage = parseFloat(kra.weightage) || 0;
-      const totalKPIWeightage = kra.kpis.reduce((sum, kpi) => sum + (parseFloat(kpi.weightage) || 0), 0);
-      
-      if (kraWeightage > 0 && totalKPIWeightage !== kraWeightage) {
-        errors.push(`KRA ${kraIdx + 1}: KPI weightages (${totalKPIWeightage}%) must equal KRA weightage (${kraWeightage}%)`);
-      }
+  const pendingActions = getPendingActions();
 
-      if (!kra.kra.trim()) {
-        errors.push(`KRA ${kraIdx + 1}: Description is required`);
-      }
-
-      kra.kpis.forEach((kpi, kpiIdx) => {
-        if (!kpi.kpi.trim()) {
-          errors.push(`KRA ${kraIdx + 1}, KPI ${kpiIdx + 1}: Description is required`);
-        }
-        if (!kpi.target.trim()) {
-          errors.push(`KRA ${kraIdx + 1}, KPI ${kpiIdx + 1}: Target is required`);
-        }
-      });
+  // KRA Modal handlers
+  const handleOpenAddKRAModal = () => {
+    setEditingKRAIndex(null);
+    setKraFormData({
+      kra: '',
+      weightage: 0,
+      description: '',
+      kpis: [{ kpi: '', target: '', weightage: 0 }]
     });
-
-    setValidationErrors(errors);
-    return errors.length === 0;
+    setIsAddKRAModalOpen(true);
   };
 
-  const handleAddKRA = () => {
-    setKras([...kras, { kra: '', weightage: 0, kpis: [{ kpi: '', target: '', weightage: 0 }] }]);
+  const handleEditKRA = (index) => {
+    setEditingKRAIndex(index);
+    setKraFormData({ ...kras[index] });
+    setIsAddKRAModalOpen(true);
   };
 
-  const handleRemoveKRA = (kraIndex) => {
-    setKras(kras.filter((_, idx) => idx !== kraIndex));
-  };
-
-  const handleAddKPI = (kraIndex) => {
-    const newKras = [...kras];
-    newKras[kraIndex].kpis.push({ kpi: '', target: '', weightage: 0 });
+  const handleDeleteKRA = (index) => {
+    const newKras = kras.filter((_, i) => i !== index);
     setKras(newKras);
-  };
-
-  const handleRemoveKPI = (kraIndex, kpiIndex) => {
-    const newKras = [...kras];
-    newKras[kraIndex].kpis = newKras[kraIndex].kpis.filter((_, idx) => idx !== kpiIndex);
-    setKras(newKras);
-  };
-
-  const handleSaveGoal = () => {
-    if (editingGoal) {
-      updateGoal(editingGoal.id, { kras });
-      toast({ title: 'Success', description: 'Goal saved as draft' });
-    } else {
-      const newGoal = {
-        employeeCode: currentUser.employeeCode,
-        employeeName: currentUser.name,
-        cycle: currentCycle.id,
-        kras: kras.map((kra, idx) => ({ ...kra, id: `KRA${idx + 1}` }))
-      };
-      const goal = addGoal(newGoal);
-      setEditingGoal(goal);
-      toast({ title: 'Success', description: 'Goal saved as draft' });
+    
+    if (currentGoal) {
+      updateGoal(currentGoal.id, { kras: newKras });
     }
+    
+    toast({ title: 'Success', description: 'KRA deleted' });
   };
 
-  const handleSubmitGoal = () => {
-    if (!validateGoal()) {
+  const handleAddKPI = () => {
+    setKraFormData({
+      ...kraFormData,
+      kpis: [...kraFormData.kpis, { kpi: '', target: '', weightage: 0 }]
+    });
+  };
+
+  const handleRemoveKPI = (index) => {
+    setKraFormData({
+      ...kraFormData,
+      kpis: kraFormData.kpis.filter((_, i) => i !== index)
+    });
+  };
+
+  const handleSaveKRA = () => {
+    // Validate
+    const kraWeightage = parseFloat(kraFormData.weightage) || 0;
+    const kpiTotal = kraFormData.kpis.reduce((sum, kpi) => sum + (parseFloat(kpi.weightage) || 0), 0);
+    
+    if (kraWeightage > 100) {
+      toast({ title: 'Error', description: 'KRA weightage cannot exceed 100%', variant: 'destructive' });
+      return;
+    }
+    
+    if (kpiTotal !== kraWeightage) {
       toast({ 
-        title: 'Validation Error', 
-        description: 'Please fix the errors before submitting',
+        title: 'Error', 
+        description: `KPI weightages (${kpiTotal}%) must equal KRA weightage (${kraWeightage}%)`,
         variant: 'destructive'
       });
       return;
     }
 
-    if (editingGoal) {
-      submitGoal(editingGoal.id);
-      setEditingGoal(null);
-      setKras([{ kra: '', weightage: 0, kpis: [{ kpi: '', target: '', weightage: 0 }] }]);
-      toast({ title: 'Success', description: 'Goal submitted for review' });
+    if (!kraFormData.kra.trim()) {
+      toast({ title: 'Error', description: 'KRA title is required', variant: 'destructive' });
+      return;
     }
-  };
 
-  const getCyclePeriodText = (cycleId) => {
-    const cycle = cycles.cycles.find(c => c.id === cycleId);
-    if (!cycle) return cycleId;
-    
-    const isH1 = cycleId.includes('H1');
-    const year = cycleId.split('-')[1];
-    
-    if (isH1) {
-      return `H1 - April ${year} to September ${year}`;
+    // Add status to KRA
+    const kraWithStatus = {
+      ...kraFormData,
+      id: editingKRAIndex !== null ? kras[editingKRAIndex].id : `KRA${Date.now()}`,
+      status: editingKRAIndex !== null ? kras[editingKRAIndex].status : 'Draft'
+    };
+
+    let newKras;
+    if (editingKRAIndex !== null) {
+      newKras = [...kras];
+      newKras[editingKRAIndex] = kraWithStatus;
     } else {
-      return `H2 - October ${year} to March ${parseInt(year) + 1}`;
+      newKras = [...kras, kraWithStatus];
     }
+
+    setKras(newKras);
+    setIsAddKRAModalOpen(false);
+    
+    // Auto-save to goal
+    if (currentGoal) {
+      updateGoal(currentGoal.id, { kras: newKras });
+    } else {
+      const newGoal = addGoal({
+        employeeCode: currentUser.employeeCode,
+        employeeName: currentUser.name,
+        cycle: currentCycle.id,
+        kras: newKras
+      });
+      setCurrentGoal(newGoal);
+    }
+    
+    toast({ title: 'Success', description: editingKRAIndex !== null ? 'KRA updated' : 'KRA added' });
   };
 
-  const canEditGoal = (goal) => {
-    return goal.status === 'Draft' || goal.status === 'Rejected';
+  const handleSaveDraft = () => {
+    if (currentGoal) {
+      updateGoal(currentGoal.id, { kras, status: 'Draft' });
+    } else {
+      const newGoal = addGoal({
+        employeeCode: currentUser.employeeCode,
+        employeeName: currentUser.name,
+        cycle: currentCycle.id,
+        kras,
+        status: 'Draft'
+      });
+      setCurrentGoal(newGoal);
+    }
+    toast({ title: 'Success', description: 'Goal saved as draft' });
   };
 
-  const totalKRAWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
+  const handleSubmitToReviewer = () => {
+    // Validate total weightage
+    const totalWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
+    
+    if (totalWeightage !== 100) {
+      toast({ 
+        title: 'Validation Error', 
+        description: `Total KRA weightage must be 100% (currently ${totalWeightage}%)`,
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    if (kras.length === 0) {
+      toast({ title: 'Error', description: 'Please add at least one KRA', variant: 'destructive' });
+      return;
+    }
+
+    if (currentGoal) {
+      submitGoal(currentGoal.id);
+      const updatedGoal = { ...currentGoal, status: 'Submitted' };
+      setCurrentGoal(updatedGoal);
+    }
+    
+    toast({ title: 'Success', description: 'Goals submitted to Reviewer 1' });
+  };
+
+  const handleSubmitSelfAssessment = () => {
+    if (!selfAssessment.rating) {
+      toast({ title: 'Error', description: 'Please provide a self-rating', variant: 'destructive' });
+      return;
+    }
+
+    if (myReview) {
+      updateReview(myReview.id, {
+        selfRating: parseInt(selfAssessment.rating),
+        selfRemarks: selfAssessment.summary,
+        evidence: selfAssessment.evidence
+      });
+    } else {
+      addReview({
+        goalId: currentGoal.id,
+        employeeCode: currentUser.employeeCode,
+        cycle: currentCycle.id,
+        selfRating: parseInt(selfAssessment.rating),
+        selfRemarks: selfAssessment.summary,
+        evidence: selfAssessment.evidence,
+        reviewer1: { status: 'Pending' },
+        reviewer2: { status: 'Not Started' },
+        reviewer3: { status: 'Not Started' },
+        reviewer4: { status: 'Not Started' }
+      });
+    }
+
+    toast({ title: 'Success', description: 'Self-assessment submitted' });
+  };
+
+  const totalWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
+  const canSubmit = totalWeightage === 100 && kras.length > 0;
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-start">
-        <div>
-          <h2 className="text-3xl font-bold text-gray-900">My Goals</h2>
-          <p className="text-gray-600 mt-1">Current Cycle: {getCyclePeriodText(currentCycle?.id)}</p>
-        </div>
+      {/* Header with Employee Info */}
+      <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+        <CardContent className="pt-6">
+          <div className="flex justify-between items-start">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900">
+                Welcome, {currentUser?.name}
+              </h2>
+              <p className="text-lg text-gray-700 mt-1">
+                {currentUser?.dept} - {currentUser?.subDept}
+              </p>
+              <p className="text-md text-gray-600 mt-1">
+                Performance Cycle: {currentCycle?.name}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-sm text-gray-600">Employee Code</p>
+              <p className="text-xl font-bold text-blue-600">{currentUser?.employeeCode}</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Status Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-medium text-gray-600">Goal Setting</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-2xl font-bold">
+                  {kras.length} KRAs
+                </p>
+                <StatusBadge status={currentGoal?.status || 'Draft'} />
+              </div>
+              <FileText className="h-10 w-10 text-blue-500 opacity-20" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-medium text-gray-600">Self-Assessment</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-2xl font-bold">
+                  {myReview?.selfRating ? `${myReview.selfRating}/5` : 'Pending'}
+                </p>
+                <StatusBadge status={myReview?.selfRating ? 'Completed' : 'Not Started'} />
+              </div>
+              <Edit className="h-10 w-10 text-green-500 opacity-20" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-medium text-gray-600">Reviewer Status</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-2xl font-bold">
+                  {currentGoal?.status === 'Submitted' ? 'In Review' : 
+                   currentGoal?.status === 'Approved' ? 'Approved' : 'Not Submitted'}
+                </p>
+                <StatusBadge status={currentGoal?.reviewer1Status || 'Not Started'} />
+              </div>
+              <CheckCircle className="h-10 w-10 text-purple-500 opacity-20" />
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
-      {/* Reviewers Info */}
+      {/* Pending Actions */}
+      {pendingActions.length > 0 && (
+        <Card className="border-orange-200 bg-orange-50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-orange-800">
+              <AlertCircle className="h-5 w-5" />
+              Pending Actions
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              {pendingActions.map((action, idx) => (
+                <li key={idx} className="flex items-center gap-2 text-orange-900">
+                  <div className="h-2 w-2 bg-orange-500 rounded-full"></div>
+                  {action}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Timeline */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="h-5 w-5" />
-            My Reviewers
-          </CardTitle>
+          <CardTitle>PMS Timeline</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between">
+            {stages.map((stage, idx) => {
+              const Icon = stage.icon;
+              const isActive = stage.id === currentStage;
+              const isCompleted = stages.findIndex(s => s.id === currentStage) > idx;
+              
+              return (
+                <React.Fragment key={stage.id}>
+                  <div className="flex flex-col items-center">
+                    <div className={`h-12 w-12 rounded-full flex items-center justify-center ${
+                      isActive ? 'bg-blue-600 text-white' :
+                      isCompleted ? 'bg-green-600 text-white' :
+                      'bg-gray-200 text-gray-500'
+                    }`}>
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <p className={`mt-2 text-xs text-center ${
+                      isActive ? 'font-bold text-blue-600' :
+                      isCompleted ? 'text-green-600' :
+                      'text-gray-500'
+                    }`}>
+                      {stage.label}
+                    </p>
+                  </div>
+                  {idx < stages.length - 1 && (
+                    <div className={`flex-1 h-1 mx-2 ${
+                      isCompleted ? 'bg-green-600' : 'bg-gray-200'
+                    }`}></div>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* My Reviewers */}
+      <Card>
+        <CardHeader>
+          <CardTitle>My Reviewers</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {reviewers.map((reviewer, idx) => (
-              <div key={idx} className="border rounded-lg p-3">
+              <div key={idx} className="border rounded-lg p-3 bg-gray-50">
                 <p className="text-xs text-gray-500">{reviewer.role}</p>
                 <p className="font-medium text-sm">{reviewer.name}</p>
                 <p className="text-xs text-gray-600">{reviewer.code}</p>
@@ -198,309 +459,337 @@ const MyGoals = () => {
         </CardContent>
       </Card>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
-          <TabsTrigger value="current">Current Goals</TabsTrigger>
-          <TabsTrigger value="past">Past Goals</TabsTrigger>
-        </TabsList>
+      {/* Progress Indicator */}
+      {kras.length > 0 && (
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-sm font-medium">Goal Completion Progress</span>
+              <span className="text-sm font-bold text-blue-600">{getProgress()}%</span>
+            </div>
+            <Progress value={getProgress()} className="h-3" />
+            <p className="text-xs text-gray-600 mt-2">
+              {kras.filter(k => k.status === 'Approved' || k.status === 'Submitted').length} of {kras.length} KRAs completed
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
-        <TabsContent value="current" className="space-y-6">
-          {/* Goal Setting Form - Only show if no submitted goal or if rejected */}
-          {(!currentGoals.some(g => g.status === 'Submitted' || g.status === 'Approved') || 
-            currentGoals.some(g => g.status === 'Rejected')) && (
-            <Card>
-              <CardHeader>
-                <CardTitle>Goal Setting - {getCyclePeriodText(currentCycle?.id)}</CardTitle>
-                <CardDescription>
-                  Define your Key Result Areas (KRAs) and Key Performance Indicators (KPIs)
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {validationErrors.length > 0 && (
-                  <Alert variant="destructive">
-                    <AlertCircle className="h-4 w-4" />
-                    <AlertDescription>
-                      <ul className="list-disc ml-4 mt-2 space-y-1">
-                        {validationErrors.map((error, idx) => (
-                          <li key={idx}>{error}</li>
-                        ))}
-                      </ul>
-                    </AlertDescription>
-                  </Alert>
-                )}
-
-                <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
-                  <span className="text-sm font-medium">Total KRA Weightage:</span>
-                  <span className={`text-lg font-bold ${totalKRAWeightage === 100 ? 'text-green-600' : 'text-red-600'}`}>
-                    {totalKRAWeightage}%
-                  </span>
-                </div>
-
-                {kras.map((kra, kraIndex) => {
-                  const kpiTotal = kra.kpis.reduce((sum, kpi) => sum + (parseFloat(kpi.weightage) || 0), 0);
-                  const kraWeightage = parseFloat(kra.weightage) || 0;
+      {/* KRA Table */}
+      <Card>
+        <CardHeader>
+          <div className="flex justify-between items-center">
+            <div>
+              <CardTitle>My KRAs & KPIs</CardTitle>
+              <CardDescription>
+                Total Weightage: <span className={`font-bold ${totalWeightage === 100 ? 'text-green-600' : 'text-red-600'}`}>
+                  {totalWeightage}%
+                </span> / 100%
+              </CardDescription>
+            </div>
+            {(!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
+              <Dialog open={isAddKRAModalOpen} onOpenChange={setIsAddKRAModalOpen}>
+                <DialogTrigger asChild>
+                  <Button onClick={handleOpenAddKRAModal}>
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add KRA
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle>{editingKRAIndex !== null ? 'Edit KRA' : 'Add New KRA'}</DialogTitle>
+                  </DialogHeader>
                   
-                  return (
-                    <div key={kraIndex} className="border-2 border-blue-200 p-4 rounded-lg space-y-3">
-                      <div className="flex justify-between items-start">
-                        <h4 className="font-semibold text-lg">KRA {kraIndex + 1}</h4>
-                        {kras.length > 1 && (
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            onClick={() => handleRemoveKRA(kraIndex)}
-                          >
-                            <Trash2 className="h-4 w-4 text-red-600" />
-                          </Button>
-                        )}
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="col-span-2">
+                        <Label>KRA Title</Label>
+                        <Input
+                          placeholder="e.g., Customer Satisfaction Enhancement"
+                          value={kraFormData.kra}
+                          onChange={(e) => setKraFormData({ ...kraFormData, kra: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <Label>Weightage %</Label>
+                        <Input
+                          type="number"
+                          min="0"
+                          max="100"
+                          value={kraFormData.weightage}
+                          onChange={(e) => {
+                            const val = parseFloat(e.target.value) || 0;
+                            if (val > 100) {
+                              toast({ title: 'Error', description: 'Weightage cannot exceed 100%', variant: 'destructive' });
+                              return;
+                            }
+                            setKraFormData({ ...kraFormData, weightage: val });
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label>Description</Label>
+                      <Textarea
+                        rows={2}
+                        placeholder="Brief description of this KRA..."
+                        value={kraFormData.description}
+                        onChange={(e) => setKraFormData({ ...kraFormData, description: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="border-t pt-4">
+                      <div className="flex justify-between items-center mb-3">
+                        <Label className="text-lg">KPIs (Key Performance Indicators)</Label>
+                        <p className="text-sm">
+                          Total: <span className={`font-bold ${
+                            kraFormData.kpis.reduce((sum, kpi) => sum + (parseFloat(kpi.weightage) || 0), 0) === kraFormData.weightage
+                            ? 'text-green-600' : 'text-red-600'
+                          }`}>
+                            {kraFormData.kpis.reduce((sum, kpi) => sum + (parseFloat(kpi.weightage) || 0), 0)}%
+                          </span> / {kraFormData.weightage}%
+                        </p>
                       </div>
 
-                      <div className="grid grid-cols-4 gap-4">
-                        <div className="col-span-3">
-                          <Label>KRA Description</Label>
-                          <Input
-                            placeholder="e.g., System Performance Improvement"
-                            value={kra.kra}
-                            onChange={(e) => {
-                              const newKras = [...kras];
-                              newKras[kraIndex].kra = e.target.value;
-                              setKras(newKras);
-                            }}
-                          />
-                        </div>
-                        <div>
-                          <Label>Weightage %</Label>
-                          <Input
-                            type="number"
-                            min="0"
-                            max="100"
-                            placeholder="0"
-                            value={kra.weightage}
-                            onChange={(e) => {
-                              const value = parseFloat(e.target.value) || 0;
-                              // Prevent exceeding 100%
-                              if (value > 100) {
-                                toast({ 
-                                  title: 'Invalid Weightage', 
-                                  description: 'KRA weightage cannot exceed 100%',
-                                  variant: 'destructive'
-                                });
-                                return;
-                              }
-                              const newKras = [...kras];
-                              newKras[kraIndex].weightage = value;
-                              setKras(newKras);
-                            }}
-                          />
-                        </div>
-                      </div>
-
-                      {/* KPI Weightage Status */}
-                      <div className="flex items-center justify-between p-2 bg-gray-50 rounded text-sm">
-                        <span>KPI Total Weightage:</span>
-                        <span className={`font-bold ${kpiTotal === kraWeightage ? 'text-green-600' : 'text-red-600'}`}>
-                          {kpiTotal}% / {kraWeightage}%
-                        </span>
-                      </div>
-
-                      {kra.kpis.map((kpi, kpiIndex) => (
-                        <div key={kpiIndex} className="ml-4 border-l-2 border-gray-300 pl-4 space-y-2">
-                          <div className="flex justify-between items-center">
-                            <Label className="text-sm font-medium">KPI {kpiIndex + 1}</Label>
-                            {kra.kpis.length > 1 && (
+                      {kraFormData.kpis.map((kpi, kpiIdx) => (
+                        <div key={kpiIdx} className="border rounded-lg p-3 mb-3 bg-gray-50">
+                          <div className="flex justify-between items-center mb-2">
+                            <Label className="font-medium">KPI {kpiIdx + 1}</Label>
+                            {kraFormData.kpis.length > 1 && (
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                onClick={() => handleRemoveKPI(kraIndex, kpiIndex)}
+                                onClick={() => handleRemoveKPI(kpiIdx)}
                               >
-                                <Trash2 className="h-3 w-3 text-red-600" />
+                                <Trash2 className="h-4 w-4 text-red-600" />
                               </Button>
                             )}
                           </div>
                           
-                          <Input
-                            placeholder="KPI Description"
-                            value={kpi.kpi}
-                            onChange={(e) => {
-                              const newKras = [...kras];
-                              newKras[kraIndex].kpis[kpiIndex].kpi = e.target.value;
-                              setKras(newKras);
-                            }}
-                          />
-                          <Textarea
-                            placeholder="Target & Measurement"
-                            rows={2}
-                            value={kpi.target}
-                            onChange={(e) => {
-                              const newKras = [...kras];
-                              newKras[kraIndex].kpis[kpiIndex].target = e.target.value;
-                              setKras(newKras);
-                            }}
-                          />
-                          <Input
-                            type="number"
-                            min="0"
-                            max={kra.weightage || 100}
-                            placeholder="Weightage %"
-                            value={kpi.weightage}
-                            onChange={(e) => {
-                              const value = parseFloat(e.target.value) || 0;
-                              const kraWeightage = parseFloat(kra.weightage) || 0;
-                              
-                              // Prevent KPI from exceeding its KRA weightage
-                              if (value > kraWeightage) {
-                                toast({ 
-                                  title: 'Invalid Weightage', 
-                                  description: `KPI weightage cannot exceed KRA weightage (${kraWeightage}%)`,
-                                  variant: 'destructive'
-                                });
-                                return;
-                              }
-                              
-                              const newKras = [...kras];
-                              newKras[kraIndex].kpis[kpiIndex].weightage = value;
-                              setKras(newKras);
-                            }}
-                          />
+                          <div className="space-y-2">
+                            <Input
+                              placeholder="KPI Name"
+                              value={kpi.kpi}
+                              onChange={(e) => {
+                                const newKpis = [...kraFormData.kpis];
+                                newKpis[kpiIdx].kpi = e.target.value;
+                                setKraFormData({ ...kraFormData, kpis: newKpis });
+                              }}
+                            />
+                            <Textarea
+                              rows={2}
+                              placeholder="Target & Measurement Criteria"
+                              value={kpi.target}
+                              onChange={(e) => {
+                                const newKpis = [...kraFormData.kpis];
+                                newKpis[kpiIdx].target = e.target.value;
+                                setKraFormData({ ...kraFormData, kpis: newKpis });
+                              }}
+                            />
+                            <Input
+                              type="number"
+                              min="0"
+                              max={kraFormData.weightage}
+                              placeholder="Weightage %"
+                              value={kpi.weightage}
+                              onChange={(e) => {
+                                const val = parseFloat(e.target.value) || 0;
+                                if (val > kraFormData.weightage) {
+                                  toast({ 
+                                    title: 'Error', 
+                                    description: `KPI weightage cannot exceed KRA weightage (${kraFormData.weightage}%)`,
+                                    variant: 'destructive'
+                                  });
+                                  return;
+                                }
+                                const newKpis = [...kraFormData.kpis];
+                                newKpis[kpiIdx].weightage = val;
+                                setKraFormData({ ...kraFormData, kpis: newKpis });
+                              }}
+                            />
+                          </div>
                         </div>
                       ))}
 
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        onClick={() => handleAddKPI(kraIndex)}
-                        className="ml-4"
-                      >
+                      <Button variant="outline" size="sm" onClick={handleAddKPI}>
                         <Plus className="h-4 w-4 mr-2" />
                         Add KPI
                       </Button>
                     </div>
-                  );
-                })}
 
-                <div className="flex gap-2">
-                  <Button variant="outline" onClick={handleAddKRA}>
-                    <Plus className="h-4 w-4 mr-2" />
-                    Add KRA
-                  </Button>
-                  <Button variant="outline" onClick={handleSaveGoal}>
-                    Save as Draft
-                  </Button>
-                  <Button 
-                    onClick={() => {
-                      if (totalKRAWeightage !== 100) {
-                        // Show validation errors
-                        validateGoal();
-                        toast({ 
-                          title: 'Cannot Submit Goal', 
-                          description: 'Please fix all validation errors before submitting',
-                          variant: 'destructive'
-                        });
-                      } else {
-                        handleSubmitGoal();
-                      }
-                    }}
-                    className={totalKRAWeightage !== 100 ? 'opacity-50 cursor-not-allowed' : ''}
-                  >
-                    <Send className="h-4 w-4 mr-2" />
-                    Submit for Review
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Current Goals List */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Current Cycle Goals</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {currentGoals.map(goal => (
-                  <div key={goal.id} className="border p-4 rounded-lg">
-                    <div className="flex justify-between items-start mb-3">
-                      <div>
-                        <h4 className="font-semibold">{getCyclePeriodText(goal.cycle)}</h4>
-                        <p className="text-sm text-gray-600">{goal.kras.length} KRAs defined</p>
-                      </div>
-                      <StatusBadge status={goal.status} />
+                    <div className="flex justify-end gap-2 pt-4">
+                      <Button variant="outline" onClick={() => setIsAddKRAModalOpen(false)}>
+                        Cancel
+                      </Button>
+                      <Button onClick={handleSaveKRA}>
+                        Save KRA
+                      </Button>
                     </div>
-
-                    {goal.kras.map((kra, idx) => (
-                      <div key={idx} className="mb-3 border-l-4 border-blue-500 pl-3">
-                        <div className="flex justify-between items-start">
-                          <p className="font-medium text-sm">{kra.kra}</p>
-                          <span className="text-sm font-bold text-blue-600">{kra.weightage}%</span>
-                        </div>
-                        <ul className="ml-4 text-sm text-gray-600 mt-1">
-                          {kra.kpis.map((kpi, kIdx) => (
-                            <li key={kIdx} className="flex justify-between">
-                              <span>• {kpi.kpi}</span>
-                              <span className="font-medium">{kpi.weightage}%</span>
-                            </li>
-                          ))}
-                        </ul>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            )}
+          </div>
+        </CardHeader>
+        <CardContent>
+          {kras.length === 0 ? (
+            <div className="text-center py-12 border-2 border-dashed rounded-lg">
+              <FileText className="h-12 w-12 text-gray-400 mx-auto mb-3" />
+              <p className="text-gray-600 mb-4">No KRAs defined yet</p>
+              <Button onClick={handleOpenAddKRAModal}>
+                <Plus className="h-4 w-4 mr-2" />
+                Add Your First KRA
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {kras.map((kra, kraIdx) => (
+                <div key={kraIdx} className="border rounded-lg p-4">
+                  <div className="flex justify-between items-start mb-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3">
+                        <h4 className="font-semibold text-lg">{kra.kra}</h4>
+                        <StatusBadge status={kra.status || 'Draft'} />
+                        <span className="text-sm font-bold text-blue-600">{kra.weightage}%</span>
                       </div>
-                    ))}
-
-                    {goal.status === 'Rejected' && goal.rejectionReason && (
-                      <Alert variant="destructive" className="mt-3">
-                        <AlertDescription>
-                          <strong>Rejection Reason:</strong> {goal.rejectionReason}
-                        </AlertDescription>
-                      </Alert>
+                      {kra.description && (
+                        <p className="text-sm text-gray-600 mt-1">{kra.description}</p>
+                      )}
+                    </div>
+                    
+                    {(!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
+                      <div className="flex gap-2">
+                        <Button variant="ghost" size="sm" onClick={() => handleEditKRA(kraIdx)}>
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={() => handleDeleteKRA(kraIdx)}>
+                          <Trash2 className="h-4 w-4 text-red-600" />
+                        </Button>
+                      </div>
                     )}
                   </div>
-                ))}
-                {currentGoals.length === 0 && (
-                  <p className="text-center text-gray-500 py-8">No goals for current cycle</p>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
-        <TabsContent value="past">
-          <Card>
-            <CardHeader>
-              <CardTitle>Past Goals</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {pastGoals.map(goal => (
-                  <div key={goal.id} className="border p-4 rounded-lg bg-gray-50">
-                    <div className="flex justify-between items-start mb-3">
-                      <div>
-                        <h4 className="font-semibold">{getCyclePeriodText(goal.cycle)}</h4>
-                        <p className="text-sm text-gray-600">{goal.kras.length} KRAs</p>
-                      </div>
-                      <StatusBadge status={goal.status} />
-                    </div>
-
-                    {goal.kras.map((kra, idx) => (
-                      <div key={idx} className="mb-2">
+                  <div className="ml-4 space-y-2">
+                    {kra.kpis.map((kpi, kpiIdx) => (
+                      <div key={kpiIdx} className="border-l-2 border-blue-300 pl-3 py-1">
                         <div className="flex justify-between items-start">
-                          <p className="font-medium text-sm">{kra.kra}</p>
-                          <span className="text-sm font-bold">{kra.weightage}%</span>
+                          <div className="flex-1">
+                            <p className="font-medium text-sm">{kpi.kpi}</p>
+                            <p className="text-xs text-gray-600">Target: {kpi.target}</p>
+                          </div>
+                          <span className="text-sm font-medium text-gray-700">{kpi.weightage}%</span>
                         </div>
-                        <ul className="ml-4 text-sm text-gray-600">
-                          {kra.kpis.map((kpi, kIdx) => (
-                            <li key={kIdx}>• {kpi.kpi} ({kpi.weightage}%)</li>
-                          ))}
-                        </ul>
                       </div>
                     ))}
                   </div>
-                ))}
-                {pastGoals.length === 0 && (
-                  <p className="text-center text-gray-500 py-8">No past goals</p>
-                )}
+
+                  {kra.status === 'Rejected' && kra.rejectionReason && (
+                    <Alert variant="destructive" className="mt-3">
+                      <AlertDescription>
+                        <strong>Rejection Reason:</strong> {kra.rejectionReason}
+                      </AlertDescription>
+                    </Alert>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Action Buttons */}
+          {kras.length > 0 && (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
+            <div className="flex gap-2 mt-6 pt-6 border-t">
+              <Button variant="outline" onClick={handleSaveDraft}>
+                Save as Draft
+              </Button>
+              <Button 
+                onClick={() => {
+                  if (!canSubmit) {
+                    toast({ 
+                      title: 'Cannot Submit', 
+                      description: `Total weightage must be 100% (currently ${totalWeightage}%)`,
+                      variant: 'destructive'
+                    });
+                  } else {
+                    handleSubmitToReviewer();
+                  }
+                }}
+                disabled={!canSubmit}
+                className={!canSubmit ? 'opacity-50' : ''}
+              >
+                <Send className="h-4 w-4 mr-2" />
+                Submit to Reviewer 1
+              </Button>
+            </div>
+          )}
+
+          {currentGoal?.status === 'Submitted' && (
+            <Alert className="mt-6">
+              <Clock className="h-4 w-4" />
+              <AlertDescription>
+                <strong>Status:</strong> In Review with Reviewer 1 ({reviewers[0]?.name})
+              </AlertDescription>
+            </Alert>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Self-Assessment Section */}
+      {currentGoal?.status === 'Approved' && currentStage === 'self-assessment' && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Self-Assessment</CardTitle>
+            <CardDescription>Evaluate your performance against the defined KRAs</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <Label>Self-Rating (1-5)</Label>
+              <Select value={selfAssessment.rating} onValueChange={(val) => setSelfAssessment({ ...selfAssessment, rating: val })}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select rating" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="1">1 - Needs Improvement</SelectItem>
+                  <SelectItem value="2">2 - Below Expectations</SelectItem>
+                  <SelectItem value="3">3 - Meets Expectations</SelectItem>
+                  <SelectItem value="4">4 - Exceeds Expectations</SelectItem>
+                  <SelectItem value="5">5 - Outstanding</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label>Achievement Summary</Label>
+              <Textarea
+                rows={6}
+                placeholder="Describe your achievements, challenges faced, and learnings..."
+                value={selfAssessment.summary}
+                onChange={(e) => setSelfAssessment({ ...selfAssessment, summary: e.target.value })}
+              />
+            </div>
+
+            <div>
+              <Label>Upload Evidence (Mock)</Label>
+              <div className="border-2 border-dashed rounded-lg p-6 text-center">
+                <Upload className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                <p className="text-sm text-gray-600 mb-2">Upload supporting documents</p>
+                <Input type="file" multiple className="max-w-xs mx-auto" />
+                <p className="text-xs text-gray-500 mt-2">
+                  PDF, DOC, XLSX, Images (Max 10MB each)
+                </p>
               </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+            </div>
+
+            <div className="flex gap-2">
+              <Button variant="outline">Save Draft</Button>
+              <Button onClick={handleSubmitSelfAssessment}>
+                <Send className="h-4 w-4 mr-2" />
+                Submit Self-Assessment
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 };
