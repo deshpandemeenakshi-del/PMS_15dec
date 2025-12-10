@@ -513,9 +513,12 @@ const MyGoals = () => {
             {(!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
               <Dialog open={isAddKRAModalOpen} onOpenChange={setIsAddKRAModalOpen}>
                 <DialogTrigger asChild>
-                  <Button onClick={handleOpenAddKRAModal}>
+                  <Button 
+                    onClick={handleOpenAddKRAModal}
+                    disabled={kras.length >= 10}
+                  >
                     <Plus className="h-4 w-4 mr-2" />
-                    Add KRA
+                    Add KRA {kras.length >= 10 ? '(Max Reached)' : `(${kras.length}/10)`}
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
