@@ -85,10 +85,29 @@ const MyGoals = () => {
 
   const getPendingActions = () => {
     const actions = [];
-    if (!currentGoal || currentGoal.status === 'Draft') actions.push('Define & Submit Goals');
-    if (currentGoal?.status === 'Rejected') actions.push('Revise Rejected Goals');
-    if (currentGoal?.status === 'Approved' && !myReview?.selfRating) actions.push('Complete Self-Assessment');
-    if (kras.length < 2) actions.push('Add at least 2 KRAs');
+    
+    // Before submission
+    if (!currentGoal || currentGoal.status === 'Draft') {
+      if (kras.length < 2) actions.push('Add at least 2 KRAs (min required)');
+      if (totalWeightage !== 100) actions.push(`Adjust KRA weightages to total 100% (currently ${totalWeightage}%)`);
+      if (kras.length >= 2 && totalWeightage === 100) actions.push('Submit goals to Reviewer 1 for approval');
+    }
+    
+    // After rejection
+    if (currentGoal?.status === 'Rejected') {
+      actions.push('Revise rejected goals and resubmit');
+    }
+    
+    // Waiting for approval
+    if (currentGoal?.status === 'Submitted') {
+      actions.push('Waiting for Reviewer 1 approval - No action required');
+    }
+    
+    // After approval
+    if (currentGoal?.status === 'Approved' && !myReview?.selfRating) {
+      actions.push('Goals approved! Complete your self-assessment below');
+    }
+    
     return actions;
   };
 
