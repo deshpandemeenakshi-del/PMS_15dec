@@ -347,11 +347,35 @@ const MyGoals = () => {
         </div>
       </div>
 
+      {/* Workflow Info */}
+      {(!currentGoal || currentGoal.status === 'Draft') && (
+        <Alert className="border-blue-300 bg-blue-50 py-2">
+          <AlertDescription className="text-xs text-blue-800">
+            <strong>Workflow:</strong> Add 2-10 KRAs (total 100% weightage) → Submit to Reviewer 1 → 
+            After approval, KRAs are locked (view-only) → Complete self-assessment
+          </AlertDescription>
+        </Alert>
+      )}
+
       {/* Pending Actions */}
       {pendingActions.length > 0 && (
-        <Alert className="border-orange-300 bg-orange-50 py-2">
+        <Alert className={`py-2 ${
+          currentGoal?.status === 'Submitted' ? 'border-blue-300 bg-blue-50' :
+          currentGoal?.status === 'Approved' ? 'border-green-300 bg-green-50' :
+          currentGoal?.status === 'Rejected' ? 'border-red-300 bg-red-50' :
+          'border-orange-300 bg-orange-50'
+        }`}>
           <AlertDescription className="text-sm">
-            <strong className="text-orange-800">Pending:</strong> {pendingActions.join(' • ')}
+            <strong className={
+              currentGoal?.status === 'Submitted' ? 'text-blue-800' :
+              currentGoal?.status === 'Approved' ? 'text-green-800' :
+              currentGoal?.status === 'Rejected' ? 'text-red-800' :
+              'text-orange-800'
+            }>
+              {currentGoal?.status === 'Submitted' ? 'Status:' : 
+               currentGoal?.status === 'Approved' ? 'Next Step:' :
+               currentGoal?.status === 'Rejected' ? 'Action Required:' : 'Pending:'}
+            </strong> {pendingActions.join(' • ')}
           </AlertDescription>
         </Alert>
       )}
