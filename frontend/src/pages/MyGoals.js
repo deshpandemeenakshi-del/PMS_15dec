@@ -349,9 +349,21 @@ const MyGoals = () => {
               <span className={`ml-2 text-sm ${totalWeightage === 100 ? 'text-green-600' : 'text-red-600'}`}>
                 {totalWeightage}%
               </span>
+              {currentGoal?.status === 'Approved' && (
+                <span className="ml-2 text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
+                  Approved - View Only
+                </span>
+              )}
             </CardTitle>
             <div className="flex gap-2">
-              {(!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
+              {currentGoal?.status === 'Approved' ? (
+                <Alert className="border-green-300 bg-green-50 py-2 px-3">
+                  <AlertDescription className="text-xs text-green-800">
+                    <CheckCircle className="h-3 w-3 inline mr-1" />
+                    KRAs approved by manager. You can now submit self-assessment.
+                  </AlertDescription>
+                </Alert>
+              ) : (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
                 <>
                   <Dialog open={isAddKRAModalOpen} onOpenChange={setIsAddKRAModalOpen}>
                     <DialogTrigger asChild>
