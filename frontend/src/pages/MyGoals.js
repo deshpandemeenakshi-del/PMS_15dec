@@ -505,6 +505,9 @@ const MyGoals = () => {
             <div>
               <CardTitle>My KRAs & KPIs</CardTitle>
               <CardDescription>
+                <span className={`font-bold ${kras.length >= 2 && kras.length <= 10 ? 'text-green-600' : 'text-orange-600'}`}>
+                  {kras.length} KRAs
+                </span> (Min: 2, Max: 10) | 
                 Total Weightage: <span className={`font-bold ${totalWeightage === 100 ? 'text-green-600' : 'text-red-600'}`}>
                   {totalWeightage}%
                 </span> / 100%
