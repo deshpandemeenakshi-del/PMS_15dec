@@ -122,6 +122,15 @@ const MyGoals = () => {
 
   // KRA Modal handlers
   const handleOpenAddKRAModal = () => {
+    if (kras.length >= 10) {
+      toast({ 
+        title: 'Maximum KRAs Reached', 
+        description: 'You can add a maximum of 10 KRAs',
+        variant: 'destructive'
+      });
+      return;
+    }
+    
     setEditingKRAIndex(null);
     setKraFormData({
       kra: '',
