@@ -595,8 +595,8 @@ const MyGoals = () => {
         </CardContent>
       </Card>
 
-      {/* Self-Assessment */}
-      {currentGoal?.status === 'Approved' && currentStage === 'self-assessment' && (
+      {/* Self-Assessment - Only available after KRAs are approved */}
+      {currentGoal?.status === 'Approved' && (
         <Card>
           <CardHeader className="py-3">
             <CardTitle className="text-lg">Self-Assessment</CardTitle>
