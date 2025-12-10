@@ -247,6 +247,25 @@ const MyGoals = () => {
   };
 
   const handleSubmitToReviewer = () => {
+    // Validate KRA count
+    if (kras.length < 2) {
+      toast({ 
+        title: 'Validation Error', 
+        description: 'You must add at least 2 KRAs before submission',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    if (kras.length > 10) {
+      toast({ 
+        title: 'Validation Error', 
+        description: 'You cannot submit more than 10 KRAs',
+        variant: 'destructive'
+      });
+      return;
+    }
+
     // Validate total weightage
     const totalWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
     
@@ -256,11 +275,6 @@ const MyGoals = () => {
         description: `Total KRA weightage must be 100% (currently ${totalWeightage}%)`,
         variant: 'destructive'
       });
-      return;
-    }
-
-    if (kras.length === 0) {
-      toast({ title: 'Error', description: 'Please add at least one KRA', variant: 'destructive' });
       return;
     }
 
