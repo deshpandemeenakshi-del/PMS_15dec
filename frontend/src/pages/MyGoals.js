@@ -318,7 +318,7 @@ const MyGoals = () => {
   };
 
   const totalWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
-  const canSubmit = totalWeightage === 100 && kras.length > 0;
+  const canSubmit = totalWeightage === 100 && kras.length >= 2 && kras.length <= 10;
 
   return (
     <div className="space-y-6">
