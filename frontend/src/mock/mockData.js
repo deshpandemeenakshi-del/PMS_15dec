@@ -133,28 +133,50 @@ export const mockData = {
       employeeCode: 'EMP002',
       employeeName: 'Jane Smith',
       cycle: 'H1-2025',
-      status: 'Draft',
+      status: 'Approved',
       kras: [
         {
           id: 'KRA1',
           kra: 'UI/UX Enhancement',
-          weightage: 75,
+          weightage: 60,
           kpis: [
             {
               id: 'KPI1',
               kpi: 'Component library development',
               target: 'Build 20+ reusable components',
-              weightage: 40
+              weightage: 35
             },
             {
               id: 'KPI2',
               kpi: 'Performance optimization',
               target: 'Improve page load time by 30%',
-              weightage: 35
+              weightage: 25
+            }
+          ]
+        },
+        {
+          id: 'KRA2',
+          kra: 'Team Collaboration',
+          weightage: 40,
+          kpis: [
+            {
+              id: 'KPI1',
+              kpi: 'Knowledge sharing sessions',
+              target: 'Conduct 10+ team workshops',
+              weightage: 20
+            },
+            {
+              id: 'KPI2',
+              kpi: 'Mentoring junior developers',
+              target: 'Mentor 2 junior developers',
+              weightage: 20
             }
           ]
         }
       ],
+      submittedAt: '2025-02-15T10:00:00Z',
+      approvedAt: '2025-02-20T10:00:00Z',
+      reviewer1Status: 'Approved',
       createdAt: '2025-02-12T10:00:00Z'
     }
   ],
