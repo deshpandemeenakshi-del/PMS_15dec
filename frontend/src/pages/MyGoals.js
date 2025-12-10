@@ -537,14 +537,14 @@ const MyGoals = () => {
                     <th className="px-3 py-2 text-left font-semibold text-gray-700">KPIs & Targets</th>
                     <th className="px-3 py-2 text-center font-semibold text-gray-700 w-24">Weight %</th>
                     <th className="px-3 py-2 text-center font-semibold text-gray-700 w-28">Status</th>
-                    {(!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
+                    {currentGoal?.status !== 'Approved' && currentGoal?.status !== 'Submitted' && (
                       <th className="px-3 py-2 text-center font-semibold text-gray-700 w-24">Actions</th>
                     )}
                   </tr>
                 </thead>
                 <tbody className="divide-y">
                   {kras.map((kra, kraIdx) => (
-                    <tr key={kraIdx} className="hover:bg-gray-50">
+                    <tr key={kraIdx} className={`hover:bg-gray-50 ${currentGoal?.status === 'Approved' ? 'bg-gray-50' : ''}`}>
                       <td className="px-3 py-2 text-gray-600">{kraIdx + 1}</td>
                       <td className="px-3 py-2">
                         <p className="font-semibold text-gray-900">{kra.kra}</p>
@@ -565,9 +565,9 @@ const MyGoals = () => {
                         <span className="font-bold text-blue-600">{kra.weightage}%</span>
                       </td>
                       <td className="px-3 py-2 text-center">
-                        <StatusBadge status={kra.status || 'Draft'} />
+                        <StatusBadge status={currentGoal?.status === 'Approved' ? 'Approved' : (kra.status || 'Draft')} />
                       </td>
-                      {(!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
+                      {currentGoal?.status !== 'Approved' && currentGoal?.status !== 'Submitted' && (
                         <td className="px-3 py-2 text-center">
                           <div className="flex gap-1 justify-center">
                             <Button variant="ghost" size="sm" onClick={() => handleEditKRA(kraIdx)}>
