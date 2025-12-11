@@ -303,12 +303,14 @@ const Employees = () => {
                     <td className="px-4 py-3 text-sm">{emp.designation}</td>
                     <td className="px-4 py-3 text-sm">{emp.reportingManager}</td>
                     <td className="px-4 py-3 text-sm text-right">
-                      <Button variant="ghost" size="sm">
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm" onClick={() => deleteEmployee(emp.id)}>
-                        <Trash2 className="h-4 w-4 text-red-600" />
-                      </Button>
+                      <div className="flex gap-1 justify-end">
+                        <Button variant="ghost" size="sm" onClick={() => handleEditClick(emp)}>
+                          <Edit className="h-4 w-4 text-blue-600" />
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={() => handleDeleteEmployee(emp.id, emp.name)}>
+                          <Trash2 className="h-4 w-4 text-red-600" />
+                        </Button>
+                      </div>
                     </td>
                   </tr>
                 ))}
