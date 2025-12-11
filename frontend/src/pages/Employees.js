@@ -271,7 +271,23 @@ const Employees = () => {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h2 className="text-3xl font-bold text-gray-900">Employee Management</h2>
-        <div className="flex gap-2">
+        <div className="flex gap-2 items-center">
+          {selectedEmployees.length > 0 && (
+            <>
+              <span className="text-sm text-gray-600">
+                {selectedEmployees.length} selected
+              </span>
+              <Button 
+                variant="destructive" 
+                size="sm" 
+                onClick={handleBulkDelete}
+              >
+                <Trash2 className="h-4 w-4 mr-2" />
+                Delete Selected
+              </Button>
+              <div className="h-4 w-px bg-gray-300 mx-2"></div>
+            </>
+          )}
           <Button variant="outline" size="sm" onClick={handleDownloadTemplate}>
             <Download className="h-4 w-4 mr-2" />
             Download Template
