@@ -35,6 +35,7 @@ function App() {
             <Routes>
               <Route path="/" element={<RoleBasedRedirect />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/reviewer-dashboard" element={<ReviewerDashboard />} />
               <Route path="/my-goals" element={<MyGoals />} />
               <Route path="/employees" element={<Employees />} />
               <Route path="/goal-setting" element={<GoalSetting />} />
