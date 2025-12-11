@@ -256,12 +256,18 @@ const MyGoals = () => {
       return;
     }
 
+    // Show summary before submission
+    setShowSubmitSummary(true);
+  };
+
+  const confirmSubmitToReviewer = () => {
     if (currentGoal) {
       submitGoal(currentGoal.id);
       const updatedGoal = { ...currentGoal, status: 'Submitted' };
       setCurrentGoal(updatedGoal);
     }
     
+    setShowSubmitSummary(false);
     toast({ title: 'Success', description: 'Goals submitted to Reviewer 1' });
   };
 
