@@ -35,16 +35,93 @@ const Employees = () => {
 
   const handleImport = (e) => {
     const file = e.target.files[0];
+    if (!file) return;
+
     const reader = new FileReader();
+    
     reader.onload = (evt) => {
-      const bstr = evt.target.result;
-      const wb = XLSX.read(bstr, { type: 'binary' });
-      const wsname = wb.SheetNames[0];
-      const ws = wb.Sheets[wsname];
-      const data = XLSX.utils.sheet_to_json(ws);
-      data.forEach(emp => addEmployee(emp));
-      toast({ title: 'Success', description: `Imported ${data.length} employees` });
+      try {
+        const bstr = evt.target.result;
+        const wb = XLSX.read(bstr, { type: 'binary' });
+        const wsname = wb.SheetNames[0];
+        const ws = wb.Sheets[wsname];
+        const data = XLSX.utils.sheet_to_json(ws);
+        
+        if (data.length === 0) {
+          toast({ 
+            title: 'No Data Found', 
+            description: 'The Excel file appears to be empty',
+            variant: 'destructive'
+          });
+          return;
+        }
+
+        // Validate required fields
+        const requiredFields = ['employeeCode', 'name', 'dept'];
+        const missingFields = requiredFields.filter(field => !data[0].hasOwnProperty(field));
+        
+        if (missingFields.length > 0) {
+          toast({ 
+            title: 'Missing Required Columns', 
+            description: `Please ensure your Excel has these columns: ${requiredFields.join(', ')}`,
+            variant: 'destructive'
+          });
+          return;
+        }
+
+        // Import each employee
+        let successCount = 0;
+        let errorCount = 0;
+        
+        data.forEach((emp, index) => {
+          try {
+            addEmployee({
+              employeeCode: emp.employeeCode || '',
+              name: emp.name || '',
+              email: emp.email || '',
+              dept: emp.dept || '',
+              subDept: emp.subDept || emp.subdept || '',
+              designation: emp.designation || '',
+              reportingManager: emp.reportingManager || '',
+              reviewer1: emp.reviewer1 || '',
+              reviewer2: emp.reviewer2 || '',
+              reviewer3: emp.reviewer3 || '',
+              reviewer4: emp.reviewer4 || '',
+              functionalHead: emp.functionalHead || ''
+            });
+            successCount++;
+          } catch (err) {
+            console.error(`Error importing row ${index + 1}:`, err);
+            errorCount++;
+          }
+        });
+
+        toast({ 
+          title: 'Import Complete', 
+          description: `Successfully imported ${successCount} employees${errorCount > 0 ? `. ${errorCount} failed.` : ''}`
+        });
+
+        // Reset file input
+        e.target.value = '';
+      } catch (error) {
+        console.error('Import error:', error);
+        toast({ 
+          title: 'Import Failed', 
+          description: 'Error reading Excel file. Please check the file format.',
+          variant: 'destructive'
+        });
+      }
     };
+
+    reader.onerror = (error) => {
+      console.error('FileReader error:', error);
+      toast({ 
+        title: 'File Read Error', 
+        description: 'Could not read the file. Please try again.',
+        variant: 'destructive'
+      });
+    };
+
     reader.readAsBinaryString(file);
   };
 
