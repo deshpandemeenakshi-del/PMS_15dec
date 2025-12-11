@@ -567,6 +567,12 @@ const Employees = () => {
             <table className="w-full">
               <thead className="bg-gray-50 border-b">
                 <tr>
+                  <th className="px-4 py-3 text-left w-12">
+                    <Checkbox
+                      checked={selectedEmployees.length === employees.length && employees.length > 0}
+                      onCheckedChange={handleSelectAll}
+                    />
+                  </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">Code</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">Name</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">Department</th>
@@ -577,7 +583,16 @@ const Employees = () => {
               </thead>
               <tbody className="divide-y divide-gray-200">
                 {employees.map((emp) => (
-                  <tr key={emp.id} className="hover:bg-gray-50">
+                  <tr 
+                    key={emp.id} 
+                    className={`hover:bg-gray-50 ${selectedEmployees.includes(emp.id) ? 'bg-blue-50' : ''}`}
+                  >
+                    <td className="px-4 py-3">
+                      <Checkbox
+                        checked={selectedEmployees.includes(emp.id)}
+                        onCheckedChange={() => handleSelectEmployee(emp.id)}
+                      />
+                    </td>
                     <td className="px-4 py-3 text-sm">{emp.employeeCode}</td>
                     <td className="px-4 py-3 text-sm font-medium">{emp.name}</td>
                     <td className="px-4 py-3 text-sm">{emp.dept}</td>
