@@ -169,20 +169,24 @@ const Employees = () => {
       <div className="flex justify-between items-center">
         <h2 className="text-3xl font-bold text-gray-900">Employee Management</h2>
         <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={handleDownloadTemplate}>
+            <Download className="h-4 w-4 mr-2" />
+            Download Template
+          </Button>
           <input
             type="file"
             id="import"
             className="hidden"
-            accept=".xlsx,.csv"
+            accept=".xlsx,.xls,.csv"
             onChange={handleImport}
           />
-          <Button variant="outline" onClick={() => document.getElementById('import').click()}>
+          <Button variant="outline" size="sm" onClick={() => document.getElementById('import').click()}>
             <Upload className="h-4 w-4 mr-2" />
-            Import
+            Import Excel
           </Button>
-          <Button variant="outline" onClick={handleExport}>
+          <Button variant="outline" size="sm" onClick={handleExport}>
             <Download className="h-4 w-4 mr-2" />
-            Export
+            Export All
           </Button>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
