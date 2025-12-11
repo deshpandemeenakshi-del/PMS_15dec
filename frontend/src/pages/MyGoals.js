@@ -306,10 +306,6 @@ const MyGoals = () => {
     toast({ title: 'Success', description: 'Self-assessment submitted' });
   };
 
-  const totalWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
-  const canSubmit = totalWeightage === 100 && kras.length >= 2 && kras.length <= 10;
-  const progress = kras.length > 0 ? Math.round((kras.filter(k => k.status === 'Approved' || k.status === 'Submitted').length / kras.length) * 100) : 0;
-
   return (
     <div className="space-y-4">
       {/* Compact Header */}
