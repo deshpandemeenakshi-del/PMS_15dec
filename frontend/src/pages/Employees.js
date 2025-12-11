@@ -242,20 +242,41 @@ const Employees = () => {
               </DialogHeader>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label>Employee Code</Label>
-                  <Input name="employeeCode" onChange={handleInputChange} />
+                  <Label>Employee Code *</Label>
+                  <Input 
+                    name="employeeCode" 
+                    value={formData.employeeCode || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="e.g., EMP001"
+                  />
                 </div>
                 <div>
-                  <Label>Name</Label>
-                  <Input name="name" onChange={handleInputChange} />
+                  <Label>Name *</Label>
+                  <Input 
+                    name="name" 
+                    value={formData.name || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="Full Name"
+                  />
                 </div>
                 <div>
                   <Label>Email</Label>
-                  <Input name="email" type="email" onChange={handleInputChange} />
+                  <Input 
+                    name="email" 
+                    type="email" 
+                    value={formData.email || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="email@company.com"
+                  />
                 </div>
                 <div>
-                  <Label>Department</Label>
-                  <Input name="dept" onChange={handleInputChange} />
+                  <Label>Department *</Label>
+                  <Input 
+                    name="dept" 
+                    value={formData.dept || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="e.g., Engineering"
+                  />
                 </div>
                 <div>
                   <Label>Sub-Department</Label>
