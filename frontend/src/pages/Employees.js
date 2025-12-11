@@ -280,19 +280,75 @@ const Employees = () => {
                 </div>
                 <div>
                   <Label>Sub-Department</Label>
-                  <Input name="subDept" onChange={handleInputChange} />
+                  <Input 
+                    name="subDept" 
+                    value={formData.subDept || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="e.g., Backend"
+                  />
                 </div>
                 <div>
                   <Label>Designation</Label>
-                  <Input name="designation" onChange={handleInputChange} />
+                  <Input 
+                    name="designation" 
+                    value={formData.designation || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="e.g., Senior Engineer"
+                  />
                 </div>
                 <div>
                   <Label>Reporting Manager</Label>
-                  <Input name="reportingManager" onChange={handleInputChange} />
+                  <Input 
+                    name="reportingManager" 
+                    value={formData.reportingManager || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="Employee Code"
+                  />
                 </div>
                 <div>
-                  <Label>Reviewer1</Label>
-                  <Input name="reviewer1" onChange={handleInputChange} />
+                  <Label>Reviewer 1</Label>
+                  <Input 
+                    name="reviewer1" 
+                    value={formData.reviewer1 || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Reviewer 2</Label>
+                  <Input 
+                    name="reviewer2" 
+                    value={formData.reviewer2 || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Reviewer 3</Label>
+                  <Input 
+                    name="reviewer3" 
+                    value={formData.reviewer3 || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Reviewer 4</Label>
+                  <Input 
+                    name="reviewer4" 
+                    value={formData.reviewer4 || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Functional Head</Label>
+                  <Input 
+                    name="functionalHead" 
+                    value={formData.functionalHead || ''} 
+                    onChange={handleInputChange} 
+                    placeholder="Employee Code"
+                  />
                 </div>
               </div>
               <Button onClick={handleAddEmployee} className="mt-4">Add Employee</Button>
