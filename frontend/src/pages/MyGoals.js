@@ -205,6 +205,7 @@ const MyGoals = () => {
 
     setKras(newKras);
     setIsAddKRAModalOpen(false);
+    trackActivity();
     
     if (currentGoal) {
       updateGoal(currentGoal.id, { kras: newKras });
