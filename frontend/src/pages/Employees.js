@@ -33,6 +33,45 @@ const Employees = () => {
     toast({ title: 'Success', description: 'Employees exported successfully' });
   };
 
+  const handleDownloadTemplate = () => {
+    const template = [
+      {
+        employeeCode: 'EMP001',
+        name: 'John Doe',
+        email: 'john.doe@company.com',
+        dept: 'Engineering',
+        subDept: 'Backend',
+        designation: 'Senior Engineer',
+        reportingManager: 'EMP005',
+        reviewer1: 'EMP005',
+        reviewer2: 'EMP006',
+        reviewer3: 'EMP007',
+        reviewer4: 'EMP008',
+        functionalHead: 'EMP009'
+      },
+      {
+        employeeCode: 'EMP002',
+        name: 'Jane Smith',
+        email: 'jane.smith@company.com',
+        dept: 'Sales',
+        subDept: 'Enterprise',
+        designation: 'Sales Manager',
+        reportingManager: 'EMP010',
+        reviewer1: 'EMP010',
+        reviewer2: 'EMP011',
+        reviewer3: '',
+        reviewer4: '',
+        functionalHead: 'EMP012'
+      }
+    ];
+    
+    const ws = XLSX.utils.json_to_sheet(template);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Template');
+    XLSX.writeFile(wb, 'employee_import_template.xlsx');
+    toast({ title: 'Template Downloaded', description: 'Fill in the template and import it back' });
+  };
+
   const handleImport = (e) => {
     const file = e.target.files[0];
     if (!file) return;
