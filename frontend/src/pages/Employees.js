@@ -277,6 +277,132 @@ const Employees = () => {
               <Button onClick={handleAddEmployee} className="mt-4">Add Employee</Button>
             </DialogContent>
           </Dialog>
+
+          {/* Edit Employee Dialog */}
+          <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Edit Employee</DialogTitle>
+              </DialogHeader>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>Employee Code</Label>
+                  <Input 
+                    name="employeeCode" 
+                    value={formData.employeeCode || ''} 
+                    onChange={handleInputChange}
+                    disabled
+                    className="bg-gray-100"
+                  />
+                </div>
+                <div>
+                  <Label>Name *</Label>
+                  <Input 
+                    name="name" 
+                    value={formData.name || ''} 
+                    onChange={handleInputChange} 
+                  />
+                </div>
+                <div>
+                  <Label>Email</Label>
+                  <Input 
+                    name="email" 
+                    type="email" 
+                    value={formData.email || ''} 
+                    onChange={handleInputChange} 
+                  />
+                </div>
+                <div>
+                  <Label>Department *</Label>
+                  <Input 
+                    name="dept" 
+                    value={formData.dept || ''} 
+                    onChange={handleInputChange} 
+                  />
+                </div>
+                <div>
+                  <Label>Sub-Department</Label>
+                  <Input 
+                    name="subDept" 
+                    value={formData.subDept || ''} 
+                    onChange={handleInputChange} 
+                  />
+                </div>
+                <div>
+                  <Label>Designation</Label>
+                  <Input 
+                    name="designation" 
+                    value={formData.designation || ''} 
+                    onChange={handleInputChange} 
+                  />
+                </div>
+                <div>
+                  <Label>Reporting Manager</Label>
+                  <Input 
+                    name="reportingManager" 
+                    value={formData.reportingManager || ''} 
+                    onChange={handleInputChange}
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Reviewer 1</Label>
+                  <Input 
+                    name="reviewer1" 
+                    value={formData.reviewer1 || ''} 
+                    onChange={handleInputChange}
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Reviewer 2</Label>
+                  <Input 
+                    name="reviewer2" 
+                    value={formData.reviewer2 || ''} 
+                    onChange={handleInputChange}
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Reviewer 3</Label>
+                  <Input 
+                    name="reviewer3" 
+                    value={formData.reviewer3 || ''} 
+                    onChange={handleInputChange}
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Reviewer 4</Label>
+                  <Input 
+                    name="reviewer4" 
+                    value={formData.reviewer4 || ''} 
+                    onChange={handleInputChange}
+                    placeholder="Employee Code"
+                  />
+                </div>
+                <div>
+                  <Label>Functional Head</Label>
+                  <Input 
+                    name="functionalHead" 
+                    value={formData.functionalHead || ''} 
+                    onChange={handleInputChange}
+                    placeholder="Employee Code"
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2 mt-4">
+                <Button onClick={handleUpdateEmployee}>Update Employee</Button>
+                <Button variant="outline" onClick={() => {
+                  setIsEditDialogOpen(false);
+                  setEditingEmployee(null);
+                  setFormData({});
+                }}>
+                  Cancel
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
 
