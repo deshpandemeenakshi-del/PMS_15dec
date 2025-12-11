@@ -62,8 +62,68 @@ const Employees = () => {
 
   const handleDeleteEmployee = (employeeId, employeeName) => {
     if (window.confirm(`Are you sure you want to delete ${employeeName}? This action cannot be undone.`)) {
-      deleteEmployee(employeeId);
-      toast({ title: 'Success', description: 'Employee deleted successfully' });
+      try {
+        deleteEmployee(employeeId);
+        setSelectedEmployees(selectedEmployees.filter(id => id !== employeeId));
+        toast({ title: 'Success', description: 'Employee deleted successfully' });
+      } catch (error) {
+        toast({ 
+          title: 'Error', 
+          description: 'Failed to delete employee',
+          variant: 'destructive'
+        });
+      }
+    }
+  };
+
+  const handleSelectEmployee = (employeeId) => {
+    if (selectedEmployees.includes(employeeId)) {
+      setSelectedEmployees(selectedEmployees.filter(id => id !== employeeId));
+    } else {
+      setSelectedEmployees([...selectedEmployees, employeeId]);
+    }
+  };
+
+  const handleSelectAll = () => {
+    if (selectedEmployees.length === employees.length) {
+      setSelectedEmployees([]);
+    } else {
+      setSelectedEmployees(employees.map(emp => emp.id));
+    }
+  };
+
+  const handleBulkDelete = () => {
+    if (selectedEmployees.length === 0) {
+      toast({ 
+        title: 'No Selection', 
+        description: 'Please select employees to delete',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    const confirmMessage = `Are you sure you want to delete ${selectedEmployees.length} employee(s)? This action cannot be undone.`;
+    
+    if (window.confirm(confirmMessage)) {
+      try {
+        let successCount = 0;
+        selectedEmployees.forEach(empId => {
+          deleteEmployee(empId);
+          successCount++;
+        });
+        
+        setSelectedEmployees([]);
+        toast({ 
+          title: 'Success', 
+          description: `${successCount} employee(s) deleted successfully` 
+        });
+      } catch (error) {
+        toast({ 
+          title: 'Error', 
+          description: 'Some employees could not be deleted',
+          variant: 'destructive'
+        });
+      }
     }
   };
 
