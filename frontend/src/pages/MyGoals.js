@@ -92,6 +92,11 @@ const MyGoals = () => {
 
   const reviewers = getReviewers();
 
+  // Calculate totals early for use in other functions
+  const totalWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
+  const canSubmit = totalWeightage === 100 && kras.length >= 2 && kras.length <= 10;
+  const progress = kras.length > 0 ? Math.round((kras.filter(k => k.status === 'Approved' || k.status === 'Submitted').length / kras.length) * 100) : 0;
+
   const getCurrentStage = () => {
     if (!currentGoal) return 'goal-setting';
     if (currentGoal.status === 'Draft') return 'goal-setting';
