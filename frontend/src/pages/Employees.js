@@ -21,10 +21,49 @@ const Employees = () => {
   };
 
   const handleAddEmployee = () => {
+    if (!formData.employeeCode || !formData.name || !formData.dept) {
+      toast({ 
+        title: 'Validation Error', 
+        description: 'Employee Code, Name, and Department are required',
+        variant: 'destructive'
+      });
+      return;
+    }
+    
     addEmployee(formData);
     setFormData({});
     setIsAddDialogOpen(false);
     toast({ title: 'Success', description: 'Employee added successfully' });
+  };
+
+  const handleEditClick = (employee) => {
+    setEditingEmployee(employee);
+    setFormData({ ...employee });
+    setIsEditDialogOpen(true);
+  };
+
+  const handleUpdateEmployee = () => {
+    if (!formData.employeeCode || !formData.name || !formData.dept) {
+      toast({ 
+        title: 'Validation Error', 
+        description: 'Employee Code, Name, and Department are required',
+        variant: 'destructive'
+      });
+      return;
+    }
+    
+    updateEmployee(editingEmployee.id, formData);
+    setFormData({});
+    setEditingEmployee(null);
+    setIsEditDialogOpen(false);
+    toast({ title: 'Success', description: 'Employee updated successfully' });
+  };
+
+  const handleDeleteEmployee = (employeeId, employeeName) => {
+    if (window.confirm(`Are you sure you want to delete ${employeeName}? This action cannot be undone.`)) {
+      deleteEmployee(employeeId);
+      toast({ title: 'Success', description: 'Employee deleted successfully' });
+    }
   };
 
   const handleExport = () => {
