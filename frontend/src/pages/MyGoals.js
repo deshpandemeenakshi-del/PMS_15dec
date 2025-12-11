@@ -472,7 +472,10 @@ const MyGoals = () => {
                             <Input
                               placeholder="e.g., Customer Satisfaction Enhancement"
                               value={kraFormData.kra}
-                              onChange={(e) => setKraFormData({ ...kraFormData, kra: e.target.value })}
+                              onChange={(e) => {
+                                setKraFormData({ ...kraFormData, kra: e.target.value });
+                                trackActivity();
+                              }}
                             />
                           </div>
                           <div>
