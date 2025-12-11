@@ -45,6 +45,30 @@ const MyGoals = () => {
     }
   }, [myCurrentGoal]);
 
+  // Auto-save after 60 seconds of inactivity
+  useEffect(() => {
+    const autoSaveTimer = setInterval(() => {
+      const timeSinceLastActivity = Date.now() - lastActivity;
+      
+      // Auto-save if inactive for 60 seconds and there are unsaved changes
+      if (timeSinceLastActivity >= 60000 && kras.length > 0 && (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected')) {
+        handleSaveDraft();
+        toast({ 
+          title: 'Auto-saved', 
+          description: 'Your draft has been automatically saved',
+          duration: 2000
+        });
+      }
+    }, 10000); // Check every 10 seconds
+
+    return () => clearInterval(autoSaveTimer);
+  }, [lastActivity, kras, currentGoal]);
+
+  // Track activity
+  const trackActivity = () => {
+    setLastActivity(Date.now());
+  };
+
   const getReviewers = () => {
     const reviewers = [];
     if (currentUser.reviewer1) {
