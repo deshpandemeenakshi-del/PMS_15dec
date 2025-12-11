@@ -12,6 +12,8 @@ import { toast } from '../hooks/use-toast';
 const Employees = () => {
   const { employees, addEmployee, updateEmployee, deleteEmployee } = useApp();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [editingEmployee, setEditingEmployee] = useState(null);
   const [formData, setFormData] = useState({});
 
   const handleInputChange = (e) => {
