@@ -30,6 +30,8 @@ const MyGoals = () => {
     summary: '',
     evidence: []
   });
+  const [showSubmitSummary, setShowSubmitSummary] = useState(false);
+  const [lastActivity, setLastActivity] = useState(Date.now());
 
   const currentCycle = cycles.cycles.find(c => c.isActive);
   const myGoals = goals.filter(g => g.employeeCode === currentUser.employeeCode);
