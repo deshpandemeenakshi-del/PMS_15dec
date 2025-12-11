@@ -6,6 +6,7 @@ import { Input } from '../components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { Label } from '../components/ui/label';
 import { Plus, Download, Upload, Edit, Trash2 } from 'lucide-react';
+import { Checkbox } from '../components/ui/checkbox';
 import * as XLSX from 'xlsx';
 import { toast } from '../hooks/use-toast';
 
