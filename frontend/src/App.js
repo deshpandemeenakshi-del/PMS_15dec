@@ -12,6 +12,7 @@ import Reviews from "./pages/Reviews";
 import Reports from "./pages/Reports";
 import Reminders from "./pages/Reminders";
 import AuditLog from "./pages/AuditLog";
+import ReviewerDashboard from "./pages/ReviewerDashboard";
 import { Toaster } from "./components/ui/toaster";
 
 const RoleBasedRedirect = () => {
