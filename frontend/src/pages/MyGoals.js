@@ -733,6 +733,118 @@ const MyGoals = () => {
           </CardContent>
         </Card>
       )}
+
+      {/* Submission Summary Modal */}
+      <Dialog open={showSubmitSummary} onOpenChange={setShowSubmitSummary}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Review Before Submission</DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            <Alert className="border-blue-300 bg-blue-50">
+              <AlertDescription className="text-sm text-blue-800">
+                Please review your goals before submitting to Reviewer 1. Once submitted, you cannot edit until approved or rejected.
+              </AlertDescription>
+            </Alert>
+
+            {/* Summary Stats */}
+            <div className="grid grid-cols-4 gap-3">
+              <div className="border rounded p-3 bg-gray-50">
+                <p className="text-xs text-gray-600">Total KRAs</p>
+                <p className="text-2xl font-bold">{kras.length}</p>
+              </div>
+              <div className="border rounded p-3 bg-gray-50">
+                <p className="text-xs text-gray-600">Total KPIs</p>
+                <p className="text-2xl font-bold">
+                  {kras.reduce((sum, kra) => sum + kra.kpis.length, 0)}
+                </p>
+              </div>
+              <div className="border rounded p-3 bg-green-50">
+                <p className="text-xs text-gray-600">Total Weightage</p>
+                <p className="text-2xl font-bold text-green-600">{totalWeightage}%</p>
+              </div>
+              <div className="border rounded p-3 bg-gray-50">
+                <p className="text-xs text-gray-600">Cycle</p>
+                <p className="text-sm font-bold">{currentCycle?.name}</p>
+              </div>
+            </div>
+
+            {/* KRA Details */}
+            <div className="border rounded-lg">
+              <div className="bg-gray-50 px-4 py-2 border-b">
+                <h3 className="font-semibold text-sm">KRA Summary</h3>
+              </div>
+              <div className="p-4 space-y-4">
+                {kras.map((kra, kraIdx) => (
+                  <div key={kraIdx} className="border-l-4 border-blue-500 pl-3">
+                    <div className="flex justify-between items-start mb-2">
+                      <div className="flex-1">
+                        <p className="font-semibold text-gray-900">
+                          {kraIdx + 1}. {kra.kra}
+                        </p>
+                        {kra.description && (
+                          <p className="text-xs text-gray-600 mt-1">{kra.description}</p>
+                        )}
+                      </div>
+                      <span className="font-bold text-blue-600 ml-2">{kra.weightage}%</span>
+                    </div>
+                    
+                    <div className="ml-3 space-y-1">
+                      {kra.kpis.map((kpi, kpiIdx) => (
+                        <div key={kpiIdx} className="text-sm">
+                          <p className="font-medium text-gray-800">
+                            {kpiIdx + 1}. {kpi.kpi} <span className="text-gray-600">({kpi.weightage}%)</span>
+                          </p>
+                          <p className="text-xs text-gray-600 ml-3">→ {kpi.target}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Checklist */}
+            <div className="border rounded-lg p-4 bg-green-50">
+              <h3 className="font-semibold text-sm mb-3 text-green-800">Submission Checklist</h3>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span className="text-sm">Minimum 2 KRAs defined</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span className="text-sm">Total weightage equals 100%</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span className="text-sm">All KRAs have descriptions</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span className="text-sm">All KPIs have targets defined</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span className="text-sm">KPI weightages match their KRA weightages</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex justify-end gap-2 pt-4 border-t">
+              <Button variant="outline" onClick={() => setShowSubmitSummary(false)}>
+                Cancel
+              </Button>
+              <Button onClick={confirmSubmitToReviewer}>
+                <Send className="h-4 w-4 mr-2" />
+                Confirm & Submit to Reviewer 1
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
