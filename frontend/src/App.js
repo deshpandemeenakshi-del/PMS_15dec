@@ -39,6 +39,7 @@ function App() {
               <Route path="/reviewer-dashboard" element={<ReviewerDashboard />} />
               <Route path="/my-goals" element={<MyGoals />} />
               <Route path="/employees" element={<Employees />} />
+              <Route path="/cycles" element={<CycleManagement />} />
               <Route path="/goal-setting" element={<GoalSetting />} />
               <Route path="/reviews" element={<Reviews />} />
               <Route path="/reports" element={<Reports />} />
