@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { LayoutDashboard, Users, Target, ClipboardCheck, BarChart3, Bell, FileText } from 'lucide-react';
+import { LayoutDashboard, Users, Target, ClipboardCheck, BarChart3, Bell, FileText, Calendar } from 'lucide-react';
 
 const Navigation = () => {
   const { currentRole } = useApp();
@@ -11,6 +11,7 @@ const Navigation = () => {
     { path: '/reviewer-dashboard', label: 'Reviewer Dashboard', icon: LayoutDashboard, roles: ['Reporting Manager', 'Reviewer1', 'Reviewer2', 'Reviewer3', 'Reviewer4', 'Functional Head'] },
     { path: '/my-goals', label: 'My Goals', icon: Target, roles: ['Employee'] },
     { path: '/employees', label: 'Employees', icon: Users, roles: ['HR'] },
+    { path: '/cycles', label: 'PMS Cycles', icon: Calendar, roles: ['HR', 'Super Admin'] },
     { path: '/reviews', label: 'Reviews', icon: ClipboardCheck, roles: ['Employee'] },
     { path: '/reports', label: 'Reports', icon: BarChart3, roles: ['HR', 'CEO', 'Functional Head'] },
     { path: '/reminders', label: 'Reminders', icon: Bell, roles: ['HR'] },
