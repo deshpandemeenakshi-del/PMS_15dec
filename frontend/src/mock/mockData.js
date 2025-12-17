@@ -225,22 +225,52 @@ export const mockData = {
       {
         id: 'H1-2025',
         name: 'H1 2025 (Apr-Sep)',
+        reviewType: 'Half-yearly',
         period: 'April 2025 - September 2025',
+        startDate: '2025-04-01',
+        endDate: '2025-09-30',
         goalSettingStart: '2025-02-01',
         goalSettingEnd: '2025-03-31',
         reviewStart: '2025-10-01',
         reviewEnd: '2025-11-30',
-        isActive: true
+        isActive: true,
+        isFrozen: false,
+        submissionLocks: {
+          employees: false,
+          managers: false
+        },
+        reviewToggles: {
+          selfReview: true,
+          managerReview: true,
+          skipLevelReview: false
+        },
+        lateSubmissionOverrides: [],
+        createdAt: '2025-01-15T10:00:00Z'
       },
       {
         id: 'H2-2024',
         name: 'H2 2024 (Oct-Mar)',
+        reviewType: 'Half-yearly',
         period: 'October 2024 - March 2025',
+        startDate: '2024-10-01',
+        endDate: '2025-03-31',
         goalSettingStart: '2024-07-01',
         goalSettingEnd: '2024-08-31',
         reviewStart: '2025-04-01',
         reviewEnd: '2025-05-31',
-        isActive: false
+        isActive: false,
+        isFrozen: true,
+        submissionLocks: {
+          employees: true,
+          managers: true
+        },
+        reviewToggles: {
+          selfReview: true,
+          managerReview: true,
+          skipLevelReview: false
+        },
+        lateSubmissionOverrides: [],
+        createdAt: '2024-07-01T10:00:00Z'
       }
     ]
   }
