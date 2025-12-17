@@ -193,6 +193,161 @@ export const AppProvider = ({ children }) => {
     return newReminder;
   };
 
+  // Cycle operations
+  const addCycle = (cycle) => {
+    const newCycle = {
+      ...cycle,
+      id: `CYCLE-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      isFrozen: false,
+      submissionLocks: { employees: false, managers: false },
+      reviewToggles: { 
+        selfReview: true, 
+        managerReview: true, 
+        skipLevelReview: false 
+      },
+      lateSubmissionOverrides: []
+    };
+    setCycles(prev => ({
+      ...prev,
+      cycles: [...prev.cycles, newCycle]
+    }));
+    addAuditLog('Cycle Created', `Created cycle: ${cycle.name}`);
+    return newCycle;
+  };
+
+  const updateCycle = (id, updates) => {
+    setCycles(prev => ({
+      ...prev,
+      cycles: prev.cycles.map(c => c.id === id ? { ...c, ...updates } : c)
+    }));
+    addAuditLog('Cycle Updated', `Updated cycle ${id}`);
+  };
+
+  const deleteCycle = (id) => {
+    const cycle = cycles.cycles.find(c => c.id === id);
+    setCycles(prev => ({
+      ...prev,
+      cycles: prev.cycles.filter(c => c.id !== id)
+    }));
+    addAuditLog('Cycle Deleted', `Deleted cycle: ${cycle?.name}`);
+  };
+
+  const freezeCycle = (id) => {
+    setCycles(prev => ({
+      ...prev,
+      cycles: prev.cycles.map(c => c.id === id ? { ...c, isFrozen: true } : c)
+    }));
+    const cycle = cycles.cycles.find(c => c.id === id);
+    addAuditLog('Cycle Frozen', `Frozen cycle: ${cycle?.name}`);
+  };
+
+  const unfreezeCycle = (id) => {
+    setCycles(prev => ({
+      ...prev,
+      cycles: prev.cycles.map(c => c.id === id ? { ...c, isFrozen: false } : c)
+    }));
+    const cycle = cycles.cycles.find(c => c.id === id);
+    addAuditLog('Cycle Unfrozen', `Unfrozen cycle: ${cycle?.name}`);
+  };
+
+  const lockSubmissions = (id, lockType) => {
+    setCycles(prev => ({
+      ...prev,
+      cycles: prev.cycles.map(c => {
+        if (c.id === id) {
+          const locks = { ...c.submissionLocks };
+          if (lockType === 'both') {
+            locks.employees = true;
+            locks.managers = true;
+          } else if (lockType === 'employees') {
+            locks.employees = true;
+          } else if (lockType === 'managers') {
+            locks.managers = true;
+          }
+          return { ...c, submissionLocks: locks };
+        }
+        return c;
+      })
+    }));
+    const cycle = cycles.cycles.find(c => c.id === id);
+    addAuditLog('Submissions Locked', `Locked ${lockType} submissions for cycle: ${cycle?.name}`);
+  };
+
+  const unlockSubmissions = (id, lockType) => {
+    setCycles(prev => ({
+      ...prev,
+      cycles: prev.cycles.map(c => {
+        if (c.id === id) {
+          const locks = { ...c.submissionLocks };
+          if (lockType === 'both') {
+            locks.employees = false;
+            locks.managers = false;
+          } else if (lockType === 'employees') {
+            locks.employees = false;
+          } else if (lockType === 'managers') {
+            locks.managers = false;
+          }
+          return { ...c, submissionLocks: locks };
+        }
+        return c;
+      })
+    }));
+    const cycle = cycles.cycles.find(c => c.id === id);
+    addAuditLog('Submissions Unlocked', `Unlocked ${lockType} submissions for cycle: ${cycle?.name}`);
+  };
+
+  const toggleReview = (id, reviewType, enabled) => {
+    setCycles(prev => ({
+      ...prev,
+      cycles: prev.cycles.map(c => {
+        if (c.id === id) {
+          return {
+            ...c,
+            reviewToggles: { ...c.reviewToggles, [reviewType]: enabled }
+          };
+        }
+        return c;
+      })
+    }));
+    const cycle = cycles.cycles.find(c => c.id === id);
+    addAuditLog('Review Toggle Changed', `${enabled ? 'Enabled' : 'Disabled'} ${reviewType} for cycle: ${cycle?.name}`);
+  };
+
+  const addLateSubmissionOverride = (cycleId, targetEmployee, reason) => {
+    const override = {
+      timestamp: new Date().toISOString(),
+      hrUser: currentUser.name,
+      hrUserCode: currentUser.employeeCode,
+      targetEmployee,
+      reason
+    };
+    setCycles(prev => ({
+      ...prev,
+      cycles: prev.cycles.map(c => {
+        if (c.id === cycleId) {
+          return {
+            ...c,
+            lateSubmissionOverrides: [...(c.lateSubmissionOverrides || []), override]
+          };
+        }
+        return c;
+      })
+    }));
+    const cycle = cycles.cycles.find(c => c.id === cycleId);
+    addAuditLog('Late Submission Override', `HR override for ${targetEmployee} in cycle ${cycle?.name}. Reason: ${reason}`);
+  };
+
+  const setActiveCycle = (cycleId) => {
+    setCycles(prev => ({
+      ...prev,
+      current: cycleId,
+      cycles: prev.cycles.map(c => ({ ...c, isActive: c.id === cycleId }))
+    }));
+    const cycle = cycles.cycles.find(c => c.id === cycleId);
+    addAuditLog('Active Cycle Changed', `Set active cycle to: ${cycle?.name}`);
+  };
+
   const value = {
     employees,
     goals,
@@ -212,7 +367,18 @@ export const AppProvider = ({ children }) => {
     addReview,
     updateReview,
     addReminder,
-    addAuditLog
+    addAuditLog,
+    addCycle,
+    updateCycle,
+    deleteCycle,
+    freezeCycle,
+    unfreezeCycle,
+    lockSubmissions,
+    unlockSubmissions,
+    toggleReview,
+    addLateSubmissionOverride,
+    setActiveCycle,
+    setCycles
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
