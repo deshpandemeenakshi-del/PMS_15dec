@@ -169,6 +169,26 @@ export const AppProvider = ({ children }) => {
     localStorage.setItem(STORAGE_KEYS.OVERRIDE_AUDIT_LOG, JSON.stringify(overrideAuditLog));
   }, [overrideAuditLog]);
 
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.RATING_SCALES, JSON.stringify(ratingScales));
+  }, [ratingScales]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.SCORE_MAPPINGS, JSON.stringify(scoreMappings));
+  }, [scoreMappings]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.NORMALIZATION_SETTINGS, JSON.stringify(normalizationSettings));
+  }, [normalizationSettings]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.ROUNDING_RULES, JSON.stringify(roundingRules));
+  }, [roundingRules]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.RATING_OVERRIDES, JSON.stringify(ratingOverrides));
+  }, [ratingOverrides]);
+
   // Add audit log entry
   const addAuditLog = (action, details) => {
     const entry = {
