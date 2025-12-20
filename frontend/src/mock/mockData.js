@@ -383,6 +383,22 @@ export const mockData = {
       'Permissions': { view: true, edit: true, override: false },
       'Team Review': { view: true, edit: true, override: true }
     },
+    'Super HR': {
+      'My Goals': { view: true, edit: true, override: true },
+      'Self Review': { view: true, edit: true, override: true },
+      'Dashboard': { view: true, edit: true, override: true },
+      'HR Dashboard': { view: true, edit: true, override: true },
+      'Employees': { view: true, edit: true, override: true },
+      'PMS Cycles': { view: true, edit: true, override: true },
+      'Reports': { view: true, edit: true, override: true },
+      'Calibration': { view: true, edit: true, override: true },
+      'Analytics': { view: true, edit: true, override: true },
+      'Reminders': { view: true, edit: true, override: true },
+      'Audit Log': { view: true, edit: true, override: true },
+      'Role Management': { view: true, edit: true, override: true },
+      'Permissions': { view: true, edit: true, override: true },
+      'Team Review': { view: true, edit: true, override: true }
+    },
     'Super Admin': {
       'My Goals': { view: true, edit: true, override: true },
       'Self Review': { view: true, edit: true, override: true },
