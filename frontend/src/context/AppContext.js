@@ -35,7 +35,8 @@ const STORAGE_KEYS = {
   REASSIGNMENT_LOG: 'pms_reassignment_log',
   EXTENSION_LOG: 'pms_extension_log',
   CALIBRATION_DATA: 'pms_calibration_data',
-  CALIBRATION_CHANGE_LOG: 'pms_calibration_change_log'
+  CALIBRATION_CHANGE_LOG: 'pms_calibration_change_log',
+  BELL_CURVE_REFERENCE: 'pms_bell_curve_reference'
 };
 
 export const AppProvider = ({ children }) => {
