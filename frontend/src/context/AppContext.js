@@ -1036,7 +1036,14 @@ export const AppProvider = ({ children }) => {
     extendDeadline,
     updateReviewStatus,
     calculateDaysPending,
-    checkOverdue
+    checkOverdue,
+    // Calibration
+    calibrationData,
+    calibrationChangeLog,
+    updateCalibrationRating,
+    confirmCalibration,
+    resetCalibration,
+    getCalibrationStats
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
