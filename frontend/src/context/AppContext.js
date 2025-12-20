@@ -94,6 +94,32 @@ export const AppProvider = ({ children }) => {
     return stored ? JSON.parse(stored) : mockData.overrideAuditLog || [];
   });
 
+  // Rating & Normalization States
+  const [ratingScales, setRatingScales] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.RATING_SCALES);
+    return stored ? JSON.parse(stored) : mockData.ratingScales;
+  });
+
+  const [scoreMappings, setScoreMappings] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.SCORE_MAPPINGS);
+    return stored ? JSON.parse(stored) : mockData.scoreMappings;
+  });
+
+  const [normalizationSettings, setNormalizationSettings] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.NORMALIZATION_SETTINGS);
+    return stored ? JSON.parse(stored) : mockData.normalizationSettings;
+  });
+
+  const [roundingRules, setRoundingRules] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.ROUNDING_RULES);
+    return stored ? JSON.parse(stored) : mockData.roundingRules;
+  });
+
+  const [ratingOverrides, setRatingOverrides] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.RATING_OVERRIDES);
+    return stored ? JSON.parse(stored) : mockData.ratingOverrides || [];
+  });
+
   // Persist to localStorage whenever state changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
