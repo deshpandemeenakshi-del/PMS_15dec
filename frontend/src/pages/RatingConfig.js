@@ -532,6 +532,7 @@ const RatingConfig = () => {
                         <li>Bell curve data is always hidden from Employees</li>
                         <li>Hidden from Reporting Managers by default</li>
                         <li>HODs can only view if explicitly enabled</li>
+                        <li><strong>HR and Super HR always have full visibility</strong></li>
                         <li>Normalization controls do not auto-adjust ratings</li>
                         <li>They affect visualization and calibration only</li>
                       </ul>
