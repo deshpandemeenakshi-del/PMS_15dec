@@ -33,7 +33,9 @@ const STORAGE_KEYS = {
   REVIEW_STATUSES: 'pms_review_statuses',
   REMINDER_HISTORY: 'pms_reminder_history',
   REASSIGNMENT_LOG: 'pms_reassignment_log',
-  EXTENSION_LOG: 'pms_extension_log'
+  EXTENSION_LOG: 'pms_extension_log',
+  CALIBRATION_DATA: 'pms_calibration_data',
+  CALIBRATION_CHANGE_LOG: 'pms_calibration_change_log'
 };
 
 export const AppProvider = ({ children }) => {
