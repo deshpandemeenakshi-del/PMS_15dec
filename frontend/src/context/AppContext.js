@@ -165,6 +165,12 @@ export const AppProvider = ({ children }) => {
     return stored ? JSON.parse(stored) : mockData.calibrationChangeLog || [];
   });
 
+  // Bell Curve Reference
+  const [bellCurveReference, setBellCurveReference] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.BELL_CURVE_REFERENCE);
+    return stored ? JSON.parse(stored) : mockData.bellCurveReference;
+  });
+
   // Persist to localStorage whenever state changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
