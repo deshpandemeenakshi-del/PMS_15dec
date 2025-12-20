@@ -67,6 +67,7 @@ const RoleManagement = () => {
     'Reviewer4',
     'Functional Head',
     'HR',
+    'Super HR',
     'Super Admin',
     'CEO'
   ];
