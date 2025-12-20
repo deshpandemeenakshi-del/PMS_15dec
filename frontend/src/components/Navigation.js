@@ -14,6 +14,7 @@ const Navigation = () => {
     { path: '/employees', label: 'Employees', icon: Users, module: 'Employees' },
     { path: '/cycles', label: 'PMS Cycles', icon: Calendar, module: 'PMS Cycles' },
     { path: '/rating-config', label: 'Rating Config', icon: Settings, module: 'PMS Cycles' },
+    { path: '/calibration', label: 'Calibration', icon: Settings, module: 'Calibration' },
     { path: '/reviews', label: 'Reviews', icon: ClipboardCheck, module: 'Self Review' },
     { path: '/reports', label: 'Reports', icon: BarChart3, module: 'Reports' },
     { path: '/reminders', label: 'Reminders', icon: Bell, module: 'Reminders' },
