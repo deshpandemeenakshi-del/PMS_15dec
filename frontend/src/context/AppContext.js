@@ -68,6 +68,27 @@ export const AppProvider = ({ children }) => {
     return stored ? JSON.parse(stored) : employees[0];
   });
 
+  // RBAC States
+  const [userRoleMapping, setUserRoleMapping] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.USER_ROLE_MAPPING);
+    return stored ? JSON.parse(stored) : mockData.userRoleMapping;
+  });
+
+  const [rolePermissions, setRolePermissions] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.ROLE_PERMISSIONS);
+    return stored ? JSON.parse(stored) : mockData.rolePermissions;
+  });
+
+  const [overrideActions, setOverrideActions] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.OVERRIDE_ACTIONS);
+    return stored ? JSON.parse(stored) : mockData.overrideActions;
+  });
+
+  const [overrideAuditLog, setOverrideAuditLog] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.OVERRIDE_AUDIT_LOG);
+    return stored ? JSON.parse(stored) : mockData.overrideAuditLog || [];
+  });
+
   // Persist to localStorage whenever state changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
