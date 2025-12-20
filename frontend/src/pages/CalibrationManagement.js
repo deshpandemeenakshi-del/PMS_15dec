@@ -201,11 +201,11 @@ const CalibrationManagement = () => {
 
   const getRatingColor = (rating) => {
     const colors = {
-      'R1': 'bg-red-100 text-red-800',
-      'R2': 'bg-orange-100 text-orange-800',
-      'R3': 'bg-yellow-100 text-yellow-800',
-      'R4': 'bg-blue-100 text-blue-800',
-      'R5': 'bg-green-100 text-green-800'
+      'R1': 'bg-green-100 text-green-800',     // Best - Outstanding
+      'R2': 'bg-blue-100 text-blue-800',       // Exceeds Expectations
+      'R3': 'bg-yellow-100 text-yellow-800',   // Meets Expectations
+      'R4': 'bg-orange-100 text-orange-800',   // Meets Some Expectations
+      'R5': 'bg-red-100 text-red-800'          // Worst - Needs Improvement
     };
     return colors[rating] || 'bg-gray-100 text-gray-800';
   };
