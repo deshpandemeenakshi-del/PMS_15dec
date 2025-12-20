@@ -708,6 +708,136 @@ export const AppProvider = ({ children }) => {
     return value;
   };
 
+  // HR Dashboard Operations
+  const updateOverdueConfig = (thresholdDays, cooldownHours) => {
+    setOverdueConfig({
+      thresholdDays,
+      reminderCooldownHours: cooldownHours,
+      updatedBy: currentUser.name,
+      updatedAt: new Date().toISOString()
+    });
+    addAuditLog('Overdue Config Updated', `Threshold: ${thresholdDays} days, Cooldown: ${cooldownHours} hours`);
+  };
+
+  const sendReminder = (recipients, message, cycleId, mode = 'Email') => {
+    const now = new Date().toISOString();
+    const newReminders = recipients.map(recipient => ({
+      id: `RH-${Date.now()}-${recipient.employeeCode}`,
+      sentTo: recipient.employeeCode,
+      recipientName: recipient.name,
+      role: recipient.role || 'Employee',
+      sentBy: currentUser.name,
+      sentByCode: currentUser.employeeCode,
+      date: now,
+      mode,
+      message,
+      cycleId
+    }));
+
+    setReminderHistory(prev => [...newReminders, ...prev]);
+    addAuditLog('Reminders Sent', `Sent ${recipients.length} reminder(s) for cycle ${cycleId}`);
+    
+    return newReminders;
+  };
+
+  const reassignReviewer = (employeeCode, employeeName, oldReviewer, oldReviewerName, newReviewer, newReviewerName, reason, cycleId) => {
+    const reassignment = {
+      id: `RA-${Date.now()}`,
+      employeeCode,
+      employeeName,
+      oldReviewer,
+      oldReviewerName,
+      newReviewer,
+      newReviewerName,
+      reason,
+      changedBy: currentUser.name,
+      changedByCode: currentUser.employeeCode,
+      date: new Date().toISOString(),
+      cycleId
+    };
+
+    setReassignmentLog(prev => [reassignment, ...prev]);
+    
+    // Update review status with new reviewer
+    setReviewStatuses(prev => prev.map(rs => 
+      rs.employeeCode === employeeCode && rs.cycleId === cycleId
+        ? { ...rs, reviewerId: newReviewer, reviewerName: newReviewerName, lastActionDate: new Date().toISOString() }
+        : rs
+    ));
+
+    addAuditLog('Reviewer Reassigned', `${employeeName}: ${oldReviewerName} → ${newReviewerName}. Reason: ${reason}`);
+    return reassignment;
+  };
+
+  const extendDeadline = (scope, targetCode, targetName, oldDate, newDate, reason, cycleId) => {
+    const extension = {
+      id: `EXT-${Date.now()}`,
+      scope,
+      targetCode,
+      targetName,
+      oldDate,
+      newDate,
+      reason,
+      changedBy: currentUser.name,
+      changedByCode: currentUser.employeeCode,
+      date: new Date().toISOString(),
+      cycleId
+    };
+
+    setExtensionLog(prev => [extension, ...prev]);
+    
+    // Update review status deadline
+    if (scope === 'Individual') {
+      setReviewStatuses(prev => prev.map(rs => 
+        rs.employeeCode === targetCode && rs.cycleId === cycleId
+          ? { ...rs, deadline: newDate, lastActionDate: new Date().toISOString() }
+          : rs
+      ));
+    } else if (scope === 'Department') {
+      setReviewStatuses(prev => prev.map(rs => 
+        rs.department === targetName && rs.cycleId === cycleId
+          ? { ...rs, deadline: newDate, lastActionDate: new Date().toISOString() }
+          : rs
+      ));
+    } else if (scope === 'Cycle') {
+      setReviewStatuses(prev => prev.map(rs => 
+        rs.cycleId === cycleId
+          ? { ...rs, deadline: newDate, lastActionDate: new Date().toISOString() }
+          : rs
+      ));
+    }
+
+    addAuditLog('Deadline Extended', `${scope}: ${targetName}. ${oldDate} → ${newDate}. Reason: ${reason}`);
+    return extension;
+  };
+
+  const updateReviewStatus = (employeeCode, cycleId, newStatus) => {
+    setReviewStatuses(prev => prev.map(rs => 
+      rs.employeeCode === employeeCode && rs.cycleId === cycleId
+        ? { 
+            ...rs, 
+            status: newStatus, 
+            lastActionDate: new Date().toISOString(),
+            ...(newStatus.includes('Pending') ? {} : { completedAt: new Date().toISOString() })
+          }
+        : rs
+    ));
+  };
+
+  const calculateDaysPending = (lastActionDate, deadline) => {
+    if (!lastActionDate) lastActionDate = new Date().toISOString();
+    const last = new Date(lastActionDate);
+    const now = new Date();
+    return Math.floor((now - last) / (1000 * 60 * 60 * 24));
+  };
+
+  const checkOverdue = (deadline, thresholdDays) => {
+    const deadlineDate = new Date(deadline);
+    const now = new Date();
+    const daysUntilDeadline = Math.floor((deadlineDate - now) / (1000 * 60 * 60 * 24));
+    return daysUntilDeadline < -thresholdDays;
+  };
+
   const value = {
     employees,
     goals,
