@@ -746,5 +746,84 @@ export const mockData = {
       date: '2025-11-10T10:00:00Z',
       cycleId: 'H1-2025'
     }
-  ]
+  ],
+
+  // Calibration Data (Department-wise)
+  calibrationData: [
+    {
+      id: 'CAL001',
+      employeeCode: 'EMP001',
+      employeeName: 'John Doe',
+      department: 'Engineering',
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      selfRating: 'R4',
+      managerRating: 'R3',
+      finalProposedRating: 'R3',
+      originalFinalRating: 'R3',
+      status: 'Not Started',
+      calibrationNotes: '',
+      lastModifiedBy: null,
+      lastModifiedAt: null,
+      confirmedBy: null,
+      confirmedAt: null
+    },
+    {
+      id: 'CAL002',
+      employeeCode: 'EMP002',
+      employeeName: 'Jane Smith',
+      department: 'Engineering',
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      selfRating: 'R5',
+      managerRating: 'R4',
+      finalProposedRating: 'R4',
+      originalFinalRating: 'R4',
+      status: 'Not Started',
+      calibrationNotes: '',
+      lastModifiedBy: null,
+      lastModifiedAt: null,
+      confirmedBy: null,
+      confirmedAt: null
+    },
+    {
+      id: 'CAL003',
+      employeeCode: 'EMP003',
+      employeeName: 'Mike Johnson',
+      department: 'Sales',
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      selfRating: 'R3',
+      managerRating: 'R3',
+      finalProposedRating: 'R3',
+      originalFinalRating: 'R3',
+      status: 'Not Started',
+      calibrationNotes: '',
+      lastModifiedBy: null,
+      lastModifiedAt: null,
+      confirmedBy: null,
+      confirmedAt: null
+    },
+    {
+      id: 'CAL004',
+      employeeCode: 'EMP007',
+      employeeName: 'Emily Davis',
+      department: 'Engineering',
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      selfRating: 'R4',
+      managerRating: 'R4',
+      finalProposedRating: 'R4',
+      originalFinalRating: 'R4',
+      status: 'Not Started',
+      calibrationNotes: '',
+      lastModifiedBy: null,
+      lastModifiedAt: null,
+      confirmedBy: null,
+      confirmedAt: null
+    }
+  ],
+
+  // Calibration Change Log
+  calibrationChangeLog: []
 };
