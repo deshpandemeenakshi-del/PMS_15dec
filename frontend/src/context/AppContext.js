@@ -19,7 +19,11 @@ const STORAGE_KEYS = {
   AUDIT_LOG: 'pms_audit_log',
   REMINDERS: 'pms_reminders',
   CURRENT_ROLE: 'pms_current_role',
-  CURRENT_USER: 'pms_current_user'
+  CURRENT_USER: 'pms_current_user',
+  USER_ROLE_MAPPING: 'pms_user_role_mapping',
+  ROLE_PERMISSIONS: 'pms_role_permissions',
+  OVERRIDE_ACTIONS: 'pms_override_actions',
+  OVERRIDE_AUDIT_LOG: 'pms_override_audit_log'
 };
 
 export const AppProvider = ({ children }) => {
