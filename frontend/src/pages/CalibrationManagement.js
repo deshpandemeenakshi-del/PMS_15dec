@@ -342,11 +342,11 @@ const CalibrationManagement = () => {
                     <div className="w-full bg-gray-200 rounded-full h-8 relative">
                       <div
                         className={`h-8 rounded-full flex items-center justify-end px-3 text-sm font-medium transition-all ${
-                          item.rating === 'R1' ? 'bg-red-500 text-white' :
-                          item.rating === 'R2' ? 'bg-orange-500 text-white' :
-                          item.rating === 'R3' ? 'bg-yellow-500 text-gray-900' :
-                          item.rating === 'R4' ? 'bg-blue-500 text-white' :
-                          'bg-green-500 text-white'
+                          item.rating === 'R1' ? 'bg-green-500 text-white' :      // Best
+                          item.rating === 'R2' ? 'bg-blue-500 text-white' :       // Exceeds
+                          item.rating === 'R3' ? 'bg-yellow-500 text-gray-900' :  // Meets
+                          item.rating === 'R4' ? 'bg-orange-500 text-white' :     // Some
+                          'bg-red-500 text-white'                                  // Needs Improvement
                         }`}
                         style={{ width: `${Math.max(item.percentage, 5)}%` }}
                       >
