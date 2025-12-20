@@ -8,6 +8,7 @@ const Navigation = () => {
 
   const navItems = [
     { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, module: 'Dashboard' },
+    { path: '/hr-dashboard', label: 'HR Dashboard', icon: LayoutDashboard, module: 'HR Dashboard' },
     { path: '/reviewer-dashboard', label: 'Reviewer Dashboard', icon: LayoutDashboard, module: 'Dashboard' },
     { path: '/my-goals', label: 'My Goals', icon: Target, module: 'My Goals' },
     { path: '/employees', label: 'Employees', icon: Users, module: 'Employees' },
