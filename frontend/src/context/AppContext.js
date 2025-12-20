@@ -122,6 +122,22 @@ export const AppProvider = ({ children }) => {
     localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
   }, [currentUser]);
 
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.USER_ROLE_MAPPING, JSON.stringify(userRoleMapping));
+  }, [userRoleMapping]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.ROLE_PERMISSIONS, JSON.stringify(rolePermissions));
+  }, [rolePermissions]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.OVERRIDE_ACTIONS, JSON.stringify(overrideActions));
+  }, [overrideActions]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.OVERRIDE_AUDIT_LOG, JSON.stringify(overrideAuditLog));
+  }, [overrideAuditLog]);
+
   // Add audit log entry
   const addAuditLog = (action, details) => {
     const entry = {
