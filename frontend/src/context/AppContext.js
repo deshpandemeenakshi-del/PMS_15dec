@@ -978,6 +978,75 @@ export const AppProvider = ({ children }) => {
     };
   };
 
+  // Bell Curve Analytics Operations
+  const calculateActualDistribution = (data, filterType = 'organization', filterValue = null) => {
+    let filteredData = data;
+    
+    if (filterType === 'department' && filterValue) {
+      filteredData = data.filter(d => d.department === filterValue);
+    } else if (filterType === 'manager' && filterValue) {
+      filteredData = data.filter(d => d.reviewerId === filterValue);
+    } else if (filterType === 'hod' && filterValue) {
+      filteredData = data.filter(d => d.hodId === filterValue);
+    }
+
+    const total = filteredData.length;
+    if (total === 0) return [];
+
+    const ratingCounts = {};
+    filteredData.forEach(item => {
+      const rating = item.finalProposedRating || item.finalRating;
+      ratingCounts[rating] = (ratingCounts[rating] || 0) + 1;
+    });
+
+    return bellCurveReference.model.map(ref => {
+      const actualCount = ratingCounts[ref.rating] || 0;
+      const actualPercent = ((actualCount / total) * 100).toFixed(1);
+      const variance = (parseFloat(actualPercent) - ref.referencePercent).toFixed(1);
+      const isLargeVariance = Math.abs(parseFloat(variance)) > bellCurveReference.varianceThreshold;
+
+      return {
+        rating: ref.rating,
+        actualCount,
+        actualPercent: parseFloat(actualPercent),
+        referencePercent: ref.referencePercent,
+        variance: parseFloat(variance),
+        isLargeVariance,
+        description: ref.description
+      };
+    });
+  };
+
+  const getManagerAlignmentScore = (managerId, data) => {
+    const managerData = data.filter(d => d.reviewerId === managerId);
+    if (managerData.length === 0) return { score: 0, label: 'No Data', alignment: 'unknown' };
+
+    const distribution = calculateActualDistribution(data, 'manager', managerId);
+    
+    // Calculate alignment score (0-100, where 100 is perfect alignment)
+    const totalVariance = distribution.reduce((sum, item) => sum + Math.abs(item.variance), 0);
+    const maxVariance = 100 * distribution.length; // Maximum possible variance
+    const alignmentScore = Math.max(0, 100 - (totalVariance / maxVariance * 100));
+
+    let label = 'Closely Aligned';
+    let alignment = 'close';
+    
+    if (alignmentScore < 60) {
+      label = 'Highly Skewed';
+      alignment = 'high';
+    } else if (alignmentScore < 80) {
+      label = 'Moderately Skewed';
+      alignment = 'moderate';
+    }
+
+    return {
+      score: alignmentScore.toFixed(1),
+      label,
+      alignment,
+      distribution
+    };
+  };
+
   const value = {
     employees,
     goals,
