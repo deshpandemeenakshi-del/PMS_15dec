@@ -273,5 +273,181 @@ export const mockData = {
         createdAt: '2024-07-01T10:00:00Z'
       }
     ]
-  }
+  },
+
+  // RBAC: User Role Mapping with History
+  userRoleMapping: [
+    {
+      id: 'URM001',
+      userId: '1',
+      userName: 'John Doe',
+      userCode: 'EMP001',
+      role: 'Employee',
+      effectiveFrom: '2024-01-01',
+      effectiveTo: null,
+      assignedBy: 'System',
+      assignedByCode: 'SYSTEM',
+      isActive: true,
+      createdAt: '2024-01-01T10:00:00Z'
+    },
+    {
+      id: 'URM002',
+      userId: '4',
+      userName: 'Sarah Williams',
+      userCode: 'EMP004',
+      role: 'HR',
+      effectiveFrom: '2024-01-01',
+      effectiveTo: null,
+      assignedBy: 'System',
+      assignedByCode: 'SYSTEM',
+      isActive: true,
+      createdAt: '2024-01-01T10:00:00Z'
+    },
+    {
+      id: 'URM003',
+      userId: '5',
+      userName: 'Robert Brown',
+      userCode: 'EMP005',
+      role: 'Reporting Manager',
+      effectiveFrom: '2024-01-01',
+      effectiveTo: null,
+      assignedBy: 'System',
+      assignedByCode: 'SYSTEM',
+      isActive: true,
+      createdAt: '2024-01-01T10:00:00Z'
+    }
+  ],
+
+  // RBAC: Role Permission Matrix
+  rolePermissions: {
+    'Employee': {
+      'My Goals': { view: true, edit: true, override: false },
+      'Self Review': { view: true, edit: true, override: false },
+      'Dashboard': { view: false, edit: false, override: false },
+      'HR Dashboard': { view: false, edit: false, override: false },
+      'Employees': { view: false, edit: false, override: false },
+      'PMS Cycles': { view: false, edit: false, override: false },
+      'Reports': { view: false, edit: false, override: false },
+      'Calibration': { view: false, edit: false, override: false },
+      'Analytics': { view: false, edit: false, override: false },
+      'Reminders': { view: false, edit: false, override: false },
+      'Audit Log': { view: false, edit: false, override: false },
+      'Role Management': { view: false, edit: false, override: false },
+      'Permissions': { view: false, edit: false, override: false }
+    },
+    'Reporting Manager': {
+      'My Goals': { view: true, edit: true, override: false },
+      'Self Review': { view: true, edit: true, override: false },
+      'Dashboard': { view: true, edit: false, override: false },
+      'HR Dashboard': { view: false, edit: false, override: false },
+      'Employees': { view: false, edit: false, override: false },
+      'PMS Cycles': { view: false, edit: false, override: false },
+      'Reports': { view: false, edit: false, override: false },
+      'Calibration': { view: false, edit: false, override: false },
+      'Analytics': { view: false, edit: false, override: false },
+      'Reminders': { view: false, edit: false, override: false },
+      'Audit Log': { view: false, edit: false, override: false },
+      'Role Management': { view: false, edit: false, override: false },
+      'Permissions': { view: false, edit: false, override: false },
+      'Team Review': { view: true, edit: true, override: false }
+    },
+    'Reviewer1': {
+      'My Goals': { view: true, edit: true, override: false },
+      'Self Review': { view: true, edit: true, override: false },
+      'Dashboard': { view: true, edit: false, override: false },
+      'HR Dashboard': { view: false, edit: false, override: false },
+      'Employees': { view: false, edit: false, override: false },
+      'PMS Cycles': { view: false, edit: false, override: false },
+      'Reports': { view: false, edit: false, override: false },
+      'Calibration': { view: false, edit: false, override: false },
+      'Analytics': { view: false, edit: false, override: false },
+      'Reminders': { view: false, edit: false, override: false },
+      'Audit Log': { view: false, edit: false, override: false },
+      'Role Management': { view: false, edit: false, override: false },
+      'Permissions': { view: false, edit: false, override: false },
+      'Team Review': { view: true, edit: true, override: false }
+    },
+    'HR': {
+      'My Goals': { view: true, edit: true, override: false },
+      'Self Review': { view: true, edit: true, override: false },
+      'Dashboard': { view: true, edit: true, override: false },
+      'HR Dashboard': { view: true, edit: true, override: false },
+      'Employees': { view: true, edit: true, override: false },
+      'PMS Cycles': { view: true, edit: true, override: false },
+      'Reports': { view: true, edit: false, override: false },
+      'Calibration': { view: true, edit: true, override: true },
+      'Analytics': { view: true, edit: false, override: false },
+      'Reminders': { view: true, edit: true, override: false },
+      'Audit Log': { view: true, edit: false, override: false },
+      'Role Management': { view: true, edit: true, override: false },
+      'Permissions': { view: true, edit: true, override: false },
+      'Team Review': { view: true, edit: true, override: true }
+    },
+    'Super Admin': {
+      'My Goals': { view: true, edit: true, override: true },
+      'Self Review': { view: true, edit: true, override: true },
+      'Dashboard': { view: true, edit: true, override: true },
+      'HR Dashboard': { view: true, edit: true, override: true },
+      'Employees': { view: true, edit: true, override: true },
+      'PMS Cycles': { view: true, edit: true, override: true },
+      'Reports': { view: true, edit: true, override: true },
+      'Calibration': { view: true, edit: true, override: true },
+      'Analytics': { view: true, edit: true, override: true },
+      'Reminders': { view: true, edit: true, override: true },
+      'Audit Log': { view: true, edit: true, override: true },
+      'Role Management': { view: true, edit: true, override: true },
+      'Permissions': { view: true, edit: true, override: true },
+      'Team Review': { view: true, edit: true, override: true }
+    },
+    'CEO': {
+      'My Goals': { view: true, edit: true, override: false },
+      'Self Review': { view: true, edit: true, override: false },
+      'Dashboard': { view: true, edit: false, override: false },
+      'HR Dashboard': { view: false, edit: false, override: false },
+      'Employees': { view: true, edit: false, override: false },
+      'PMS Cycles': { view: false, edit: false, override: false },
+      'Reports': { view: true, edit: false, override: false },
+      'Calibration': { view: false, edit: false, override: false },
+      'Analytics': { view: false, edit: false, override: false },
+      'Reminders': { view: false, edit: false, override: false },
+      'Audit Log': { view: false, edit: false, override: false },
+      'Role Management': { view: false, edit: false, override: false },
+      'Permissions': { view: false, edit: false, override: false }
+    },
+    'Functional Head': {
+      'My Goals': { view: true, edit: true, override: false },
+      'Self Review': { view: true, edit: true, override: false },
+      'Dashboard': { view: true, edit: false, override: false },
+      'HR Dashboard': { view: false, edit: false, override: false },
+      'Employees': { view: false, edit: false, override: false },
+      'PMS Cycles': { view: false, edit: false, override: false },
+      'Reports': { view: true, edit: false, override: false },
+      'Calibration': { view: false, edit: false, override: false },
+      'Analytics': { view: false, edit: false, override: false },
+      'Reminders': { view: false, edit: false, override: false },
+      'Audit Log': { view: false, edit: false, override: false },
+      'Role Management': { view: false, edit: false, override: false },
+      'Permissions': { view: false, edit: false, override: false }
+    }
+  },
+
+  // RBAC: Override Actions Configuration
+  overrideActions: [
+    { role: 'HR', action: 'Edit Ratings', allowed: true },
+    { role: 'HR', action: 'Reopen Reviews', allowed: true },
+    { role: 'HR', action: 'Reassign Reviewer', allowed: true },
+    { role: 'HR', action: 'Edit Frozen Cycle', allowed: true },
+    { role: 'Super Admin', action: 'Edit Ratings', allowed: true },
+    { role: 'Super Admin', action: 'Reopen Reviews', allowed: true },
+    { role: 'Super Admin', action: 'Reassign Reviewer', allowed: true },
+    { role: 'Super Admin', action: 'Edit Frozen Cycle', allowed: true },
+    { role: 'Super Admin', action: 'Remove Super Admin Role', allowed: true },
+    { role: 'Reporting Manager', action: 'Edit Ratings', allowed: false },
+    { role: 'Reporting Manager', action: 'Reopen Reviews', allowed: false },
+    { role: 'Employee', action: 'Edit Ratings', allowed: false },
+    { role: 'Employee', action: 'Reopen Reviews', allowed: false }
+  ],
+
+  // RBAC: Override Audit Log
+  overrideAuditLog: []
 };
