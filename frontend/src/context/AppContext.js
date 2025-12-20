@@ -859,6 +859,114 @@ export const AppProvider = ({ children }) => {
     return daysUntilDeadline < -thresholdDays;
   };
 
+  // Calibration Operations
+  const updateCalibrationRating = (employeeCode, cycleId, newRating, notes = '') => {
+    setCalibrationData(prev => prev.map(cal => {
+      if (cal.employeeCode === employeeCode && cal.cycleId === cycleId) {
+        const oldRating = cal.finalProposedRating;
+        const status = cal.status === 'Not Started' ? 'In Progress' : cal.status;
+        
+        // Log the change (draft)
+        if (oldRating !== newRating) {
+          const changeEntry = {
+            id: `CALCHG-${Date.now()}`,
+            employeeCode: cal.employeeCode,
+            employeeName: cal.employeeName,
+            department: cal.department,
+            cycleId,
+            fieldChanged: 'Final Proposed Rating',
+            oldValue: oldRating,
+            newValue: newRating,
+            justification: notes,
+            changedBy: currentUser.name,
+            changedByCode: currentUser.employeeCode,
+            changedAt: new Date().toISOString(),
+            isDraft: status !== 'Confirmed'
+          };
+          setCalibrationChangeLog(prevLog => [changeEntry, ...prevLog]);
+        }
+        
+        return {
+          ...cal,
+          finalProposedRating: newRating,
+          calibrationNotes: notes,
+          status,
+          lastModifiedBy: currentUser.name,
+          lastModifiedAt: new Date().toISOString()
+        };
+      }
+      return cal;
+    }));
+  };
+
+  const confirmCalibration = (cycleId, department) => {
+    // Confirm all calibrations for the department in this cycle
+    setCalibrationData(prev => prev.map(cal => {
+      if (cal.cycleId === cycleId && cal.department === department && cal.status !== 'Confirmed') {
+        // Log confirmation
+        addAuditLog('Calibration Confirmed', 
+          `Confirmed calibration for ${cal.employeeName} (${cal.department}). Final Rating: ${cal.finalProposedRating}`
+        );
+        
+        return {
+          ...cal,
+          status: 'Confirmed',
+          confirmedBy: currentUser.name,
+          confirmedAt: new Date().toISOString()
+        };
+      }
+      return cal;
+    }));
+
+    // Mark all draft changes as confirmed
+    setCalibrationChangeLog(prev => prev.map(log => {
+      if (log.cycleId === cycleId && log.department === department && log.isDraft) {
+        return { ...log, isDraft: false };
+      }
+      return log;
+    }));
+
+    addAuditLog('Department Calibration Confirmed', 
+      `Confirmed all calibrations for ${department} in cycle ${cycleId}`
+    );
+  };
+
+  const resetCalibration = (employeeCode, cycleId) => {
+    setCalibrationData(prev => prev.map(cal => {
+      if (cal.employeeCode === employeeCode && cal.cycleId === cycleId) {
+        return {
+          ...cal,
+          finalProposedRating: cal.originalFinalRating,
+          calibrationNotes: '',
+          status: 'Not Started',
+          lastModifiedBy: null,
+          lastModifiedAt: null
+        };
+      }
+      return cal;
+    }));
+  };
+
+  const getCalibrationStats = (cycleId, department) => {
+    const deptData = calibrationData.filter(cal => 
+      cal.cycleId === cycleId && cal.department === department
+    );
+    
+    const ratingCounts = {};
+    deptData.forEach(cal => {
+      const rating = cal.finalProposedRating;
+      ratingCounts[rating] = (ratingCounts[rating] || 0) + 1;
+    });
+
+    return {
+      total: deptData.length,
+      ratingCounts,
+      notStarted: deptData.filter(cal => cal.status === 'Not Started').length,
+      inProgress: deptData.filter(cal => cal.status === 'In Progress').length,
+      confirmed: deptData.filter(cal => cal.status === 'Confirmed').length
+    };
+  };
+
   const value = {
     employees,
     goals,
