@@ -894,7 +894,20 @@ export const AppProvider = ({ children }) => {
     updateRoundingRule,
     overrideRating,
     getRatingForScore,
-    applyRounding
+    applyRounding,
+    // HR Dashboard
+    overdueConfig,
+    reviewStatuses,
+    reminderHistory,
+    reassignmentLog,
+    extensionLog,
+    updateOverdueConfig,
+    sendReminder,
+    reassignReviewer,
+    extendDeadline,
+    updateReviewStatus,
+    calculateDaysPending,
+    checkOverdue
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
