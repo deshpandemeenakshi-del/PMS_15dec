@@ -527,7 +527,21 @@ export const AppProvider = ({ children }) => {
     toggleReview,
     addLateSubmissionOverride,
     setActiveCycle,
-    setCycles
+    setCycles,
+    // RBAC
+    userRoleMapping,
+    rolePermissions,
+    overrideActions,
+    overrideAuditLog,
+    assignUserRole,
+    removeUserRole,
+    updateRolePermission,
+    updateOverrideAction,
+    logOverride,
+    checkPermission,
+    canOverride,
+    getUserActiveRoles,
+    getUserRoleHistory
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
