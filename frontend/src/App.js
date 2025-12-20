@@ -47,6 +47,8 @@ function App() {
               <Route path="/reports" element={<Reports />} />
               <Route path="/reminders" element={<Reminders />} />
               <Route path="/audit" element={<AuditLog />} />
+              <Route path="/role-management" element={<RoleManagement />} />
+              <Route path="/permissions" element={<PermissionConfig />} />
             </Routes>
           </main>
           <Toaster />
