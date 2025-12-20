@@ -471,5 +471,163 @@ export const mockData = {
   ],
 
   // RBAC: Override Audit Log
-  overrideAuditLog: []
+  overrideAuditLog: [],
+
+  // Rating Scale & Normalization Configuration
+  ratingScales: {
+    'H1-2025': {
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      ratings: [
+        { code: 'R1', label: 'R1', active: true, description: 'Needs Improvement' },
+        { code: 'R2', label: 'R2', active: true, description: 'Meets Some Expectations' },
+        { code: 'R3', label: 'R3', active: true, description: 'Meets Expectations' },
+        { code: 'R4', label: 'R4', active: true, description: 'Exceeds Expectations' },
+        { code: 'R5', label: 'R5', active: true, description: 'Outstanding' }
+      ],
+      isLocked: false,
+      createdAt: '2025-01-15T10:00:00Z'
+    },
+    'H2-2024': {
+      cycleId: 'H2-2024',
+      cycleName: 'H2 2024 (Oct-Mar)',
+      ratings: [
+        { code: 'R1', label: 'R1', active: true, description: 'Needs Improvement' },
+        { code: 'R2', label: 'R2', active: true, description: 'Meets Some Expectations' },
+        { code: 'R3', label: 'R3', active: true, description: 'Meets Expectations' },
+        { code: 'R4', label: 'R4', active: true, description: 'Exceeds Expectations' },
+        { code: 'R5', label: 'R5', active: true, description: 'Outstanding' }
+      ],
+      isLocked: true,
+      createdAt: '2024-07-01T10:00:00Z'
+    }
+  },
+
+  // Score to Rating Mapping (Versioned per Cycle)
+  scoreMappings: {
+    'H1-2025': {
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      version: 1,
+      currentMapping: [
+        { scoreFrom: 0.00, scoreTo: 2.50, rating: 'R1' },
+        { scoreFrom: 2.51, scoreTo: 3.25, rating: 'R2' },
+        { scoreFrom: 3.26, scoreTo: 4.00, rating: 'R3' },
+        { scoreFrom: 4.01, scoreTo: 4.75, rating: 'R4' },
+        { scoreFrom: 4.76, scoreTo: 5.00, rating: 'R5' }
+      ],
+      history: [
+        {
+          version: 1,
+          mapping: [
+            { scoreFrom: 0.00, scoreTo: 2.50, rating: 'R1' },
+            { scoreFrom: 2.51, scoreTo: 3.25, rating: 'R2' },
+            { scoreFrom: 3.26, scoreTo: 4.00, rating: 'R3' },
+            { scoreFrom: 4.01, scoreTo: 4.75, rating: 'R4' },
+            { scoreFrom: 4.76, scoreTo: 5.00, rating: 'R5' }
+          ],
+          effectiveFrom: '2025-01-15T10:00:00Z',
+          createdBy: 'System',
+          createdAt: '2025-01-15T10:00:00Z'
+        }
+      ],
+      createdAt: '2025-01-15T10:00:00Z',
+      updatedAt: '2025-01-15T10:00:00Z'
+    },
+    'H2-2024': {
+      cycleId: 'H2-2024',
+      cycleName: 'H2 2024 (Oct-Mar)',
+      version: 2,
+      currentMapping: [
+        { scoreFrom: 0.00, scoreTo: 2.00, rating: 'R1' },
+        { scoreFrom: 2.01, scoreTo: 3.00, rating: 'R2' },
+        { scoreFrom: 3.01, scoreTo: 4.00, rating: 'R3' },
+        { scoreFrom: 4.01, scoreTo: 4.50, rating: 'R4' },
+        { scoreFrom: 4.51, scoreTo: 5.00, rating: 'R5' }
+      ],
+      history: [
+        {
+          version: 1,
+          mapping: [
+            { scoreFrom: 0.00, scoreTo: 2.50, rating: 'R1' },
+            { scoreFrom: 2.51, scoreTo: 3.25, rating: 'R2' },
+            { scoreFrom: 3.26, scoreTo: 4.00, rating: 'R3' },
+            { scoreFrom: 4.01, scoreTo: 4.75, rating: 'R4' },
+            { scoreFrom: 4.76, scoreTo: 5.00, rating: 'R5' }
+          ],
+          effectiveFrom: '2024-07-01T10:00:00Z',
+          createdBy: 'System',
+          createdAt: '2024-07-01T10:00:00Z'
+        },
+        {
+          version: 2,
+          mapping: [
+            { scoreFrom: 0.00, scoreTo: 2.00, rating: 'R1' },
+            { scoreFrom: 2.01, scoreTo: 3.00, rating: 'R2' },
+            { scoreFrom: 3.01, scoreTo: 4.00, rating: 'R3' },
+            { scoreFrom: 4.01, scoreTo: 4.50, rating: 'R4' },
+            { scoreFrom: 4.51, scoreTo: 5.00, rating: 'R5' }
+          ],
+          effectiveFrom: '2024-09-15T10:00:00Z',
+          createdBy: 'Sarah Williams',
+          createdAt: '2024-09-15T10:00:00Z'
+        }
+      ],
+      createdAt: '2024-07-01T10:00:00Z',
+      updatedAt: '2024-09-15T10:00:00Z'
+    }
+  },
+
+  // Normalization Settings (per Cycle)
+  normalizationSettings: {
+    'H1-2025': {
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      forcedDistribution: false,
+      bellCurveVisibility: {
+        organization: true,
+        department: true,
+        hod: false
+      },
+      createdAt: '2025-01-15T10:00:00Z',
+      updatedAt: '2025-01-15T10:00:00Z'
+    },
+    'H2-2024': {
+      cycleId: 'H2-2024',
+      cycleName: 'H2 2024 (Oct-Mar)',
+      forcedDistribution: true,
+      bellCurveVisibility: {
+        organization: true,
+        department: true,
+        hod: true
+      },
+      createdAt: '2024-07-01T10:00:00Z',
+      updatedAt: '2024-07-01T10:00:00Z'
+    }
+  },
+
+  // Rounding Rules (per Cycle)
+  roundingRules: {
+    'H1-2025': {
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      rule: '2_decimal', // '2_decimal' or 'nearest_0_10'
+      description: '2 decimal places',
+      canEdit: true,
+      createdAt: '2025-01-15T10:00:00Z',
+      updatedAt: '2025-01-15T10:00:00Z'
+    },
+    'H2-2024': {
+      cycleId: 'H2-2024',
+      cycleName: 'H2 2024 (Oct-Mar)',
+      rule: 'nearest_0_10',
+      description: 'Nearest 0.10',
+      canEdit: false,
+      createdAt: '2024-07-01T10:00:00Z',
+      updatedAt: '2024-07-01T10:00:00Z'
+    }
+  },
+
+  // Rating Overrides (HR Admin)
+  ratingOverrides: []
 };
