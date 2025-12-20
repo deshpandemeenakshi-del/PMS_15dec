@@ -253,6 +253,14 @@ export const AppProvider = ({ children }) => {
     localStorage.setItem(STORAGE_KEYS.EXTENSION_LOG, JSON.stringify(extensionLog));
   }, [extensionLog]);
 
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.CALIBRATION_DATA, JSON.stringify(calibrationData));
+  }, [calibrationData]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.CALIBRATION_CHANGE_LOG, JSON.stringify(calibrationChangeLog));
+  }, [calibrationChangeLog]);
+
   // Add audit log entry
   const addAuditLog = (action, details) => {
     const entry = {
