@@ -389,6 +389,114 @@ export const AppProvider = ({ children }) => {
     addAuditLog('Active Cycle Changed', `Set active cycle to: ${cycle?.name}`);
   };
 
+  // RBAC Operations
+  const assignUserRole = (userId, userName, userCode, role, effectiveFrom = new Date().toISOString()) => {
+    // End-date any existing active role for this user
+    setUserRoleMapping(prev => prev.map(urm => 
+      urm.userId === userId && urm.isActive 
+        ? { ...urm, effectiveTo: new Date().toISOString(), isActive: false }
+        : urm
+    ));
+
+    // Add new role assignment
+    const newMapping = {
+      id: `URM-${Date.now()}`,
+      userId,
+      userName,
+      userCode,
+      role,
+      effectiveFrom,
+      effectiveTo: null,
+      assignedBy: currentUser.name,
+      assignedByCode: currentUser.employeeCode,
+      isActive: true,
+      createdAt: new Date().toISOString()
+    };
+    setUserRoleMapping(prev => [...prev, newMapping]);
+    addAuditLog('Role Assigned', `Assigned ${role} to ${userName} (${userCode})`);
+    return newMapping;
+  };
+
+  const removeUserRole = (mappingId, reason) => {
+    const mapping = userRoleMapping.find(m => m.id === mappingId);
+    if (mapping) {
+      setUserRoleMapping(prev => prev.map(urm => 
+        urm.id === mappingId 
+          ? { ...urm, effectiveTo: new Date().toISOString(), isActive: false }
+          : urm
+      ));
+      addAuditLog('Role Removed', `Removed ${mapping.role} from ${mapping.userName}. Reason: ${reason}`);
+    }
+  };
+
+  const updateRolePermission = (role, module, permissionType, value) => {
+    setRolePermissions(prev => ({
+      ...prev,
+      [role]: {
+        ...prev[role],
+        [module]: {
+          ...prev[role]?.[module],
+          [permissionType]: value
+        }
+      }
+    }));
+    addAuditLog('Permission Updated', `${role} - ${module} - ${permissionType}: ${value}`);
+  };
+
+  const updateOverrideAction = (role, action, allowed) => {
+    setOverrideActions(prev => {
+      const existing = prev.find(oa => oa.role === role && oa.action === action);
+      if (existing) {
+        return prev.map(oa => 
+          oa.role === role && oa.action === action 
+            ? { ...oa, allowed }
+            : oa
+        );
+      } else {
+        return [...prev, { role, action, allowed }];
+      }
+    });
+    addAuditLog('Override Action Updated', `${role} - ${action}: ${allowed ? 'Allowed' : 'Denied'}`);
+  };
+
+  const logOverride = (actionType, userAffected, oldValue, newValue, reason) => {
+    const overrideEntry = {
+      id: `OVR-${Date.now()}`,
+      userAffected,
+      actionType,
+      oldValue,
+      newValue,
+      reason,
+      actionedBy: currentUser.name,
+      actionedByCode: currentUser.employeeCode,
+      actionedByRole: currentRole,
+      timestamp: new Date().toISOString()
+    };
+    setOverrideAuditLog(prev => [overrideEntry, ...prev]);
+    addAuditLog('Override Action', `${actionType} for ${userAffected}: ${oldValue} → ${newValue}. Reason: ${reason}`);
+    return overrideEntry;
+  };
+
+  // RBAC Utility Functions
+  const checkPermission = (role, module, permissionType) => {
+    return rolePermissions[role]?.[module]?.[permissionType] || false;
+  };
+
+  const canOverride = (role, action) => {
+    const overrideConfig = overrideActions.find(oa => oa.role === role && oa.action === action);
+    return overrideConfig?.allowed || false;
+  };
+
+  const getUserActiveRoles = (userId) => {
+    return userRoleMapping.filter(urm => urm.userId === userId && urm.isActive);
+  };
+
+  const getUserRoleHistory = (userId) => {
+    return userRoleMapping.filter(urm => urm.userId === userId).sort((a, b) => 
+      new Date(b.createdAt) - new Date(a.createdAt)
+    );
+  };
+
   const value = {
     employees,
     goals,
