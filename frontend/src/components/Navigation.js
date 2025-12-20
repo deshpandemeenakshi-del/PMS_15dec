@@ -1,31 +1,35 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { LayoutDashboard, Users, Target, ClipboardCheck, BarChart3, Bell, FileText, Calendar } from 'lucide-react';
+import { LayoutDashboard, Users, Target, ClipboardCheck, BarChart3, Bell, FileText, Calendar, Shield, Settings } from 'lucide-react';
 
 const Navigation = () => {
-  const { currentRole } = useApp();
+  const { currentRole, checkPermission } = useApp();
 
   const navItems = [
-    { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['HR', 'CEO'] },
-    { path: '/reviewer-dashboard', label: 'Reviewer Dashboard', icon: LayoutDashboard, roles: ['Reporting Manager', 'Reviewer1', 'Reviewer2', 'Reviewer3', 'Reviewer4', 'Functional Head'] },
-    { path: '/my-goals', label: 'My Goals', icon: Target, roles: ['Employee'] },
-    { path: '/employees', label: 'Employees', icon: Users, roles: ['HR'] },
-    { path: '/cycles', label: 'PMS Cycles', icon: Calendar, roles: ['HR', 'Super Admin'] },
-    { path: '/reviews', label: 'Reviews', icon: ClipboardCheck, roles: ['Employee'] },
-    { path: '/reports', label: 'Reports', icon: BarChart3, roles: ['HR', 'CEO', 'Functional Head'] },
-    { path: '/reminders', label: 'Reminders', icon: Bell, roles: ['HR'] },
-    { path: '/audit', label: 'Audit Log', icon: FileText, roles: ['HR'] }
+    { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, module: 'Dashboard' },
+    { path: '/reviewer-dashboard', label: 'Reviewer Dashboard', icon: LayoutDashboard, module: 'Dashboard' },
+    { path: '/my-goals', label: 'My Goals', icon: Target, module: 'My Goals' },
+    { path: '/employees', label: 'Employees', icon: Users, module: 'Employees' },
+    { path: '/cycles', label: 'PMS Cycles', icon: Calendar, module: 'PMS Cycles' },
+    { path: '/reviews', label: 'Reviews', icon: ClipboardCheck, module: 'Self Review' },
+    { path: '/reports', label: 'Reports', icon: BarChart3, module: 'Reports' },
+    { path: '/reminders', label: 'Reminders', icon: Bell, module: 'Reminders' },
+    { path: '/audit', label: 'Audit Log', icon: FileText, module: 'Audit Log' },
+    { path: '/role-management', label: 'Role Management', icon: Shield, module: 'Role Management' },
+    { path: '/permissions', label: 'Permissions', icon: Settings, module: 'Permissions' }
   ];
 
-  const filteredNavItems = navItems.filter(item => 
-    item.roles.includes('all') || item.roles.includes(currentRole)
-  );
+  // Filter nav items based on permissions
+  const filteredNavItems = navItems.filter(item => {
+    // Check if user has view permission for this module
+    return checkPermission(currentRole, item.module, 'view');
+  });
 
   return (
     <nav className="bg-white border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex space-x-1">
+        <div className="flex space-x-1 overflow-x-auto">
           {filteredNavItems.map(item => {
             const Icon = item.icon;
             return (
@@ -33,7 +37,7 @@ const Navigation = () => {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors ${
+                  `flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-blue-600 border-b-2 border-blue-600'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
