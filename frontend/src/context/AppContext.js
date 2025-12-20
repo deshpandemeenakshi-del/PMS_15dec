@@ -23,7 +23,12 @@ const STORAGE_KEYS = {
   USER_ROLE_MAPPING: 'pms_user_role_mapping',
   ROLE_PERMISSIONS: 'pms_role_permissions',
   OVERRIDE_ACTIONS: 'pms_override_actions',
-  OVERRIDE_AUDIT_LOG: 'pms_override_audit_log'
+  OVERRIDE_AUDIT_LOG: 'pms_override_audit_log',
+  RATING_SCALES: 'pms_rating_scales',
+  SCORE_MAPPINGS: 'pms_score_mappings',
+  NORMALIZATION_SETTINGS: 'pms_normalization_settings',
+  ROUNDING_RULES: 'pms_rounding_rules',
+  RATING_OVERRIDES: 'pms_rating_overrides'
 };
 
 export const AppProvider = ({ children }) => {
