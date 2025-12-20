@@ -1123,7 +1123,11 @@ export const AppProvider = ({ children }) => {
     updateCalibrationRating,
     confirmCalibration,
     resetCalibration,
-    getCalibrationStats
+    getCalibrationStats,
+    // Bell Curve Analytics
+    bellCurveReference,
+    calculateActualDistribution,
+    getManagerAlignmentScore
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
