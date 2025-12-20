@@ -67,9 +67,11 @@ const RatingConfig = () => {
 
   // Check permission
   const hasViewPermission = checkPermission(currentRole, 'PMS Cycles', 'view') || 
-                            checkPermission(currentRole, 'HR Dashboard', 'view');
+                            checkPermission(currentRole, 'HR Dashboard', 'view') ||
+                            currentRole === 'Super HR';
   const hasEditPermission = checkPermission(currentRole, 'PMS Cycles', 'edit') || 
-                            checkPermission(currentRole, 'HR Dashboard', 'edit');
+                            checkPermission(currentRole, 'HR Dashboard', 'edit') ||
+                            currentRole === 'Super HR';
 
   if (!hasViewPermission) {
     return (
