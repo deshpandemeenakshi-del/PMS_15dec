@@ -125,6 +125,32 @@ export const AppProvider = ({ children }) => {
     return stored ? JSON.parse(stored) : mockData.ratingOverrides || [];
   });
 
+  // HR Dashboard States
+  const [overdueConfig, setOverdueConfig] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.OVERDUE_CONFIG);
+    return stored ? JSON.parse(stored) : mockData.overdueConfig;
+  });
+
+  const [reviewStatuses, setReviewStatuses] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.REVIEW_STATUSES);
+    return stored ? JSON.parse(stored) : mockData.reviewStatuses;
+  });
+
+  const [reminderHistory, setReminderHistory] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.REMINDER_HISTORY);
+    return stored ? JSON.parse(stored) : mockData.reminderHistory || [];
+  });
+
+  const [reassignmentLog, setReassignmentLog] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.REASSIGNMENT_LOG);
+    return stored ? JSON.parse(stored) : mockData.reassignmentLog || [];
+  });
+
+  const [extensionLog, setExtensionLog] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.EXTENSION_LOG);
+    return stored ? JSON.parse(stored) : mockData.extensionLog || [];
+  });
+
   // Persist to localStorage whenever state changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
