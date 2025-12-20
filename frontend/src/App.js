@@ -43,6 +43,7 @@ function App() {
               <Route path="/my-goals" element={<MyGoals />} />
               <Route path="/employees" element={<Employees />} />
               <Route path="/cycles" element={<CycleManagement />} />
+              <Route path="/rating-config" element={<RatingConfig />} />
               <Route path="/goal-setting" element={<GoalSetting />} />
               <Route path="/reviews" element={<Reviews />} />
               <Route path="/reports" element={<Reports />} />
