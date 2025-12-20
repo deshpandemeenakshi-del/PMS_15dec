@@ -548,6 +548,115 @@ export const AppProvider = ({ children }) => {
     );
   };
 
+  // Rating & Normalization Operations
+  const updateScoreMapping = (cycleId, newMapping) => {
+    const cycle = scoreMappings[cycleId];
+    if (!cycle) return;
+
+    const newVersion = cycle.version + 1;
+    const historyEntry = {
+      version: newVersion,
+      mapping: newMapping,
+      effectiveFrom: new Date().toISOString(),
+      createdBy: currentUser.name,
+      createdAt: new Date().toISOString()
+    };
+
+    setScoreMappings(prev => ({
+      ...prev,
+      [cycleId]: {
+        ...prev[cycleId],
+        version: newVersion,
+        currentMapping: newMapping,
+        history: [...prev[cycleId].history, historyEntry],
+        updatedAt: new Date().toISOString()
+      }
+    }));
+
+    addAuditLog('Score Mapping Updated', `Updated score-to-rating mapping for ${cycle.cycleName} (Version ${newVersion})`);
+  };
+
+  const updateNormalizationSettings = (cycleId, settings) => {
+    setNormalizationSettings(prev => ({
+      ...prev,
+      [cycleId]: {
+        ...prev[cycleId],
+        ...settings,
+        updatedAt: new Date().toISOString()
+      }
+    }));
+
+    const cycle = cycles.cycles.find(c => c.id === cycleId);
+    addAuditLog('Normalization Settings Updated', `Updated normalization settings for ${cycle?.name}`);
+  };
+
+  const updateRoundingRule = (cycleId, rule) => {
+    const roundingRule = roundingRules[cycleId];
+    if (!roundingRule.canEdit) {
+      return { success: false, message: 'Cannot change rounding rule after final review phase begins' };
+    }
+
+    setRoundingRules(prev => ({
+      ...prev,
+      [cycleId]: {
+        ...prev[cycleId],
+        rule,
+        description: rule === '2_decimal' ? '2 decimal places' : 'Nearest 0.10',
+        updatedAt: new Date().toISOString()
+      }
+    }));
+
+    const cycle = cycles.cycles.find(c => c.id === cycleId);
+    addAuditLog('Rounding Rule Updated', `Updated rounding rule for ${cycle?.name} to ${rule}`);
+    return { success: true };
+  };
+
+  const overrideRating = (reviewId, employeeCode, employeeName, oldRating, newRating, reason) => {
+    const override = {
+      id: `RO-${Date.now()}`,
+      reviewId,
+      employeeCode,
+      employeeName,
+      oldRating,
+      newRating,
+      reason,
+      overriddenBy: currentUser.name,
+      overriddenByCode: currentUser.employeeCode,
+      timestamp: new Date().toISOString()
+    };
+
+    setRatingOverrides(prev => [override, ...prev]);
+    
+    // Also log in override audit
+    logOverride('Rating Override', employeeName, oldRating, newRating, reason);
+    
+    return override;
+  };
+
+  const getRatingForScore = (cycleId, score) => {
+    const mapping = scoreMappings[cycleId]?.currentMapping;
+    if (!mapping) return null;
+
+    for (const range of mapping) {
+      if (score >= range.scoreFrom && score <= range.scoreTo) {
+        return range.rating;
+      }
+    }
+    return null;
+  };
+
+  const applyRounding = (cycleId, value) => {
+    const rule = roundingRules[cycleId]?.rule;
+    if (!rule) return value;
+
+    if (rule === '2_decimal') {
+      return Math.round(value * 100) / 100;
+    } else if (rule === 'nearest_0_10') {
+      return Math.round(value * 10) / 10;
+    }
+    return value;
+  };
+
   const value = {
     employees,
     goals,
