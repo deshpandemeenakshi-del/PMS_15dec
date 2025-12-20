@@ -825,5 +825,19 @@ export const mockData = {
   ],
 
   // Calibration Change Log
-  calibrationChangeLog: []
+  calibrationChangeLog: [],
+
+  // Bell Curve Reference Model (Configurable)
+  bellCurveReference: {
+    model: [
+      { rating: 'R5', scoreFrom: 4.76, scoreTo: 5.00, referencePercent: 5, description: 'Outstanding' },
+      { rating: 'R4', scoreFrom: 4.01, scoreTo: 4.75, referencePercent: 20, description: 'Exceeds Expectations' },
+      { rating: 'R3', scoreFrom: 3.26, scoreTo: 4.00, referencePercent: 50, description: 'Meets Expectations' },
+      { rating: 'R2', scoreFrom: 2.51, scoreTo: 3.25, referencePercent: 20, description: 'Meets Some Expectations' },
+      { rating: 'R1', scoreFrom: 0.00, scoreTo: 2.50, referencePercent: 5, description: 'Needs Improvement' }
+    ],
+    varianceThreshold: 10, // ±10% highlights as large variance
+    isEnforced: false, // Never enforced
+    updatedAt: '2025-01-15T10:00:00Z'
+  }
 };
