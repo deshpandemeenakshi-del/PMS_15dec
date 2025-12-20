@@ -629,5 +629,122 @@ export const mockData = {
   },
 
   // Rating Overrides (HR Admin)
-  ratingOverrides: []
+  ratingOverrides: [],
+
+  // HR Review Dashboard Configuration
+  overdueConfig: {
+    thresholdDays: 7,
+    reminderCooldownHours: 48,
+    updatedBy: 'System',
+    updatedAt: '2025-01-15T10:00:00Z'
+  },
+
+  // Review Statuses (Tracking)
+  reviewStatuses: [
+    {
+      id: 'RS001',
+      employeeCode: 'EMP001',
+      employeeName: 'John Doe',
+      department: 'Engineering',
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      status: 'Self-Review Pending',
+      reviewerId: 'EMP005',
+      reviewerName: 'Robert Brown',
+      reviewerRole: 'Reporting Manager',
+      deadline: '2025-11-30T23:59:59Z',
+      lastActionDate: '2025-10-15T10:00:00Z',
+      daysPending: 45,
+      isOverdue: false,
+      submittedAt: null,
+      completedAt: null
+    },
+    {
+      id: 'RS002',
+      employeeCode: 'EMP002',
+      employeeName: 'Jane Smith',
+      department: 'Engineering',
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      status: 'Reporting Manager Pending',
+      reviewerId: 'EMP005',
+      reviewerName: 'Robert Brown',
+      reviewerRole: 'Reporting Manager',
+      deadline: '2025-11-30T23:59:59Z',
+      lastActionDate: '2025-11-01T14:30:00Z',
+      daysPending: 14,
+      isOverdue: true,
+      submittedAt: '2025-11-01T14:30:00Z',
+      completedAt: null
+    },
+    {
+      id: 'RS003',
+      employeeCode: 'EMP003',
+      employeeName: 'Mike Johnson',
+      department: 'Sales',
+      cycleId: 'H1-2025',
+      cycleName: 'H1 2025 (Apr-Sep)',
+      status: 'Not Started',
+      reviewerId: 'EMP010',
+      reviewerName: 'Sales Manager',
+      reviewerRole: 'Reporting Manager',
+      deadline: '2025-11-30T23:59:59Z',
+      lastActionDate: null,
+      daysPending: 60,
+      isOverdue: true,
+      submittedAt: null,
+      completedAt: null
+    }
+  ],
+
+  // Reminder History
+  reminderHistory: [
+    {
+      id: 'RH001',
+      sentTo: 'EMP001',
+      recipientName: 'John Doe',
+      role: 'Employee',
+      sentBy: 'Sarah Williams',
+      sentByCode: 'EMP004',
+      date: '2025-11-10T10:00:00Z',
+      mode: 'Email',
+      message: 'Please complete your self-review for H1 2025',
+      cycleId: 'H1-2025'
+    }
+  ],
+
+  // Reassignment Log
+  reassignmentLog: [
+    {
+      id: 'RA001',
+      employeeCode: 'EMP001',
+      employeeName: 'John Doe',
+      oldReviewer: 'EMP006',
+      oldReviewerName: 'Former Manager',
+      newReviewer: 'EMP005',
+      newReviewerName: 'Robert Brown',
+      reason: 'Manager exit from organization',
+      changedBy: 'Sarah Williams',
+      changedByCode: 'EMP004',
+      date: '2025-10-01T10:00:00Z',
+      cycleId: 'H1-2025'
+    }
+  ],
+
+  // Deadline Extension Log
+  extensionLog: [
+    {
+      id: 'EXT001',
+      scope: 'Individual',
+      targetCode: 'EMP001',
+      targetName: 'John Doe',
+      oldDate: '2025-11-15T23:59:59Z',
+      newDate: '2025-11-30T23:59:59Z',
+      reason: 'Employee was on medical leave during review period',
+      changedBy: 'Sarah Williams',
+      changedByCode: 'EMP004',
+      date: '2025-11-10T10:00:00Z',
+      cycleId: 'H1-2025'
+    }
+  ]
 };
