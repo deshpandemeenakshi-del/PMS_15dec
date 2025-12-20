@@ -49,6 +49,7 @@ function App() {
               <Route path="/cycles" element={<CycleManagement />} />
               <Route path="/rating-config" element={<RatingConfig />} />
               <Route path="/calibration" element={<CalibrationManagement />} />
+              <Route path="/analytics" element={<BellCurveAnalytics />} />
               <Route path="/goal-setting" element={<GoalSetting />} />
               <Route path="/reviews" element={<Reviews />} />
               <Route path="/reports" element={<Reports />} />
