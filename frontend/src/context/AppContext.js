@@ -268,6 +268,10 @@ export const AppProvider = ({ children }) => {
     localStorage.setItem(STORAGE_KEYS.CALIBRATION_CHANGE_LOG, JSON.stringify(calibrationChangeLog));
   }, [calibrationChangeLog]);
 
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.BELL_CURVE_REFERENCE, JSON.stringify(bellCurveReference));
+  }, [bellCurveReference]);
+
   // Add audit log entry
   const addAuditLog = (action, details) => {
     const entry = {
