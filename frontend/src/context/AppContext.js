@@ -28,7 +28,12 @@ const STORAGE_KEYS = {
   SCORE_MAPPINGS: 'pms_score_mappings',
   NORMALIZATION_SETTINGS: 'pms_normalization_settings',
   ROUNDING_RULES: 'pms_rounding_rules',
-  RATING_OVERRIDES: 'pms_rating_overrides'
+  RATING_OVERRIDES: 'pms_rating_overrides',
+  OVERDUE_CONFIG: 'pms_overdue_config',
+  REVIEW_STATUSES: 'pms_review_statuses',
+  REMINDER_HISTORY: 'pms_reminder_history',
+  REASSIGNMENT_LOG: 'pms_reassignment_log',
+  EXTENSION_LOG: 'pms_extension_log'
 };
 
 export const AppProvider = ({ children }) => {
