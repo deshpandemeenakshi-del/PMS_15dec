@@ -701,7 +701,19 @@ export const AppProvider = ({ children }) => {
     checkPermission,
     canOverride,
     getUserActiveRoles,
-    getUserRoleHistory
+    getUserRoleHistory,
+    // Rating & Normalization
+    ratingScales,
+    scoreMappings,
+    normalizationSettings,
+    roundingRules,
+    ratingOverrides,
+    updateScoreMapping,
+    updateNormalizationSettings,
+    updateRoundingRule,
+    overrideRating,
+    getRatingForScore,
+    applyRounding
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
