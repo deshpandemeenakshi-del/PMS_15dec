@@ -153,6 +153,17 @@ export const AppProvider = ({ children }) => {
     return stored ? JSON.parse(stored) : mockData.extensionLog || [];
   });
 
+  // Calibration States
+  const [calibrationData, setCalibrationData] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.CALIBRATION_DATA);
+    return stored ? JSON.parse(stored) : mockData.calibrationData;
+  });
+
+  const [calibrationChangeLog, setCalibrationChangeLog] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.CALIBRATION_CHANGE_LOG);
+    return stored ? JSON.parse(stored) : mockData.calibrationChangeLog || [];
+  });
+
   // Persist to localStorage whenever state changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
