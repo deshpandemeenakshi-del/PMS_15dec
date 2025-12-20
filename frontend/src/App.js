@@ -19,6 +19,7 @@ import PermissionConfig from "./pages/PermissionConfig";
 import RatingConfig from "./pages/RatingConfig";
 import HRDashboard from "./pages/HRDashboard";
 import CalibrationManagement from "./pages/CalibrationManagement";
+import BellCurveAnalytics from "./pages/BellCurveAnalytics";
 import { Toaster } from "./components/ui/toaster";
 
 const RoleBasedRedirect = () => {
