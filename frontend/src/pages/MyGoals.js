@@ -30,6 +30,7 @@ const MyGoals = () => {
     summary: '',
     evidence: []
   });
+  const [softKPISelfRatings, setSoftKPISelfRatings] = useState([]);
   const [showSubmitSummary, setShowSubmitSummary] = useState(false);
   const [lastActivity, setLastActivity] = useState(Date.now());
 
