@@ -839,5 +839,68 @@ export const mockData = {
     varianceThreshold: 10, // ±10% highlights as large variance
     isEnforced: false, // Never enforced
     updatedAt: '2025-01-15T10:00:00Z'
+  },
+
+  // Soft KPI Master (Global, Standard for all employees)
+  softKPIMaster: {
+    totalWeightage: 40, // Fixed 40% of total appraisal
+    kpis: [
+      {
+        id: 'SOFT_KPI_1',
+        code: 'HUSTLE',
+        name: 'HUSTLE',
+        description: 'I understand & solve problems, rather than be stuck with my limitations',
+        weightage: 20,
+        isActive: true,
+        order: 1
+      },
+      {
+        id: 'SOFT_KPI_2',
+        code: 'EVIDENCE_DATA',
+        name: 'Evidence & Data',
+        description: 'I make my points & solve problems using data & facts and explain entire background',
+        weightage: 20,
+        isActive: true,
+        order: 2
+      },
+      {
+        id: 'SOFT_KPI_3',
+        code: 'RESPECT_HUMILITY',
+        name: 'Respect & Humility',
+        description: 'People feel that I actively listen to their perspectives & participate in discussions with them',
+        weightage: 10,
+        isActive: true,
+        order: 3
+      },
+      {
+        id: 'SOFT_KPI_4',
+        code: 'OWNERSHIP',
+        name: 'Ownership',
+        description: 'People trust my words. I take ownership & go beyond my commitments. No need to follow-up',
+        weightage: 10,
+        isActive: true,
+        order: 4
+      },
+      {
+        id: 'SOFT_KPI_5',
+        code: 'INNOVATION_KNOWLEDGE',
+        name: 'Innovation & Knowledge',
+        description: 'My knowledge, intelligence & quality of work inspires others to do better',
+        weightage: 20,
+        isActive: true,
+        order: 5
+      },
+      {
+        id: 'SOFT_KPI_6',
+        code: 'CHAMPION_GOALS',
+        name: 'Champion-like Goals',
+        description: 'Want to do \'near-impossible\' tasks that challenge my brain & skills and emerge a winner',
+        weightage: 20,
+        isActive: true,
+        order: 6
+      }
+    ],
+    updatedAt: '2025-01-15T10:00:00Z',
+    updatedBy: 'System'
   }
 };
