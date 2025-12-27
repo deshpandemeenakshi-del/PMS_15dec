@@ -426,18 +426,30 @@ const MyGoals = () => {
         </Alert>
       )}
 
-      {/* KRA Table */}
+      {/* KRA Table - Section A */}
       <Card>
+        <CardHeader className="py-3 bg-blue-50 border-b-2 border-blue-600">
+          <div className="flex justify-between items-center">
+            <div>
+              <CardTitle className="text-lg text-blue-900">
+                Section A: Role / Profile KRAs - 60%
+              </CardTitle>
+              <p className="text-xs text-blue-700 mt-1">Key Result Areas specific to your role</p>
+            </div>
+            <div className="flex items-center gap-4">
+              <span className={`text-sm ${kras.length >= 2 && kras.length <= 10 ? 'text-green-600' : 'text-orange-600'}`}>
+                KRAs: {kras.length}/10
+              </span>
+              <span className={`text-sm font-bold ${totalWeightage === 60 ? 'text-green-600' : 'text-red-600'}`}>
+                {totalWeightage}% / 60%
+              </span>
+            </div>
+          </div>
+        </CardHeader>
         <CardHeader className="py-3">
           <div className="flex justify-between items-center">
             <CardTitle className="text-lg">
               KRAs & KPIs 
-              <span className={`ml-2 text-sm ${kras.length >= 2 && kras.length <= 10 ? 'text-green-600' : 'text-orange-600'}`}>
-                ({kras.length}/10)
-              </span>
-              <span className={`ml-2 text-sm ${totalWeightage === 100 ? 'text-green-600' : 'text-red-600'}`}>
-                {totalWeightage}%
-              </span>
               {currentGoal?.status === 'Approved' && (
                 <span className="ml-2 text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
                   Approved - View Only
