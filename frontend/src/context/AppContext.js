@@ -1134,7 +1134,9 @@ export const AppProvider = ({ children }) => {
     // Bell Curve Analytics
     bellCurveReference,
     calculateActualDistribution,
-    getManagerAlignmentScore
+    getManagerAlignmentScore,
+    // Soft KPIs
+    softKPIMaster
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
