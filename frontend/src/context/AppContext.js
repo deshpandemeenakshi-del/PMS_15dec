@@ -172,6 +172,12 @@ export const AppProvider = ({ children }) => {
     return stored ? JSON.parse(stored) : mockData.bellCurveReference;
   });
 
+  // Soft KPI Master (Global, Standard for all employees)
+  const [softKPIMaster, setSoftKPIMaster] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.SOFT_KPI_MASTER);
+    return stored ? JSON.parse(stored) : mockData.softKPIMaster;
+  });
+
   // Persist to localStorage whenever state changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
