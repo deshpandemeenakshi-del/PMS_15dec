@@ -332,6 +332,8 @@ const MyGoals = () => {
         selfRating: parseInt(selfAssessment.rating),
         selfRemarks: selfAssessment.summary,
         evidence: selfAssessment.evidence,
+        softKPISelfRatings: softKPISelfRatings,
+        softKPIManagerRatings: [],
         reviewer1: { status: 'Pending' },
         reviewer2: { status: 'Not Started' },
         reviewer3: { status: 'Not Started' },
