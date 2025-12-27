@@ -296,8 +296,24 @@ const MyGoals = () => {
   };
 
   const handleSubmitSelfAssessment = () => {
+    // Validate Role KRA rating
     if (!selfAssessment.rating) {
-      toast({ title: 'Error', description: 'Please provide a self-rating', variant: 'destructive' });
+      toast({ title: 'Error', description: 'Please provide a self-rating for Role KRAs', variant: 'destructive' });
+      return;
+    }
+
+    // Validate Soft KPI ratings and examples (MANDATORY)
+    const incompleteSoftKPIs = softKPISelfRatings.filter(rating => 
+      !rating.rating || !rating.example || rating.example.trim() === ''
+    );
+
+    if (incompleteSoftKPIs.length > 0) {
+      const missingItems = incompleteSoftKPIs.map(r => r.kpiName).join(', ');
+      toast({ 
+        title: 'Soft KPIs Incomplete', 
+        description: `Please provide ratings and examples for all Soft KPIs. Missing: ${missingItems}`,
+        variant: 'destructive' 
+      });
       return;
     }
 
@@ -305,7 +321,8 @@ const MyGoals = () => {
       updateReview(myReview.id, {
         selfRating: parseInt(selfAssessment.rating),
         selfRemarks: selfAssessment.summary,
-        evidence: selfAssessment.evidence
+        evidence: selfAssessment.evidence,
+        softKPISelfRatings: softKPISelfRatings
       });
     } else {
       addReview({
