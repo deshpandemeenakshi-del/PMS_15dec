@@ -270,6 +270,7 @@ export const mockData = {
           managerReview: true,
           skipLevelReview: false
         },
+        softKPIsEnabled: true, // Enable/disable Soft KPIs for this cycle
         lateSubmissionOverrides: [],
         createdAt: '2024-07-01T10:00:00Z'
       }
