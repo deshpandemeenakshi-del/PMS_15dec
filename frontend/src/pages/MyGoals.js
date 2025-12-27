@@ -295,6 +295,22 @@ const MyGoals = () => {
     toast({ title: 'Success', description: 'Goals submitted to Reviewer 1' });
   };
 
+  const handleSoftKPIRatingChange = (kpiId, rating) => {
+    setSoftKPISelfRatings(prev => 
+      prev.map(item => 
+        item.kpiId === kpiId ? { ...item, rating: parseInt(rating) } : item
+      )
+    );
+  };
+
+  const handleSoftKPIExampleChange = (kpiId, example) => {
+    setSoftKPISelfRatings(prev => 
+      prev.map(item => 
+        item.kpiId === kpiId ? { ...item, example } : item
+      )
+    );
+  };
+
   const handleSubmitSelfAssessment = () => {
     // Validate Role KRA rating
     if (!selfAssessment.rating) {
