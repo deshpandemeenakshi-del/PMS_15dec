@@ -382,13 +382,13 @@ const MyGoals = () => {
       </div>
 
       {/* Weightage Alert */}
-      {kras.length > 0 && totalWeightage !== 100 && (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
+      {kras.length > 0 && totalWeightage !== 60 && (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
         <Alert variant="destructive" className="border-red-300 bg-red-50 py-2">
           <AlertDescription className="text-sm text-red-800">
             <AlertCircle className="h-4 w-4 inline mr-1" />
-            <strong>Weightage Alert:</strong> Total KRA weightage is {totalWeightage}%. It must equal 100% before submission.
-            {totalWeightage < 100 && ` Add ${100 - totalWeightage}% more.`}
-            {totalWeightage > 100 && ` Reduce by ${totalWeightage - 100}%.`}
+            <strong>Weightage Alert:</strong> Total Role KRA weightage is {totalWeightage}%. It must equal 60% before submission (Soft KPIs account for 40%).
+            {totalWeightage < 60 && ` Add ${60 - totalWeightage}% more.`}
+            {totalWeightage > 60 && ` Reduce by ${totalWeightage - 60}%.`}
           </AlertDescription>
         </Alert>
       )}
