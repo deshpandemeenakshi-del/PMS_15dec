@@ -36,7 +36,8 @@ const STORAGE_KEYS = {
   EXTENSION_LOG: 'pms_extension_log',
   CALIBRATION_DATA: 'pms_calibration_data',
   CALIBRATION_CHANGE_LOG: 'pms_calibration_change_log',
-  BELL_CURVE_REFERENCE: 'pms_bell_curve_reference'
+  BELL_CURVE_REFERENCE: 'pms_bell_curve_reference',
+  SOFT_KPI_MASTER: 'pms_soft_kpi_master'
 };
 
 export const AppProvider = ({ children }) => {
