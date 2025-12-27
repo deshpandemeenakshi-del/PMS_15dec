@@ -120,8 +120,8 @@ const MyGoals = () => {
     // Before submission
     if (!currentGoal || currentGoal.status === 'Draft') {
       if (kras.length < 2) actions.push('Add at least 2 KRAs (min required)');
-      if (totalWeightage !== 100) actions.push(`Adjust KRA weightages to total 100% (currently ${totalWeightage}%)`);
-      if (kras.length >= 2 && totalWeightage === 100) actions.push('Submit goals to Reviewer 1 for approval');
+      if (totalWeightage !== 60) actions.push(`Adjust KRA weightages to total 60% (currently ${totalWeightage}%)`); // Changed from 100% to 60%
+      if (kras.length >= 2 && totalWeightage === 60) actions.push('Submit goals to Reviewer 1 for approval'); // Changed from 100 to 60
     }
     
     // After rejection
