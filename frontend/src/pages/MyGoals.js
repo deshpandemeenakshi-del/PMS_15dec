@@ -397,7 +397,7 @@ const MyGoals = () => {
       {(!currentGoal || currentGoal.status === 'Draft') && (
         <Alert className="border-blue-300 bg-blue-50 py-2">
           <AlertDescription className="text-xs text-blue-800">
-            <strong>Workflow:</strong> Add 2-10 KRAs (total 100% weightage) → Submit to Reviewer 1 → 
+            <strong>Workflow:</strong> Section A: Add 2-10 Role KRAs (total 60% weightage) + Section B: Soft KPIs (40% weightage, auto-applied) → Submit to Reviewer 1 → 
             After approval, KRAs are locked (view-only) → Complete self-assessment
           </AlertDescription>
         </Alert>
