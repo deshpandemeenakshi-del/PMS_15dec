@@ -190,6 +190,14 @@ export const mockData = {
       selfRating: null,
       selfRemarks: null,
       evidence: [],
+      // Soft KPI Self Ratings (Employee)
+      softKPISelfRatings: [
+        // { kpiId: 'SOFT_KPI_1', rating: null, example: '' }
+      ],
+      // Soft KPI Manager Ratings
+      softKPIManagerRatings: [
+        // { kpiId: 'SOFT_KPI_1', rating: null, remarks: '' }
+      ],
       reviewer1: {
         rating: null,
         remarks: null,
