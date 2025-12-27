@@ -46,6 +46,24 @@ const MyGoals = () => {
     }
   }, [myCurrentGoal]);
 
+  // Initialize Soft KPI ratings from review or create empty array
+  useEffect(() => {
+    if (myReview && myReview.softKPISelfRatings && myReview.softKPISelfRatings.length > 0) {
+      setSoftKPISelfRatings(myReview.softKPISelfRatings);
+    } else if (softKPIMaster && softKPIMaster.kpis) {
+      // Initialize empty ratings for all active Soft KPIs
+      const initialRatings = softKPIMaster.kpis
+        .filter(kpi => kpi.isActive)
+        .map(kpi => ({
+          kpiId: kpi.id,
+          kpiName: kpi.name,
+          rating: null,
+          example: ''
+        }));
+      setSoftKPISelfRatings(initialRatings);
+    }
+  }, [myReview, softKPIMaster]);
+
   // Auto-save after 60 seconds of inactivity
   useEffect(() => {
     const autoSaveTimer = setInterval(() => {
