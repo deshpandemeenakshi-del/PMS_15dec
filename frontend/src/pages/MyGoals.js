@@ -332,9 +332,9 @@ const MyGoals = () => {
           </div>
         </div>
         <div className="border rounded p-3 bg-white">
-          <p className="text-xs text-gray-600 mb-1">Weightage</p>
-          <p className={`text-xl font-bold ${totalWeightage === 100 ? 'text-green-600' : 'text-red-600'}`}>
-            {totalWeightage}%
+          <p className="text-xs text-gray-600 mb-1">Role KRAs Weightage</p>
+          <p className={`text-xl font-bold ${totalWeightage === 60 ? 'text-green-600' : 'text-red-600'}`}>
+            {totalWeightage}% / 60%
           </p>
         </div>
         <div className="border rounded p-3 bg-white">
