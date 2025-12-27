@@ -14,7 +14,7 @@ import StatusBadge from '../components/StatusBadge';
 import { toast } from '../hooks/use-toast';
 
 const MyGoals = () => {
-  const { goals, addGoal, updateGoal, submitGoal, currentUser, employees, cycles, reviews, addReview, updateReview } = useApp();
+  const { goals, addGoal, updateGoal, submitGoal, currentUser, employees, cycles, reviews, addReview, updateReview, softKPIMaster } = useApp();
   const [isAddKRAModalOpen, setIsAddKRAModalOpen] = useState(false);
   const [editingKRAIndex, setEditingKRAIndex] = useState(null);
   const [kraFormData, setKraFormData] = useState({
