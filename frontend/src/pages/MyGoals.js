@@ -699,6 +699,60 @@ const MyGoals = () => {
         </CardContent>
       </Card>
 
+      {/* Section B: Soft KPIs (Values) - Mandatory */}
+      <Card>
+        <CardHeader className="py-3 bg-purple-50 border-b-2 border-purple-600">
+          <div className="flex justify-between items-center">
+            <div>
+              <CardTitle className="text-lg text-purple-900">
+                Section B: Soft KPIs (Values) - 40% (Mandatory)
+              </CardTitle>
+              <p className="text-xs text-purple-700 mt-1">Standard competencies for all employees - Read Only</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold text-purple-600">
+                40% (Auto-applied)
+              </span>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="pt-4">
+          <Alert className="border-purple-300 bg-purple-50 mb-4">
+            <AlertDescription className="text-sm text-purple-900">
+              <strong>Note:</strong> Soft KPIs are standard for all employees and account for 40% of your total appraisal. 
+              You will rate yourself on these during the review phase.
+            </AlertDescription>
+          </Alert>
+
+          <div className="space-y-3">
+            {softKPIMaster.kpis.filter(kpi => kpi.isActive).map((kpi, idx) => (
+              <div key={kpi.id} className="border rounded-lg p-4 bg-gray-50">
+                <div className="flex justify-between items-start">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-gray-600">#{idx + 1}</span>
+                      <h4 className="text-base font-bold text-gray-900">{kpi.name}</h4>
+                    </div>
+                    <p className="text-sm text-gray-700 mt-2 ml-8">{kpi.description}</p>
+                  </div>
+                  <div className="ml-4">
+                    <span className="inline-block px-3 py-1 bg-purple-100 text-purple-700 text-sm font-semibold rounded">
+                      {kpi.weightage}%
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded">
+            <p className="text-sm text-blue-900">
+              <strong>Total Appraisal Structure:</strong> Section A (Role KRAs) = 60% + Section B (Soft KPIs) = 40% = 100%
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Self-Assessment - Only available after KRAs are approved */}
       {currentGoal?.status === 'Approved' && (
         <Card>
