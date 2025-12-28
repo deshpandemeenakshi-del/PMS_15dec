@@ -80,7 +80,7 @@ export const AppProvider = ({ children }) => {
 
   const [currentRole, setCurrentRole] = useState(() => {
     const stored = localStorage.getItem(STORAGE_KEYS.CURRENT_ROLE);
-    return stored || 'Employee';
+    return stored || 'Super Admin'; // Changed default to Super Admin for testing
   });
 
   const [currentUser, setCurrentUser] = useState(() => {
