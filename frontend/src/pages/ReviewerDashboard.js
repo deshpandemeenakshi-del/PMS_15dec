@@ -206,7 +206,7 @@ const ReviewerDashboard = () => {
           <CardContent className="pt-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-600">Reviews Pending</p>
+                <p className="text-xs text-gray-600">Assessments Pending</p>
                 <p className="text-2xl font-bold text-orange-600">{scoreboard.reviewPending}</p>
               </div>
               <AlertCircle className="h-8 w-8 text-orange-600 opacity-30" />
@@ -218,7 +218,7 @@ const ReviewerDashboard = () => {
           <CardContent className="pt-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-600">Reviews Done</p>
+                <p className="text-xs text-gray-600">Assessments Done</p>
                 <p className="text-2xl font-bold text-purple-600">{scoreboard.reviewCompleted}</p>
               </div>
               <Award className="h-8 w-8 text-purple-600 opacity-30" />
