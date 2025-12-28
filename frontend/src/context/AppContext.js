@@ -41,10 +41,10 @@ const STORAGE_KEYS = {
 };
 
 export const AppProvider = ({ children }) => {
-  // Authentication State
+  // Authentication State - Default to true for testing
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
     const stored = localStorage.getItem('pms_is_authenticated');
-    return stored ? JSON.parse(stored) : false;
+    return stored ? JSON.parse(stored) : true; // Changed default to true for auto-login
   });
 
   // Initialize state from localStorage or mock data
