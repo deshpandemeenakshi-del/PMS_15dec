@@ -454,7 +454,7 @@ const MyGoals = () => {
         <Alert className="border-blue-300 bg-blue-50 py-2">
           <AlertDescription className="text-xs text-blue-800">
             <strong>Workflow:</strong> Add 2-10 Role KRAs (total 60% weightage) → Submit to Reviewer 1 → 
-            After approval, KRAs are locked → Complete self-assessment (Role KRAs 60% + Soft KPIs 40%)
+            After approval, complete performance assessment
           </AlertDescription>
         </Alert>
       )}
