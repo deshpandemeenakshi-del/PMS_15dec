@@ -211,11 +211,11 @@ const Reviews = () => {
               <TabsList className="grid w-full grid-cols-2 max-w-md">
                 <TabsTrigger value="approved-kras">
                   <FileText className="h-4 w-4 mr-2" />
-                  Approved KRAs
+                  KRA Assessment
                 </TabsTrigger>
                 <TabsTrigger value="self-assessment">
                   <CheckCircle className="h-4 w-4 mr-2" />
-                  Self-Assessment
+                  Soft KPI Assessment
                 </TabsTrigger>
               </TabsList>
 
