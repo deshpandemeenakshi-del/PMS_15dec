@@ -332,7 +332,7 @@ const ReviewerDashboard = () => {
                   <th className="px-3 py-2 text-left font-semibold text-gray-700">Department</th>
                   <th className="px-3 py-2 text-left font-semibold text-gray-700">Designation</th>
                   <th className="px-3 py-2 text-center font-semibold text-gray-700">Goal Status</th>
-                  <th className="px-3 py-2 text-center font-semibold text-gray-700">Review Status</th>
+                  <th className="px-3 py-2 text-center font-semibold text-gray-700">Assessment Status</th>
                   <th className="px-3 py-2 text-center font-semibold text-gray-700">Actions</th>
                 </tr>
               </thead>
