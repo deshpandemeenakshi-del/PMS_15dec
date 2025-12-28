@@ -32,6 +32,18 @@ const RoleBasedRedirect = () => {
   return <Navigate to="/dashboard" replace />;
 };
 
+const AppContent = () => {
+  const { isAuthenticated, login } = useApp();
+
+  // Show login page if not authenticated
+  if (!isAuthenticated) {
+    return <Login onLogin={login} />;
+  }
+
+  // Show main app if authenticated
+  return <AppLayout />;
+};
+
 const AppLayout = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = React.useState(() => {
     const stored = localStorage.getItem('pms_sidebar_collapsed');
