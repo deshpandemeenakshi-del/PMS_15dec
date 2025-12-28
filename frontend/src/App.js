@@ -105,7 +105,7 @@ function App() {
   return (
     <AppProvider>
       <BrowserRouter>
-        <AppLayout />
+        <AppContent />
       </BrowserRouter>
     </AppProvider>
   );
