@@ -1142,7 +1142,19 @@ export const AppProvider = ({ children }) => {
     calculateActualDistribution,
     getManagerAlignmentScore,
     // Soft KPIs
-    softKPIMaster
+    softKPIMaster,
+    // Authentication
+    isAuthenticated,
+    login: (credentials) => {
+      setIsAuthenticated(true);
+      localStorage.setItem('pms_is_authenticated', JSON.stringify(true));
+      // In production, this would validate credentials and set user data
+    },
+    logout: () => {
+      setIsAuthenticated(false);
+      localStorage.setItem('pms_is_authenticated', JSON.stringify(false));
+      // Optionally clear other session data
+    }
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
