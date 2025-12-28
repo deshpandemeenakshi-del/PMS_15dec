@@ -120,18 +120,6 @@ const Reviews = () => {
         return r[reviewerKey]?.status === 'Pending';
       });
 
-  const handleSelfAssessment = (reviewId) => {
-    updateReview(reviewId, {
-      selfRating: rating,
-      selfRemarks: remarks,
-      reviewer1: { ...selectedReview.reviewer1, status: 'Pending' }
-    });
-    setSelectedReview(null);
-    setRating(0);
-    setRemarks('');
-    toast({ title: 'Success', description: 'Self-assessment submitted' });
-  };
-
   const handleReviewerSubmit = (reviewId) => {
     const reviewerKey = currentRole.toLowerCase().replace(' ', '');
     const nextReviewerKey = `reviewer${parseInt(reviewerKey.replace('reviewer', '')) + 1}`;
