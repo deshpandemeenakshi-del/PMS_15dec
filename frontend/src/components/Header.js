@@ -91,6 +91,18 @@ const Header = () => {
                   {getInitials(currentUser?.name || 'U')}
                 </AvatarFallback>
               </Avatar>
+              <button
+                onClick={() => {
+                  if (window.confirm('Logout and return to login page?')) {
+                    localStorage.clear();
+                    window.location.reload();
+                  }
+                }}
+                className="ml-2 text-xs text-gray-500 hover:text-red-600 underline"
+                title="Logout"
+              >
+                Logout
+              </button>
             </div>
           </div>
         </div>
