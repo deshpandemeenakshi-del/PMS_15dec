@@ -207,7 +207,98 @@ const Reviews = () => {
               </AlertDescription>
             </Alert>
           ) : (
-            <div className="space-y-4">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-2 max-w-md">
+                <TabsTrigger value="approved-kras">
+                  <FileText className="h-4 w-4 mr-2" />
+                  Approved KRAs
+                </TabsTrigger>
+                <TabsTrigger value="self-assessment">
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Self-Assessment
+                </TabsTrigger>
+              </TabsList>
+
+              {/* Tab 1: Approved KRAs - Read Only */}
+              <TabsContent value="approved-kras" className="mt-4 space-y-4">
+                <Card>
+                  <CardHeader className="bg-green-50 border-b-2 border-green-600">
+                    <CardTitle className="text-lg text-green-900">Approved Goals - {currentCycle?.name}</CardTitle>
+                    <p className="text-xs text-green-700 mt-1">View only - These KRAs have been approved by your manager</p>
+                  </CardHeader>
+                  <CardContent className="pt-4">
+                    <div className="space-y-4">
+                      {myGoal.kras && myGoal.kras.map((kra, idx) => (
+                        <Card key={kra.id} className="border-2 border-gray-200">
+                          <CardHeader className="bg-gray-50 py-3">
+                            <div className="flex justify-between items-start">
+                              <div>
+                                <CardTitle className="text-base font-bold text-gray-900">
+                                  {idx + 1}. {kra.kra}
+                                </CardTitle>
+                                <p className="text-sm text-gray-600 mt-1">{kra.description}</p>
+                              </div>
+                              <div className="flex flex-col items-end gap-1">
+                                <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-semibold rounded">
+                                  {kra.weightage}%
+                                </span>
+                                <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">
+                                  Approved
+                                </span>
+                              </div>
+                            </div>
+                          </CardHeader>
+                          <CardContent className="pt-3">
+                            <div className="grid grid-cols-2 gap-4 text-sm">
+                              <div>
+                                <Label className="text-xs text-gray-600">Target / Benchmark</Label>
+                                <p className="text-gray-900 font-medium">{kra.target || 'Not specified'}</p>
+                              </div>
+                              {kra.kpis && kra.kpis.length > 0 && (
+                                <div>
+                                  <Label className="text-xs text-gray-600">KPIs</Label>
+                                  <ul className="list-disc list-inside text-gray-700">
+                                    {kra.kpis.map((kpi, kpiIdx) => (
+                                      <li key={kpiIdx} className="text-xs">{kpi.kpi}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+                            </div>
+                            
+                            {kra.subKRAs && kra.subKRAs.length > 0 && (
+                              <div className="mt-3 pt-3 border-t">
+                                <Label className="text-xs text-gray-600 mb-2 block">Sub-KRAs</Label>
+                                <div className="space-y-2">
+                                  {kra.subKRAs.map((subKra, subIdx) => (
+                                    <div key={subKra.id} className="ml-4 p-2 bg-gray-50 rounded text-xs">
+                                      <div className="flex justify-between">
+                                        <span className="font-medium text-gray-900">{subIdx + 1}. {subKra.title}</span>
+                                        <span className="text-gray-600">{subKra.weightage}%</span>
+                                      </div>
+                                      <p className="text-gray-600 mt-1">{subKra.description}</p>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+
+                    <Alert className="mt-4 border-blue-300 bg-blue-50">
+                      <CheckCircle className="h-4 w-4 text-blue-600" />
+                      <AlertDescription className="text-sm text-blue-800">
+                        Total KRA Weightage: <strong>{myGoal.kras.reduce((sum, kra) => sum + kra.weightage, 0)}%</strong> (60% of total appraisal)
+                      </AlertDescription>
+                    </Alert>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              {/* Tab 2: Self-Assessment Forms */}
+              <TabsContent value="self-assessment" className="mt-4 space-y-4">
               {/* Section A: Role KRA Self-Assessment */}
               <Card>
                 <CardHeader className="py-3 bg-blue-50 border-b-2 border-blue-600">
