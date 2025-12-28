@@ -158,7 +158,199 @@ const Reviews = () => {
     <div className="space-y-6">
       <h2 className="text-3xl font-bold text-gray-900">Performance Assessment</h2>
 
-      {!selectedReview ? (
+      {/* Employee View - Self Assessment */}
+      {currentRole === 'Employee' && (
+        <>
+          {!myGoal || myGoal.status !== 'Approved' ? (
+            <Alert className="border-orange-300 bg-orange-50">
+              <Lock className="h-4 w-4 text-orange-600" />
+              <AlertDescription className="text-sm text-orange-800">
+                <strong>Assessment Locked</strong><br/>
+                Assessment will open once your goals are approved by your Reporting Manager.<br/>
+                Current Goal Status: {myGoal?.status || 'Not Submitted'}
+              </AlertDescription>
+            </Alert>
+          ) : (
+            <div className="space-y-4">
+              {/* Section A: Role KRA Self-Assessment */}
+              <Card>
+                <CardHeader className="py-3 bg-blue-50 border-b-2 border-blue-600">
+                  <CardTitle className="text-lg text-blue-900">Section A: Role KRA Self-Assessment (60%)</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3 pt-4">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-sm">Self-Rating (Overall for Role KRAs)</Label>
+                      <Select value={selfAssessment.rating} onValueChange={(val) => setSelfAssessment({ ...selfAssessment, rating: val })}>
+                        <SelectTrigger className="h-9">
+                          <SelectValue placeholder="Select rating" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">1 - Needs Improvement</SelectItem>
+                          <SelectItem value="2">2 - Below Expectations</SelectItem>
+                          <SelectItem value="3">3 - Meets Expectations</SelectItem>
+                          <SelectItem value="4">4 - Exceeds Expectations</SelectItem>
+                          <SelectItem value="5">5 - Outstanding</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-sm">Evidence (Mock)</Label>
+                      <Input type="file" multiple className="h-9 text-sm" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="text-sm">Achievement Summary</Label>
+                    <Textarea
+                      rows={4}
+                      placeholder="Describe your achievements across all Role KRAs..."
+                      className="text-sm"
+                      value={selfAssessment.summary}
+                      onChange={(e) => setSelfAssessment({ ...selfAssessment, summary: e.target.value })}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Section B: Soft KPI Self-Assessment (Mandatory) */}
+              <Card>
+                <CardHeader className="py-3 bg-purple-50 border-b-2 border-purple-600">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <CardTitle className="text-lg text-purple-900">Section B: Soft KPI (Values) Self-Assessment (40%)</CardTitle>
+                      <p className="text-xs text-purple-700 mt-1">Mandatory: Rate and provide examples for all Soft KPIs</p>
+                    </div>
+                    <span className="text-sm font-bold text-purple-600">Required</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Alert className="border-purple-300 bg-purple-50 mb-4">
+                    <AlertDescription className="text-sm text-purple-900">
+                      <strong>Important:</strong> You must rate all Soft KPIs (1-5 scale) and provide a specific example/justification for each. 
+                      Submission will be blocked if any Soft KPI is incomplete.
+                    </AlertDescription>
+                  </Alert>
+
+                  <div className="space-y-4">
+                    {softKPISelfRatings.map((rating, idx) => {
+                      const kpiData = softKPIMaster.kpis.find(k => k.id === rating.kpiId);
+                      if (!kpiData) return null;
+                      
+                      const hasRating = rating.rating !== null && rating.rating !== undefined;
+                      const hasExample = rating.example && rating.example.trim() !== '';
+                      const isComplete = hasRating && hasExample;
+
+                      return (
+                        <div 
+                          key={rating.kpiId} 
+                          className={`border-2 rounded-lg p-4 ${
+                            isComplete ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2">
+                                <span className="text-sm font-semibold text-gray-600">#{idx + 1}</span>
+                                <h4 className="text-base font-bold text-gray-900">{kpiData.name}</h4>
+                                <span className="inline-block px-2 py-0.5 bg-purple-100 text-purple-700 text-xs font-semibold rounded">
+                                  {kpiData.weightage}%
+                                </span>
+                              </div>
+                              <p className="text-sm text-gray-700 mt-1 ml-8">{kpiData.description}</p>
+                            </div>
+                            {isComplete ? (
+                              <span className="ml-2 px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded">
+                                ✓ Complete
+                              </span>
+                            ) : (
+                              <span className="ml-2 px-2 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded">
+                                ⚠ Required
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-1 gap-3 ml-8">
+                            <div>
+                              <Label className="text-sm font-medium">
+                                Your Rating <span className="text-red-600">*</span>
+                              </Label>
+                              <Select 
+                                value={rating.rating?.toString() || ''} 
+                                onValueChange={(val) => handleSoftKPIRatingChange(rating.kpiId, val)}
+                              >
+                                <SelectTrigger className="h-9 mt-1">
+                                  <SelectValue placeholder="Select rating (1-5)" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="1">1 - Needs Improvement</SelectItem>
+                                  <SelectItem value="2">2 - Below Expectations</SelectItem>
+                                  <SelectItem value="3">3 - Meets Expectations</SelectItem>
+                                  <SelectItem value="4">4 - Exceeds Expectations</SelectItem>
+                                  <SelectItem value="5">5 - Outstanding</SelectItem>
+                                </SelectContent>
+                              </Select>
+                              {!hasRating && (
+                                <p className="text-xs text-red-600 mt-1">⚠ Rating is required</p>
+                              )}
+                            </div>
+
+                            <div>
+                              <Label className="text-sm font-medium">
+                                Example / Justification <span className="text-red-600">*</span>
+                              </Label>
+                              <Textarea
+                                rows={3}
+                                placeholder="Provide a specific example of how you demonstrate this value in your work..."
+                                className="text-sm mt-1"
+                                value={rating.example}
+                                onChange={(e) => handleSoftKPIExampleChange(rating.kpiId, e.target.value)}
+                              />
+                              {!hasExample && (
+                                <p className="text-xs text-red-600 mt-1">⚠ Example is required (minimum 10 characters)</p>
+                              )}
+                              <p className="text-xs text-gray-500 mt-1">
+                                {rating.example.length} characters
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Summary of completion */}
+                  <div className="mt-4 p-3 border rounded">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium text-gray-700">
+                        Soft KPI Completion Status:
+                      </span>
+                      <span className={`text-sm font-bold ${
+                        softKPISelfRatings.every(r => r.rating && r.example && r.example.trim() !== '') 
+                          ? 'text-green-600' 
+                          : 'text-red-600'
+                      }`}>
+                        {softKPISelfRatings.filter(r => r.rating && r.example && r.example.trim() !== '').length} / {softKPISelfRatings.length} Complete
+                      </span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Submit Button */}
+              <div className="flex gap-2">
+                <Button size="sm" onClick={handleSubmitSelfAssessment}>
+                  <Send className="h-3 w-3 mr-1" />
+                  Submit Self-Assessment
+                </Button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* Manager/Reviewer View - Existing review list */}
+      {currentRole !== 'Employee' && !selectedReview && (
         <Card>
           <CardHeader>
             <CardTitle>{currentRole === 'Employee' ? 'My Assessments' : 'Pending Assessments'}</CardTitle>
