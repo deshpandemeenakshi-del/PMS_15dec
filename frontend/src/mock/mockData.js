@@ -88,7 +88,39 @@ export const mockData = {
         {
           id: 'KRA1',
           kra: 'System Performance Improvement',
-          weightage: 50,
+          description: 'Improve overall system performance and reliability',
+          target: 'Achieve performance benchmarks',
+          weightage: 30,
+          isExpanded: true,
+          subKRAs: [
+            {
+              id: 'SUBKRA1_1',
+              title: 'API Response Time Optimization',
+              description: 'Reduce API response time',
+              target: '<200ms for 95% requests',
+              weightage: 40,
+              selfRating: null,
+              managerRating: null
+            },
+            {
+              id: 'SUBKRA1_2',
+              title: 'System Uptime Improvement',
+              description: 'Improve system uptime',
+              target: '99.9% uptime',
+              weightage: 35,
+              selfRating: null,
+              managerRating: null
+            },
+            {
+              id: 'SUBKRA1_3',
+              title: 'Database Query Optimization',
+              description: 'Optimize slow database queries',
+              target: 'Reduce query time by 50%',
+              weightage: 25,
+              selfRating: null,
+              managerRating: null
+            }
+          ],
           kpis: [
             {
               id: 'KPI1',
@@ -107,7 +139,30 @@ export const mockData = {
         {
           id: 'KRA2',
           kra: 'Code Quality & Documentation',
-          weightage: 50,
+          description: 'Maintain high code quality standards',
+          target: 'Meet all quality benchmarks',
+          weightage: 30,
+          isExpanded: false,
+          subKRAs: [
+            {
+              id: 'SUBKRA2_1',
+              title: 'Code Review Excellence',
+              description: 'Complete code reviews promptly',
+              target: 'Review 100% PRs within 24hrs',
+              weightage: 50,
+              selfRating: null,
+              managerRating: null
+            },
+            {
+              id: 'SUBKRA2_2',
+              title: 'Documentation Standards',
+              description: 'Document all features and APIs',
+              target: '100% documentation coverage',
+              weightage: 50,
+              selfRating: null,
+              managerRating: null
+            }
+          ],
           kpis: [
             {
               id: 'KPI3',
