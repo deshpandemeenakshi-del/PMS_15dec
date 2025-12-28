@@ -30,6 +30,20 @@ const Reviews = () => {
   const myGoal = goals.find(g => g.employeeCode === currentUser.employeeCode && g.cycle === currentCycle?.id);
   const myReview = reviews.find(r => r.employeeCode === currentUser.employeeCode && r.cycle === currentCycle?.id);
 
+  // Initialize individual KRA ratings from goal
+  useEffect(() => {
+    if (myGoal && myGoal.kras) {
+      const initialKraRatings = myGoal.kras.map(kra => ({
+        kraId: kra.id,
+        kraTitle: kra.kra,
+        rating: null,
+        achievement: '',
+        documents: []
+      }));
+      setKraRatings(initialKraRatings);
+    }
+  }, [myGoal]);
+
   // Initialize Soft KPI ratings
   useEffect(() => {
     if (myReview && myReview.softKPISelfRatings && myReview.softKPISelfRatings.length > 0) {
