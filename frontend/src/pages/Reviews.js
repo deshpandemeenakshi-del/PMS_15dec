@@ -57,12 +57,12 @@ const Reviews = () => {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-3xl font-bold text-gray-900">Performance Reviews</h2>
+      <h2 className="text-3xl font-bold text-gray-900">Performance Assessment</h2>
 
       {!selectedReview ? (
         <Card>
           <CardHeader>
-            <CardTitle>{currentRole === 'Employee' ? 'My Reviews' : 'Pending Reviews'}</CardTitle>
+            <CardTitle>{currentRole === 'Employee' ? 'My Assessments' : 'Pending Assessments'}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
