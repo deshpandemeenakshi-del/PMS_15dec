@@ -17,13 +17,12 @@ const Reviews = () => {
   const [selectedReview, setSelectedReview] = useState(null);
   const [rating, setRating] = useState(0);
   const [remarks, setRemarks] = useState('');
+  const [activeTab, setActiveTab] = useState('approved-kras');
   
-  // Self-assessment state
-  const [selfAssessment, setSelfAssessment] = useState({
-    rating: '',
-    summary: '',
-    evidence: []
-  });
+  // Individual KRA ratings state
+  const [kraRatings, setKraRatings] = useState([]);
+  
+  // Soft KPI ratings state
   const [softKPISelfRatings, setSoftKPISelfRatings] = useState([]);
 
   // Get current cycle and goal
