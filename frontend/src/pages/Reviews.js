@@ -1,18 +1,117 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Textarea } from '../components/ui/textarea';
 import { Label } from '../components/ui/label';
 import { Input } from '../components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { Alert, AlertDescription } from '../components/ui/alert';
+import { AlertCircle, Send, Lock, CheckCircle } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import { toast } from '../hooks/use-toast';
 
 const Reviews = () => {
-  const { reviews, updateReview, currentUser, currentRole } = useApp();
+  const { reviews, updateReview, addReview, currentUser, currentRole, goals, cycles, softKPIMaster } = useApp();
   const [selectedReview, setSelectedReview] = useState(null);
   const [rating, setRating] = useState(0);
   const [remarks, setRemarks] = useState('');
+  
+  // Self-assessment state
+  const [selfAssessment, setSelfAssessment] = useState({
+    rating: '',
+    summary: '',
+    evidence: []
+  });
+  const [softKPISelfRatings, setSoftKPISelfRatings] = useState([]);
+
+  // Get current cycle and goal
+  const currentCycle = cycles.cycles.find(c => c.isActive);
+  const myGoal = goals.find(g => g.employeeCode === currentUser.employeeCode && g.cycle === currentCycle?.id);
+  const myReview = reviews.find(r => r.employeeCode === currentUser.employeeCode && r.cycle === currentCycle?.id);
+
+  // Initialize Soft KPI ratings
+  useEffect(() => {
+    if (myReview && myReview.softKPISelfRatings && myReview.softKPISelfRatings.length > 0) {
+      setSoftKPISelfRatings(myReview.softKPISelfRatings);
+    } else if (softKPIMaster && softKPIMaster.kpis) {
+      const initialRatings = softKPIMaster.kpis
+        .filter(kpi => kpi.isActive)
+        .map(kpi => ({
+          kpiId: kpi.id,
+          kpiName: kpi.name,
+          rating: null,
+          example: ''
+        }));
+      setSoftKPISelfRatings(initialRatings);
+    }
+  }, [myReview, softKPIMaster]);
+
+  // Handlers for Soft KPI
+  const handleSoftKPIRatingChange = (kpiId, rating) => {
+    setSoftKPISelfRatings(prev => 
+      prev.map(item => 
+        item.kpiId === kpiId ? { ...item, rating: parseInt(rating) } : item
+      )
+    );
+  };
+
+  const handleSoftKPIExampleChange = (kpiId, example) => {
+    setSoftKPISelfRatings(prev => 
+      prev.map(item => 
+        item.kpiId === kpiId ? { ...item, example } : item
+      )
+    );
+  };
+
+  const handleSubmitSelfAssessment = () => {
+    // Validate Role KRA rating
+    if (!selfAssessment.rating) {
+      toast({ title: 'Error', description: 'Please provide a self-rating for Role KRAs', variant: 'destructive' });
+      return;
+    }
+
+    // Validate Soft KPI ratings and examples (MANDATORY)
+    const incompleteSoftKPIs = softKPISelfRatings.filter(rating => 
+      !rating.rating || !rating.example || rating.example.trim() === ''
+    );
+
+    if (incompleteSoftKPIs.length > 0) {
+      const missingItems = incompleteSoftKPIs.map(r => r.kpiName).join(', ');
+      toast({ 
+        title: 'Soft KPIs Incomplete', 
+        description: `Please provide ratings and examples for all Soft KPIs. Missing: ${missingItems}`,
+        variant: 'destructive' 
+      });
+      return;
+    }
+
+    if (myReview) {
+      updateReview(myReview.id, {
+        selfRating: parseInt(selfAssessment.rating),
+        selfRemarks: selfAssessment.summary,
+        evidence: selfAssessment.evidence,
+        softKPISelfRatings: softKPISelfRatings
+      });
+    } else {
+      addReview({
+        goalId: myGoal.id,
+        employeeCode: currentUser.employeeCode,
+        cycle: currentCycle.id,
+        selfRating: parseInt(selfAssessment.rating),
+        selfRemarks: selfAssessment.summary,
+        evidence: selfAssessment.evidence,
+        softKPISelfRatings: softKPISelfRatings,
+        softKPIManagerRatings: [],
+        reviewer1: { status: 'Pending' },
+        reviewer2: { status: 'Not Started' },
+        reviewer3: { status: 'Not Started' },
+        reviewer4: { status: 'Not Started' }
+      });
+    }
+
+    toast({ title: 'Success', description: 'Self-assessment submitted successfully' });
+  };
 
   const relevantReviews = currentRole === 'Employee'
     ? reviews.filter(r => r.employeeCode === currentUser.employeeCode)
