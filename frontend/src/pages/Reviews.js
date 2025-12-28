@@ -78,6 +78,23 @@ const Reviews = () => {
     );
   };
 
+  // Handlers for individual KRA ratings
+  const handleKRARatingChange = (kraId, rating) => {
+    setKraRatings(prev =>
+      prev.map(item =>
+        item.kraId === kraId ? { ...item, rating: parseInt(rating) } : item
+      )
+    );
+  };
+
+  const handleKRAAchievementChange = (kraId, achievement) => {
+    setKraRatings(prev =>
+      prev.map(item =>
+        item.kraId === kraId ? { ...item, achievement } : item
+      )
+    );
+  };
+
   const handleSubmitSelfAssessment = () => {
     // Validate Role KRA rating
     if (!selfAssessment.rating) {
