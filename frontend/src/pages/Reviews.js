@@ -222,75 +222,158 @@ const Reviews = () => {
               {/* Tab 1: Approved KRAs - Read Only */}
               <TabsContent value="approved-kras" className="mt-4 space-y-4">
                 <Card>
-                  <CardHeader className="bg-green-50 border-b-2 border-green-600">
-                    <CardTitle className="text-lg text-green-900">Approved Goals - {currentCycle?.name}</CardTitle>
-                    <p className="text-xs text-green-700 mt-1">View only - These KRAs have been approved by your manager</p>
+                  <CardHeader className="bg-blue-50 border-b-2 border-blue-600">
+                    <CardTitle className="text-lg text-blue-900">Section A: Role KRA Self-Assessment (60%)</CardTitle>
+                    <p className="text-xs text-blue-700 mt-1">Rate each KRA individually and provide achievement details</p>
                   </CardHeader>
                   <CardContent className="pt-4">
                     <div className="space-y-4">
-                      {myGoal.kras && myGoal.kras.map((kra, idx) => (
-                        <Card key={kra.id} className="border-2 border-gray-200">
-                          <CardHeader className="bg-gray-50 py-3">
-                            <div className="flex justify-between items-start">
-                              <div>
-                                <CardTitle className="text-base font-bold text-gray-900">
-                                  {idx + 1}. {kra.kra}
-                                </CardTitle>
-                                <p className="text-sm text-gray-600 mt-1">{kra.description}</p>
+                      {myGoal.kras && myGoal.kras.map((kra, idx) => {
+                        const kraRating = kraRatings.find(r => r.kraId === kra.id);
+                        const hasRating = kraRating && kraRating.rating;
+                        const hasAchievement = kraRating && kraRating.achievement && kraRating.achievement.trim() !== '';
+                        const isComplete = hasRating && hasAchievement;
+
+                        return (
+                          <Card key={kra.id} className={`border-2 ${isComplete ? 'border-green-200 bg-green-50' : 'border-orange-200 bg-orange-50'}`}>
+                            <CardHeader className="bg-gray-50 py-3">
+                              <div className="flex justify-between items-start">
+                                <div className="flex-1">
+                                  <CardTitle className="text-base font-bold text-gray-900">
+                                    {idx + 1}. {kra.kra}
+                                  </CardTitle>
+                                  <p className="text-sm text-gray-600 mt-1">{kra.description}</p>
+                                </div>
+                                <div className="flex flex-col items-end gap-1">
+                                  <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-semibold rounded">
+                                    {kra.weightage}%
+                                  </span>
+                                  {isComplete ? (
+                                    <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">
+                                      ✓ Rated
+                                    </span>
+                                  ) : (
+                                    <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs font-semibold rounded">
+                                      ⚠ Pending
+                                    </span>
+                                  )}
+                                </div>
                               </div>
-                              <div className="flex flex-col items-end gap-1">
-                                <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-semibold rounded">
-                                  {kra.weightage}%
-                                </span>
-                                <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">
-                                  Approved
-                                </span>
-                              </div>
-                            </div>
-                          </CardHeader>
-                          <CardContent className="pt-3">
-                            <div className="grid grid-cols-2 gap-4 text-sm">
-                              <div>
-                                <Label className="text-xs text-gray-600">Target / Benchmark</Label>
-                                <p className="text-gray-900 font-medium">{kra.target || 'Not specified'}</p>
-                              </div>
-                              {kra.kpis && kra.kpis.length > 0 && (
+                            </CardHeader>
+                            <CardContent className="pt-3 space-y-4">
+                              {/* KRA Details */}
+                              <div className="grid grid-cols-2 gap-4 text-sm bg-white p-3 rounded">
                                 <div>
-                                  <Label className="text-xs text-gray-600">KPIs</Label>
-                                  <ul className="list-disc list-inside text-gray-700">
-                                    {kra.kpis.map((kpi, kpiIdx) => (
-                                      <li key={kpiIdx} className="text-xs">{kpi.kpi}</li>
+                                  <Label className="text-xs text-gray-600">Target / Benchmark</Label>
+                                  <p className="text-gray-900 font-medium">{kra.target || 'Not specified'}</p>
+                                </div>
+                                {kra.kpis && kra.kpis.length > 0 && (
+                                  <div>
+                                    <Label className="text-xs text-gray-600">KPIs</Label>
+                                    <ul className="list-disc list-inside text-gray-700">
+                                      {kra.kpis.map((kpi, kpiIdx) => (
+                                        <li key={kpiIdx} className="text-xs">{kpi.kpi}</li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+                              </div>
+                              
+                              {/* Sub-KRAs if present */}
+                              {kra.subKRAs && kra.subKRAs.length > 0 && (
+                                <div className="bg-white p-3 rounded">
+                                  <Label className="text-xs text-gray-600 mb-2 block">Sub-KRAs</Label>
+                                  <div className="space-y-2">
+                                    {kra.subKRAs.map((subKra, subIdx) => (
+                                      <div key={subKra.id} className="ml-4 p-2 bg-gray-50 rounded text-xs">
+                                        <div className="flex justify-between">
+                                          <span className="font-medium text-gray-900">{subIdx + 1}. {subKra.title}</span>
+                                          <span className="text-gray-600">{subKra.weightage}%</span>
+                                        </div>
+                                        <p className="text-gray-600 mt-1">{subKra.description}</p>
+                                      </div>
                                     ))}
-                                  </ul>
+                                  </div>
                                 </div>
                               )}
-                            </div>
-                            
-                            {kra.subKRAs && kra.subKRAs.length > 0 && (
-                              <div className="mt-3 pt-3 border-t">
-                                <Label className="text-xs text-gray-600 mb-2 block">Sub-KRAs</Label>
-                                <div className="space-y-2">
-                                  {kra.subKRAs.map((subKra, subIdx) => (
-                                    <div key={subKra.id} className="ml-4 p-2 bg-gray-50 rounded text-xs">
-                                      <div className="flex justify-between">
-                                        <span className="font-medium text-gray-900">{subIdx + 1}. {subKra.title}</span>
-                                        <span className="text-gray-600">{subKra.weightage}%</span>
-                                      </div>
-                                      <p className="text-gray-600 mt-1">{subKra.description}</p>
-                                    </div>
+
+                              {/* Rating Section */}
+                              <div className="bg-white p-4 rounded border-2 border-blue-200">
+                                <Label className="text-sm font-semibold text-gray-900 mb-2 block">
+                                  Your Self-Rating <span className="text-red-600">*</span>
+                                </Label>
+                                <p className="text-xs text-gray-600 mb-3">Rate your performance for this KRA (1 = Needs Improvement, 5 = Outstanding)</p>
+                                
+                                {/* Rating Buttons 1-5 */}
+                                <div className="flex gap-2 mb-4">
+                                  {[1, 2, 3, 4, 5].map(val => (
+                                    <Button
+                                      key={val}
+                                      type="button"
+                                      variant={kraRating?.rating === val ? 'default' : 'outline'}
+                                      className={`w-14 h-14 rounded-full text-lg font-bold ${
+                                        kraRating?.rating === val 
+                                          ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                                          : 'hover:bg-blue-100 hover:border-blue-400'
+                                      }`}
+                                      onClick={() => handleKRARatingChange(kra.id, val)}
+                                    >
+                                      {val}
+                                    </Button>
                                   ))}
                                 </div>
+                                {!hasRating && (
+                                  <p className="text-xs text-red-600 mb-2">⚠ Rating is required</p>
+                                )}
+
+                                {/* Achievement / Comments */}
+                                <div className="mb-3">
+                                  <Label className="text-sm font-medium text-gray-900 mb-1 block">
+                                    Achievement / Comments <span className="text-red-600">*</span>
+                                  </Label>
+                                  <Textarea
+                                    rows={4}
+                                    placeholder="Describe what you achieved for this KRA, challenges faced, and outcomes..."
+                                    className="text-sm"
+                                    value={kraRating?.achievement || ''}
+                                    onChange={(e) => handleKRAAchievementChange(kra.id, e.target.value)}
+                                  />
+                                  {!hasAchievement && (
+                                    <p className="text-xs text-red-600 mt-1">⚠ Achievement description is required</p>
+                                  )}
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    {kraRating?.achievement?.length || 0} characters
+                                  </p>
+                                </div>
+
+                                {/* Supporting Documents */}
+                                <div>
+                                  <Label className="text-sm font-medium text-gray-900 mb-1 block">
+                                    Supporting Documents (Optional)
+                                  </Label>
+                                  <Input 
+                                    type="file" 
+                                    accept=".xlsx,.xls,.doc,.docx,.pdf"
+                                    className="text-sm"
+                                    multiple
+                                  />
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    Upload Excel, Word, or PDF files
+                                  </p>
+                                </div>
                               </div>
-                            )}
-                          </CardContent>
-                        </Card>
-                      ))}
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
                     </div>
 
                     <Alert className="mt-4 border-blue-300 bg-blue-50">
                       <CheckCircle className="h-4 w-4 text-blue-600" />
                       <AlertDescription className="text-sm text-blue-800">
-                        Total KRA Weightage: <strong>{myGoal.kras.reduce((sum, kra) => sum + kra.weightage, 0)}%</strong> (60% of total appraisal)
+                        <strong>Progress:</strong> {kraRatings.filter(r => r.rating && r.achievement && r.achievement.trim() !== '').length} / {myGoal.kras.length} KRAs completed
+                        <br/>
+                        Total KRA Weightage: <strong>60%</strong> (Section A of total appraisal)
                       </AlertDescription>
                     </Alert>
                   </CardContent>
