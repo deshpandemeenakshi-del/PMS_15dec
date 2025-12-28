@@ -9,7 +9,8 @@ import { Progress } from '../components/ui/progress';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { Alert, AlertDescription } from '../components/ui/alert';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Plus, Edit, Trash2, Send, AlertCircle, CheckCircle, Clock, Upload, FileText, ChevronRight } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { Plus, Edit, Trash2, Send, AlertCircle, CheckCircle, Clock, Upload, FileText, ChevronRight, Lock } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import { toast } from '../hooks/use-toast';
 
