@@ -41,6 +41,12 @@ const STORAGE_KEYS = {
 };
 
 export const AppProvider = ({ children }) => {
+  // Authentication State
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    const stored = localStorage.getItem('pms_is_authenticated');
+    return stored ? JSON.parse(stored) : false;
+  });
+
   // Initialize state from localStorage or mock data
   const [employees, setEmployees] = useState(() => {
     const stored = localStorage.getItem(STORAGE_KEYS.EMPLOYEES);
