@@ -34,6 +34,7 @@ const MyGoals = () => {
   const [softKPISelfRatings, setSoftKPISelfRatings] = useState([]);
   const [showSubmitSummary, setShowSubmitSummary] = useState(false);
   const [lastActivity, setLastActivity] = useState(Date.now());
+  const [activeTab, setActiveTab] = useState('goals');
 
   const currentCycle = cycles.cycles.find(c => c.isActive);
   const myGoals = goals.filter(g => g.employeeCode === currentUser.employeeCode);
