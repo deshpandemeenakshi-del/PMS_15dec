@@ -71,7 +71,7 @@ const Reviews = () => {
                   <div className="flex justify-between items-start mb-3">
                     <div>
                       <h4 className="font-semibold">{review.employeeCode} - {review.cycle}</h4>
-                      <p className="text-sm text-gray-600">Review ID: {review.id}</p>
+                      <p className="text-sm text-gray-600">Assessment ID: {review.id}</p>
                     </div>
                     <StatusBadge status={review.finalStatus} />
                   </div>
