@@ -96,9 +96,16 @@ const Reviews = () => {
   };
 
   const handleSubmitSelfAssessment = () => {
-    // Validate Role KRA rating
-    if (!selfAssessment.rating) {
-      toast({ title: 'Error', description: 'Please provide a self-rating for Role KRAs', variant: 'destructive' });
+    // Validate all KRAs are rated
+    const incompleteKRAs = kraRatings.filter(kra => !kra.rating || !kra.achievement || kra.achievement.trim() === '');
+    
+    if (incompleteKRAs.length > 0) {
+      const missingKRAs = incompleteKRAs.map(k => k.kraTitle).join(', ');
+      toast({ 
+        title: 'KRAs Incomplete', 
+        description: `Please provide ratings and achievements for all KRAs. Missing: ${missingKRAs}`,
+        variant: 'destructive' 
+      });
       return;
     }
 
@@ -117,11 +124,14 @@ const Reviews = () => {
       return;
     }
 
+    // Calculate overall KRA rating (average of individual KRA ratings)
+    const avgKRArating = kraRatings.reduce((sum, kra) => sum + kra.rating, 0) / kraRatings.length;
+
     if (myReview) {
       updateReview(myReview.id, {
-        selfRating: parseInt(selfAssessment.rating),
-        selfRemarks: selfAssessment.summary,
-        evidence: selfAssessment.evidence,
+        selfRating: Math.round(avgKRArating),
+        selfRemarks: 'Completed individual KRA assessments',
+        kraRatings: kraRatings,
         softKPISelfRatings: softKPISelfRatings
       });
     } else {
@@ -129,9 +139,9 @@ const Reviews = () => {
         goalId: myGoal.id,
         employeeCode: currentUser.employeeCode,
         cycle: currentCycle.id,
-        selfRating: parseInt(selfAssessment.rating),
-        selfRemarks: selfAssessment.summary,
-        evidence: selfAssessment.evidence,
+        selfRating: Math.round(avgKRArating),
+        selfRemarks: 'Completed individual KRA assessments',
+        kraRatings: kraRatings,
         softKPISelfRatings: softKPISelfRatings,
         softKPIManagerRatings: [],
         reviewer1: { status: 'Pending' },
