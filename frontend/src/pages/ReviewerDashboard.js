@@ -294,8 +294,8 @@ const ReviewerDashboard = () => {
                 <SelectItem value="all">All Status</SelectItem>
                 <SelectItem value="goal-pending">Goal Pending</SelectItem>
                 <SelectItem value="goal-approved">Goal Approved</SelectItem>
-                <SelectItem value="review-pending">Review Pending</SelectItem>
-                <SelectItem value="review-completed">Review Completed</SelectItem>
+                <SelectItem value="review-pending">Assessment Pending</SelectItem>
+                <SelectItem value="review-completed">Assessment Completed</SelectItem>
               </SelectContent>
             </Select>
             {(filterDept !== 'all' || filterStatus !== 'all' || filterDesignation !== 'all' || searchTerm) && (
