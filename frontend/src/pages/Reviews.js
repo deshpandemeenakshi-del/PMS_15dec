@@ -474,7 +474,7 @@ const Reviews = () => {
             <div className="flex gap-2">
               <Button onClick={() => {
                 if (currentRole === 'Employee') {
-                  handleSelfAssessment(selectedReview.id);
+                  handleSubmitSelfAssessment();
                 } else {
                   handleReviewerSubmit(selectedReview.id);
                 }
