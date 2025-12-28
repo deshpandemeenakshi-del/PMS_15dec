@@ -52,7 +52,7 @@ const Reviews = () => {
     setSelectedReview(null);
     setRating(0);
     setRemarks('');
-    toast({ title: 'Success', description: 'Review submitted successfully' });
+    toast({ title: 'Success', description: 'Assessment submitted successfully' });
   };
 
   return (
