@@ -442,7 +442,7 @@ const MyGoals = () => {
         <Alert variant="destructive" className="border-red-300 bg-red-50 py-2">
           <AlertDescription className="text-sm text-red-800">
             <AlertCircle className="h-4 w-4 inline mr-1" />
-            <strong>Weightage Alert:</strong> Total Role KRA weightage is {totalWeightage}%. It must equal 60% before submission (Soft KPIs account for 40%).
+            <strong>Weightage Alert:</strong> Total Role KRA weightage is {totalWeightage}%. It must equal 60% before submission.
             {totalWeightage < 60 && ` Add ${60 - totalWeightage}% more.`}
             {totalWeightage > 60 && ` Reduce by ${totalWeightage - 60}%.`}
           </AlertDescription>
