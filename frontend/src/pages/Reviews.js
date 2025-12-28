@@ -397,7 +397,10 @@ const Reviews = () => {
             </div>
           </CardContent>
         </Card>
-      ) : (
+      )}
+
+      {/* Manager Review Detail - When a review is selected */}
+      {currentRole !== 'Employee' && selectedReview && (
         <Card>
           <CardHeader>
             <CardTitle>
