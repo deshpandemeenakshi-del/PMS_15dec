@@ -471,7 +471,8 @@ const Reviews = () => {
                   Submit Self-Assessment
                 </Button>
               </div>
-            </div>
+            </TabsContent>
+          </Tabs>
           )}
         </>
       )}
