@@ -83,7 +83,7 @@ export const mockData = {
       employeeCode: 'EMP001',
       employeeName: 'John Doe',
       cycle: 'H1-2025',
-      status: 'Submitted',
+      status: 'Approved',
       kras: [
         {
           id: 'KRA1',
