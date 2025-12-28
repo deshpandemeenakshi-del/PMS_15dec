@@ -110,7 +110,7 @@ const Reviews = () => {
         <Card>
           <CardHeader>
             <CardTitle>
-              {currentRole === 'Employee' ? 'Self Assessment' : `Review for ${selectedReview.employeeCode}`}
+              {currentRole === 'Employee' ? 'Self Assessment' : `Assessment for ${selectedReview.employeeCode}`}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
