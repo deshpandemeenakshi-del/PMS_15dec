@@ -19,6 +19,13 @@ const Reviews = () => {
   const [remarks, setRemarks] = useState('');
   const [activeTab, setActiveTab] = useState('approved-kras');
   
+  // Self-assessment overall state (for old UI compatibility)
+  const [selfAssessment, setSelfAssessment] = useState({
+    rating: '',
+    summary: '',
+    evidence: []
+  });
+  
   // Individual KRA ratings state
   const [kraRatings, setKraRatings] = useState([]);
   
