@@ -39,7 +39,7 @@ const Sidebar = () => {
     { path: '/rating-config', label: 'Rating Config', icon: Settings, module: 'PMS Cycles' },
     { path: '/calibration', label: 'Calibration', icon: Settings, module: 'Calibration' },
     { path: '/analytics', label: 'Analytics', icon: BarChart3, module: 'Analytics' },
-    { path: '/reviews', label: 'Reviews', icon: ClipboardCheck, module: 'Self Review' },
+    { path: '/reviews', label: 'Assessment', icon: ClipboardCheck, module: 'Self Review' },
     { path: '/reports', label: 'Reports', icon: BarChart3, module: 'Reports' },
     { path: '/reminders', label: 'Reminders', icon: Bell, module: 'Reminders' },
     { path: '/audit', label: 'Audit Log', icon: FileText, module: 'Audit Log' },
