@@ -1,0 +1,677 @@
+import React, { useState, useEffect } from 'react';
+import { useApp } from '../context/AppContext';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { Textarea } from '../components/ui/textarea';
+import { Label } from '../components/ui/label';
+import { Input } from '../components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { Alert, AlertDescription } from '../components/ui/alert';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { AlertCircle, Send, Lock, CheckCircle, FileText, Upload } from 'lucide-react';
+import StatusBadge from '../components/StatusBadge';
+import { toast } from '../hooks/use-toast';
+
+const Reviews = () => {
+  const { reviews, updateReview, addReview, currentUser, currentRole, goals, cycles, softKPIMaster } = useApp();
+  const [selectedReview, setSelectedReview] = useState(null);
+  const [rating, setRating] = useState(0);
+  const [remarks, setRemarks] = useState('');
+  const [activeTab, setActiveTab] = useState('approved-kras');
+  
+  // Self-assessment overall state (for old UI compatibility)
+  const [selfAssessment, setSelfAssessment] = useState({
+    rating: '',
+    summary: '',
+    evidence: []
+  });
+  
+  // Individual KRA ratings state
+  const [kraRatings, setKraRatings] = useState([]);
+  
+  // Soft KPI ratings state
+  const [softKPISelfRatings, setSoftKPISelfRatings] = useState([]);
+
+  // Get current cycle and goal
+  const currentCycle = cycles.cycles.find(c => c.isActive);
+  const myGoal = goals.find(g => g.employeeCode === currentUser.employeeCode && g.cycle === currentCycle?.id);
+  const myReview = reviews.find(r => r.employeeCode === currentUser.employeeCode && r.cycle === currentCycle?.id);
+
+  // Initialize individual KRA ratings from goal
+  useEffect(() => {
+    if (myGoal && myGoal.kras) {
+      const initialKraRatings = myGoal.kras.map(kra => ({
+        kraId: kra.id,
+        kraTitle: kra.kra,
+        rating: null,
+        achievement: '',
+        documents: []
+      }));
+      setKraRatings(initialKraRatings);
+    }
+  }, [myGoal]);
+
+  // Initialize Soft KPI ratings
+  useEffect(() => {
+    if (myReview && myReview.softKPISelfRatings && myReview.softKPISelfRatings.length > 0) {
+      setSoftKPISelfRatings(myReview.softKPISelfRatings);
+    } else if (softKPIMaster && softKPIMaster.kpis) {
+      const initialRatings = softKPIMaster.kpis
+        .filter(kpi => kpi.isActive)
+        .map(kpi => ({
+          kpiId: kpi.id,
+          kpiName: kpi.name,
+          rating: null,
+          example: ''
+        }));
+      setSoftKPISelfRatings(initialRatings);
+    }
+  }, [myReview, softKPIMaster]);
+
+  // Handlers for Soft KPI
+  const handleSoftKPIRatingChange = (kpiId, rating) => {
+    setSoftKPISelfRatings(prev => 
+      prev.map(item => 
+        item.kpiId === kpiId ? { ...item, rating: parseInt(rating) } : item
+      )
+    );
+  };
+
+  const handleSoftKPIExampleChange = (kpiId, example) => {
+    setSoftKPISelfRatings(prev => 
+      prev.map(item => 
+        item.kpiId === kpiId ? { ...item, example } : item
+      )
+    );
+  };
+
+  // Handlers for individual KRA ratings
+  const handleKRARatingChange = (kraId, rating) => {
+    setKraRatings(prev =>
+      prev.map(item =>
+        item.kraId === kraId ? { ...item, rating: parseInt(rating) } : item
+      )
+    );
+  };
+
+  const handleKRAAchievementChange = (kraId, achievement) => {
+    setKraRatings(prev =>
+      prev.map(item =>
+        item.kraId === kraId ? { ...item, achievement } : item
+      )
+    );
+  };
+
+  const handleSubmitSelfAssessment = () => {
+    // Validate all KRAs are rated
+    const incompleteKRAs = kraRatings.filter(kra => !kra.rating || !kra.achievement || kra.achievement.trim() === '');
+    
+    if (incompleteKRAs.length > 0) {
+      const missingKRAs = incompleteKRAs.map(k => k.kraTitle).join(', ');
+      toast({ 
+        title: 'KRAs Incomplete', 
+        description: `Please provide ratings and achievements for all KRAs. Missing: ${missingKRAs}`,
+        variant: 'destructive' 
+      });
+      return;
+    }
+
+    // Validate Soft KPI ratings and examples (MANDATORY)
+    const incompleteSoftKPIs = softKPISelfRatings.filter(rating => 
+      !rating.rating || !rating.example || rating.example.trim() === ''
+    );
+
+    if (incompleteSoftKPIs.length > 0) {
+      const missingItems = incompleteSoftKPIs.map(r => r.kpiName).join(', ');
+      toast({ 
+        title: 'Soft KPIs Incomplete', 
+        description: `Please provide ratings and examples for all Soft KPIs. Missing: ${missingItems}`,
+        variant: 'destructive' 
+      });
+      return;
+    }
+
+    // Calculate overall KRA rating (average of individual KRA ratings)
+    const avgKRArating = kraRatings.reduce((sum, kra) => sum + kra.rating, 0) / kraRatings.length;
+
+    if (myReview) {
+      updateReview(myReview.id, {
+        selfRating: Math.round(avgKRArating),
+        selfRemarks: 'Completed individual KRA assessments',
+        kraRatings: kraRatings,
+        softKPISelfRatings: softKPISelfRatings
+      });
+    } else {
+      addReview({
+        goalId: myGoal.id,
+        employeeCode: currentUser.employeeCode,
+        cycle: currentCycle.id,
+        selfRating: Math.round(avgKRArating),
+        selfRemarks: 'Completed individual KRA assessments',
+        kraRatings: kraRatings,
+        softKPISelfRatings: softKPISelfRatings,
+        softKPIManagerRatings: [],
+        reviewer1: { status: 'Pending' },
+        reviewer2: { status: 'Not Started' },
+        reviewer3: { status: 'Not Started' },
+        reviewer4: { status: 'Not Started' }
+      });
+    }
+
+    toast({ title: 'Success', description: 'Self-assessment submitted successfully' });
+  };
+
+  const relevantReviews = currentRole === 'Employee'
+    ? reviews.filter(r => r.employeeCode === currentUser.employeeCode)
+    : reviews.filter(r => {
+        const reviewerKey = currentRole.toLowerCase().replace(' ', '');
+        return r[reviewerKey]?.status === 'Pending';
+      });
+
+  const handleReviewerSubmit = (reviewId) => {
+    const reviewerKey = currentRole.toLowerCase().replace(' ', '');
+    const nextReviewerKey = `reviewer${parseInt(reviewerKey.replace('reviewer', '')) + 1}`;
+    
+    updateReview(reviewId, {
+      [reviewerKey]: {
+        rating,
+        remarks,
+        status: 'Completed',
+        reviewedAt: new Date().toISOString()
+      },
+      [nextReviewerKey]: selectedReview[nextReviewerKey] 
+        ? { ...selectedReview[nextReviewerKey], status: 'Pending' }
+        : undefined
+    });
+    
+    setSelectedReview(null);
+    setRating(0);
+    setRemarks('');
+    toast({ title: 'Success', description: 'Assessment submitted successfully' });
+  };
+
+  return (
+    <div className="space-y-6">
+      <h2 className="text-3xl font-bold text-gray-900">Performance Assessment</h2>
+
+      {/* Employee View - Self Assessment */}
+      {currentRole === 'Employee' && (
+        <>
+          {!myGoal || myGoal.status !== 'Approved' ? (
+            <Alert className="border-orange-300 bg-orange-50">
+              <Lock className="h-4 w-4 text-orange-600" />
+              <AlertDescription className="text-sm text-orange-800">
+                <strong>Assessment Locked</strong><br/>
+                Assessment will open once your goals are approved by your Reporting Manager.<br/>
+                Current Goal Status: {myGoal?.status || 'Not Submitted'}
+              </AlertDescription>
+            </Alert>
+          ) : (
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-2 max-w-md">
+                <TabsTrigger value="approved-kras">
+                  <FileText className="h-4 w-4 mr-2" />
+                  KRA Assessment
+                </TabsTrigger>
+                <TabsTrigger value="self-assessment">
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Soft KPI Assessment
+                </TabsTrigger>
+              </TabsList>
+
+              {/* Tab 1: Approved KRAs - Read Only */}
+              <TabsContent value="approved-kras" className="mt-4 space-y-4">
+                <Card>
+                  <CardHeader className="bg-blue-50 border-b-2 border-blue-600">
+                    <CardTitle className="text-lg text-blue-900">Section A: Role KRA Self-Assessment (60%)</CardTitle>
+                    <p className="text-xs text-blue-700 mt-1">Rate each KRA individually and provide achievement details</p>
+                  </CardHeader>
+                  <CardContent className="pt-4">
+                    <div className="space-y-4">
+                      {myGoal.kras && myGoal.kras.map((kra, idx) => {
+                        const kraRating = kraRatings.find(r => r.kraId === kra.id);
+                        const hasRating = kraRating && kraRating.rating;
+                        const hasAchievement = kraRating && kraRating.achievement && kraRating.achievement.trim() !== '';
+                        const isComplete = hasRating && hasAchievement;
+
+                        return (
+                          <Card key={kra.id} className={`border-2 ${isComplete ? 'border-green-200 bg-green-50' : 'border-orange-200 bg-orange-50'}`}>
+                            <CardHeader className="bg-gray-50 py-3">
+                              <div className="flex justify-between items-start">
+                                <div className="flex-1">
+                                  <CardTitle className="text-base font-bold text-gray-900">
+                                    {idx + 1}. {kra.kra}
+                                  </CardTitle>
+                                  <p className="text-sm text-gray-600 mt-1">{kra.description}</p>
+                                </div>
+                                <div className="flex flex-col items-end gap-1">
+                                  <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-semibold rounded">
+                                    {kra.weightage}%
+                                  </span>
+                                  {isComplete ? (
+                                    <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">
+                                      ✓ Rated
+                                    </span>
+                                  ) : (
+                                    <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs font-semibold rounded">
+                                      ⚠ Pending
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            </CardHeader>
+                            <CardContent className="pt-3 space-y-4">
+                              {/* KRA Details */}
+                              <div className="grid grid-cols-2 gap-4 text-sm bg-white p-3 rounded">
+                                <div>
+                                  <Label className="text-xs text-gray-600">Target / Benchmark</Label>
+                                  <p className="text-gray-900 font-medium">{kra.target || 'Not specified'}</p>
+                                </div>
+                                {kra.kpis && kra.kpis.length > 0 && (
+                                  <div>
+                                    <Label className="text-xs text-gray-600">KPIs</Label>
+                                    <ul className="list-disc list-inside text-gray-700">
+                                      {kra.kpis.map((kpi, kpiIdx) => (
+                                        <li key={kpiIdx} className="text-xs">{kpi.kpi}</li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+                              </div>
+                              
+                              {/* Sub-KRAs if present */}
+                              {kra.subKRAs && kra.subKRAs.length > 0 && (
+                                <div className="bg-white p-3 rounded">
+                                  <Label className="text-xs text-gray-600 mb-2 block">Sub-KRAs</Label>
+                                  <div className="space-y-2">
+                                    {kra.subKRAs.map((subKra, subIdx) => (
+                                      <div key={subKra.id} className="ml-4 p-2 bg-gray-50 rounded text-xs">
+                                        <div className="flex justify-between">
+                                          <span className="font-medium text-gray-900">{subIdx + 1}. {subKra.title}</span>
+                                          <span className="text-gray-600">{subKra.weightage}%</span>
+                                        </div>
+                                        <p className="text-gray-600 mt-1">{subKra.description}</p>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Rating Section */}
+                              <div className="bg-white p-4 rounded border-2 border-blue-200">
+                                <Label className="text-sm font-semibold text-gray-900 mb-2 block">
+                                  Your Self-Rating <span className="text-red-600">*</span>
+                                </Label>
+                                <p className="text-xs text-gray-600 mb-3">Rate your performance for this KRA (1 = Needs Improvement, 5 = Outstanding)</p>
+                                
+                                {/* Rating Buttons 1-5 */}
+                                <div className="flex gap-2 mb-4">
+                                  {[1, 2, 3, 4, 5].map(val => (
+                                    <Button
+                                      key={val}
+                                      type="button"
+                                      variant={kraRating?.rating === val ? 'default' : 'outline'}
+                                      className={`w-14 h-14 rounded-full text-lg font-bold ${
+                                        kraRating?.rating === val 
+                                          ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                                          : 'hover:bg-blue-100 hover:border-blue-400'
+                                      }`}
+                                      onClick={() => handleKRARatingChange(kra.id, val)}
+                                    >
+                                      {val}
+                                    </Button>
+                                  ))}
+                                </div>
+                                {!hasRating && (
+                                  <p className="text-xs text-red-600 mb-2">⚠ Rating is required</p>
+                                )}
+
+                                {/* Achievement / Comments */}
+                                <div className="mb-3">
+                                  <Label className="text-sm font-medium text-gray-900 mb-1 block">
+                                    Achievement / Comments <span className="text-red-600">*</span>
+                                  </Label>
+                                  <Textarea
+                                    rows={4}
+                                    placeholder="Describe what you achieved for this KRA, challenges faced, and outcomes..."
+                                    className="text-sm"
+                                    value={kraRating?.achievement || ''}
+                                    onChange={(e) => handleKRAAchievementChange(kra.id, e.target.value)}
+                                  />
+                                  {!hasAchievement && (
+                                    <p className="text-xs text-red-600 mt-1">⚠ Achievement description is required</p>
+                                  )}
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    {kraRating?.achievement?.length || 0} characters
+                                  </p>
+                                </div>
+
+                                {/* Supporting Documents */}
+                                <div>
+                                  <Label className="text-sm font-medium text-gray-900 mb-1 block">
+                                    Supporting Documents (Optional)
+                                  </Label>
+                                  <Input 
+                                    type="file" 
+                                    accept=".xlsx,.xls,.doc,.docx,.pdf"
+                                    className="text-sm"
+                                    multiple
+                                  />
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    Upload Excel, Word, or PDF files
+                                  </p>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
+                    </div>
+
+                    <Alert className="mt-4 border-blue-300 bg-blue-50">
+                      <CheckCircle className="h-4 w-4 text-blue-600" />
+                      <AlertDescription className="text-sm text-blue-800">
+                        <strong>Progress:</strong> {kraRatings.filter(r => r.rating && r.achievement && r.achievement.trim() !== '').length} / {myGoal.kras.length} KRAs completed
+                        <br/>
+                        Total KRA Weightage: <strong>60%</strong> (Section A of total appraisal)
+                      </AlertDescription>
+                    </Alert>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              {/* Tab 2: Self-Assessment Forms */}
+              <TabsContent value="self-assessment" className="mt-4 space-y-4">
+              {/* Section A: Role KRA Self-Assessment */}
+              <Card>
+                <CardHeader className="py-3 bg-blue-50 border-b-2 border-blue-600">
+                  <CardTitle className="text-lg text-blue-900">Section A: Role KRA Self-Assessment (60%)</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3 pt-4">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-sm">Self-Rating (Overall for Role KRAs)</Label>
+                      <Select value={selfAssessment.rating} onValueChange={(val) => setSelfAssessment({ ...selfAssessment, rating: val })}>
+                        <SelectTrigger className="h-9">
+                          <SelectValue placeholder="Select rating" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">1 - Needs Improvement</SelectItem>
+                          <SelectItem value="2">2 - Below Expectations</SelectItem>
+                          <SelectItem value="3">3 - Meets Expectations</SelectItem>
+                          <SelectItem value="4">4 - Exceeds Expectations</SelectItem>
+                          <SelectItem value="5">5 - Outstanding</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-sm">Evidence (Mock)</Label>
+                      <Input type="file" multiple className="h-9 text-sm" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="text-sm">Achievement Summary</Label>
+                    <Textarea
+                      rows={4}
+                      placeholder="Describe your achievements across all Role KRAs..."
+                      className="text-sm"
+                      value={selfAssessment.summary}
+                      onChange={(e) => setSelfAssessment({ ...selfAssessment, summary: e.target.value })}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Section B: Soft KPI Self-Assessment (Mandatory) */}
+              <Card>
+                <CardHeader className="py-3 bg-purple-50 border-b-2 border-purple-600">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <CardTitle className="text-lg text-purple-900">Section B: Soft KPI (Values) Self-Assessment (40%)</CardTitle>
+                      <p className="text-xs text-purple-700 mt-1">Mandatory: Rate and provide examples for all Soft KPIs</p>
+                    </div>
+                    <span className="text-sm font-bold text-purple-600">Required</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Alert className="border-purple-300 bg-purple-50 mb-4">
+                    <AlertDescription className="text-sm text-purple-900">
+                      <strong>Important:</strong> You must rate all Soft KPIs (1-5 scale) and provide a specific example/justification for each. 
+                      Submission will be blocked if any Soft KPI is incomplete.
+                    </AlertDescription>
+                  </Alert>
+
+                  <div className="space-y-4">
+                    {softKPISelfRatings.map((rating, idx) => {
+                      const kpiData = softKPIMaster.kpis.find(k => k.id === rating.kpiId);
+                      if (!kpiData) return null;
+                      
+                      const hasRating = rating.rating !== null && rating.rating !== undefined;
+                      const hasExample = rating.example && rating.example.trim() !== '';
+                      const isComplete = hasRating && hasExample;
+
+                      return (
+                        <div 
+                          key={rating.kpiId} 
+                          className={`border-2 rounded-lg p-4 ${
+                            isComplete ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2">
+                                <span className="text-sm font-semibold text-gray-600">#{idx + 1}</span>
+                                <h4 className="text-base font-bold text-gray-900">{kpiData.name}</h4>
+                                <span className="inline-block px-2 py-0.5 bg-purple-100 text-purple-700 text-xs font-semibold rounded">
+                                  {kpiData.weightage}%
+                                </span>
+                              </div>
+                              <p className="text-sm text-gray-700 mt-1 ml-8">{kpiData.description}</p>
+                            </div>
+                            {isComplete ? (
+                              <span className="ml-2 px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded">
+                                ✓ Complete
+                              </span>
+                            ) : (
+                              <span className="ml-2 px-2 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded">
+                                ⚠ Required
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-1 gap-3 ml-8">
+                            <div>
+                              <Label className="text-sm font-medium">
+                                Your Rating <span className="text-red-600">*</span>
+                              </Label>
+                              <Select 
+                                value={rating.rating?.toString() || ''} 
+                                onValueChange={(val) => handleSoftKPIRatingChange(rating.kpiId, val)}
+                              >
+                                <SelectTrigger className="h-9 mt-1">
+                                  <SelectValue placeholder="Select rating (1-5)" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="1">1 - Needs Improvement</SelectItem>
+                                  <SelectItem value="2">2 - Below Expectations</SelectItem>
+                                  <SelectItem value="3">3 - Meets Expectations</SelectItem>
+                                  <SelectItem value="4">4 - Exceeds Expectations</SelectItem>
+                                  <SelectItem value="5">5 - Outstanding</SelectItem>
+                                </SelectContent>
+                              </Select>
+                              {!hasRating && (
+                                <p className="text-xs text-red-600 mt-1">⚠ Rating is required</p>
+                              )}
+                            </div>
+
+                            <div>
+                              <Label className="text-sm font-medium">
+                                Example / Justification <span className="text-red-600">*</span>
+                              </Label>
+                              <Textarea
+                                rows={3}
+                                placeholder="Provide a specific example of how you demonstrate this value in your work..."
+                                className="text-sm mt-1"
+                                value={rating.example}
+                                onChange={(e) => handleSoftKPIExampleChange(rating.kpiId, e.target.value)}
+                              />
+                              {!hasExample && (
+                                <p className="text-xs text-red-600 mt-1">⚠ Example is required (minimum 10 characters)</p>
+                              )}
+                              <p className="text-xs text-gray-500 mt-1">
+                                {rating.example.length} characters
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Summary of completion */}
+                  <div className="mt-4 p-3 border rounded">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium text-gray-700">
+                        Soft KPI Completion Status:
+                      </span>
+                      <span className={`text-sm font-bold ${
+                        softKPISelfRatings.every(r => r.rating && r.example && r.example.trim() !== '') 
+                          ? 'text-green-600' 
+                          : 'text-red-600'
+                      }`}>
+                        {softKPISelfRatings.filter(r => r.rating && r.example && r.example.trim() !== '').length} / {softKPISelfRatings.length} Complete
+                      </span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Submit Button */}
+              <div className="flex gap-2">
+                <Button size="sm" onClick={handleSubmitSelfAssessment}>
+                  <Send className="h-3 w-3 mr-1" />
+                  Submit Self-Assessment
+                </Button>
+              </div>
+            </TabsContent>
+          </Tabs>
+          )}
+        </>
+      )}
+
+      {/* Manager/Reviewer View - Existing review list */}
+      {currentRole !== 'Employee' && !selectedReview && (
+        <Card>
+          <CardHeader>
+            <CardTitle>{currentRole === 'Employee' ? 'My Assessments' : 'Pending Assessments'}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {relevantReviews.map(review => (
+                <div key={review.id} className="border p-4 rounded-lg hover:bg-gray-50">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <h4 className="font-semibold">{review.employeeCode} - {review.cycle}</h4>
+                      <p className="text-sm text-gray-600">Assessment ID: {review.id}</p>
+                    </div>
+                    <StatusBadge status={review.finalStatus} />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-3 text-sm">
+                    <div>
+                      <span className="text-gray-600">Self Assessment:</span>
+                      <StatusBadge status={review.selfRating ? 'Completed' : 'Pending'} />
+                    </div>
+                    <div>
+                      <span className="text-gray-600">Reviewer 1:</span>
+                      <StatusBadge status={review.reviewer1.status} />
+                    </div>
+                    <div>
+                      <span className="text-gray-600">Reviewer 2:</span>
+                      <StatusBadge status={review.reviewer2.status} />
+                    </div>
+                    <div>
+                      <span className="text-gray-600">Reviewer 3:</span>
+                      <StatusBadge status={review.reviewer3.status} />
+                    </div>
+                  </div>
+                  
+                  <Button onClick={() => setSelectedReview(review)}>
+                    {currentRole === 'Employee' ? 'View/Complete' : 'Review'}
+                  </Button>
+                </div>
+              ))}
+              {relevantReviews.length === 0 && (
+                <p className="text-center text-gray-500 py-8">No reviews found</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Manager Review Detail - When a review is selected */}
+      {currentRole !== 'Employee' && selectedReview && (
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              {currentRole === 'Employee' ? 'Self Assessment' : `Assessment for ${selectedReview.employeeCode}`}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <Label>Rating (1-5)</Label>
+              <div className="flex gap-2 mt-2">
+                {[1, 2, 3, 4, 5].map(val => (
+                  <Button
+                    key={val}
+                    variant={rating === val ? 'default' : 'outline'}
+                    onClick={() => setRating(val)}
+                    className="w-12 h-12"
+                  >
+                    {val}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <Label>Remarks</Label>
+              <Textarea
+                rows={6}
+                placeholder="Enter your detailed feedback and remarks..."
+                value={remarks}
+                onChange={(e) => setRemarks(e.target.value)}
+              />
+            </div>
+
+            {currentRole === 'Employee' && (
+              <div>
+                <Label>Evidence/Attachments</Label>
+                <Input type="file" multiple className="mt-2" />
+                <p className="text-xs text-gray-500 mt-1">Upload documents, screenshots, or other evidence</p>
+              </div>
+            )}
+
+            <div className="flex gap-2">
+              <Button onClick={() => {
+                if (currentRole === 'Employee') {
+                  handleSubmitSelfAssessment();
+                } else {
+                  handleReviewerSubmit(selectedReview.id);
+                }
+              }}>
+                Submit
+              </Button>
+              <Button variant="outline" onClick={() => setSelectedReview(null)}>
+                Cancel
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+};
+
+export default Reviews;

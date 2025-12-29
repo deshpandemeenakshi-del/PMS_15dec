@@ -1,0 +1,206 @@
+import React from 'react';
+import { useApp } from '../context/AppContext';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+import { useNavigate } from 'react-router-dom';
+import { AlertCircle, CheckCircle, Clock, TrendingUp } from 'lucide-react';
+import StatusBadge from '../components/StatusBadge';
+
+const Dashboard = () => {
+  const { currentRole, currentUser, goals, reviews, employees } = useApp();
+  const navigate = useNavigate();
+
+  // Get pending tasks based on role
+  const getPendingTasks = () => {
+    const tasks = [];
+
+    if (currentRole === 'Employee') {
+      // Draft goals
+      const draftGoals = goals.filter(g => g.employeeCode === currentUser.employeeCode && g.status === 'Draft');
+      if (draftGoals.length > 0) {
+        tasks.push({
+          title: 'Complete Goal Setting',
+          count: draftGoals.length,
+          description: 'You have draft goals pending submission',
+          action: () => navigate('/goal-setting'),
+          icon: AlertCircle,
+          color: 'text-yellow-600'
+        });
+      }
+
+      // Pending self-assessments
+      const pendingSelfReviews = reviews.filter(r => 
+        r.employeeCode === currentUser.employeeCode && 
+        r.selfRating === null
+      );
+      if (pendingSelfReviews.length > 0) {
+        tasks.push({
+          title: 'Complete Self-Assessment',
+          count: pendingSelfReviews.length,
+          description: 'Self-assessment reviews are pending',
+          action: () => navigate('/reviews'),
+          icon: Clock,
+          color: 'text-orange-600'
+        });
+      }
+    }
+
+    if (currentRole === 'Reviewer1' || currentRole === 'Reporting Manager') {
+      // Goals pending approval
+      const pendingGoals = goals.filter(g => 
+        g.status === 'Submitted' && 
+        g.reviewer1Status === 'Pending'
+      );
+      if (pendingGoals.length > 0) {
+        tasks.push({
+          title: 'Review Goals',
+          count: pendingGoals.length,
+          description: 'Goals are waiting for your review',
+          action: () => navigate('/goal-setting'),
+          icon: AlertCircle,
+          color: 'text-blue-600'
+        });
+      }
+    }
+
+    if (['Reviewer1', 'Reviewer2', 'Reviewer3', 'Reviewer4', 'Functional Head'].includes(currentRole)) {
+      // Reviews pending
+      const pendingReviews = reviews.filter(r => {
+        const reviewerKey = currentRole.toLowerCase().replace(' ', '');
+        return r[reviewerKey]?.status === 'Pending';
+      });
+      if (pendingReviews.length > 0) {
+        tasks.push({
+          title: 'Pending Reviews',
+          count: pendingReviews.length,
+          description: 'Employee reviews awaiting your feedback',
+          action: () => navigate('/reviews'),
+          icon: Clock,
+          color: 'text-purple-600'
+        });
+      }
+    }
+
+    return tasks;
+  };
+
+  const pendingTasks = getPendingTasks();
+
+  // Stats
+  const stats = [
+    {
+      title: 'Total Employees',
+      value: employees.length,
+      icon: TrendingUp,
+      visible: currentRole === 'HR' || currentRole === 'CEO'
+    },
+    {
+      title: 'Total Goals',
+      value: goals.length,
+      icon: CheckCircle,
+      visible: true
+    },
+    {
+      title: 'Pending Reviews',
+      value: reviews.filter(r => r.finalStatus === 'In Progress').length,
+      icon: Clock,
+      visible: true
+    },
+    {
+      title: 'My Goals',
+      value: goals.filter(g => g.employeeCode === currentUser.employeeCode).length,
+      icon: TrendingUp,
+      visible: currentRole === 'Employee'
+    }
+  ].filter(s => s.visible);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-3xl font-bold text-gray-900">Dashboard</h2>
+        <p className="text-gray-600 mt-1">Welcome back, {currentUser?.name}</p>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {stats.map((stat, index) => {
+          const Icon = stat.icon;
+          return (
+            <Card key={index}>
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-gray-600">{stat.title}</p>
+                    <p className="text-3xl font-bold text-gray-900 mt-2">{stat.value}</p>
+                  </div>
+                  <Icon className="h-12 w-12 text-blue-600 opacity-20" />
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+
+      {/* Pending Tasks */}
+      {pendingTasks.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Pending Tasks</CardTitle>
+            <CardDescription>Items requiring your attention</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {pendingTasks.map((task, index) => {
+                const Icon = task.icon;
+                return (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <div className="flex items-center gap-4">
+                      <Icon className={`h-8 w-8 ${task.color}`} />
+                      <div>
+                        <h4 className="font-semibold text-gray-900">{task.title}</h4>
+                        <p className="text-sm text-gray-600">{task.description}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <Badge className="bg-red-100 text-red-700">
+                        {task.count} Pending
+                      </Badge>
+                      <Button onClick={task.action}>View</Button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Recent Activity */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Activity</CardTitle>
+          <CardDescription>Latest updates in the system</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {goals.slice(0, 5).map(goal => (
+              <div key={goal.id} className="flex items-center justify-between p-3 border-b border-gray-100 last:border-0">
+                <div>
+                  <p className="font-medium text-gray-900">{goal.employeeName}</p>
+                  <p className="text-sm text-gray-600">{goal.cycle} - Goal Setting</p>
+                </div>
+                <StatusBadge status={goal.status} />
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default Dashboard;
