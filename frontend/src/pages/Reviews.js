@@ -758,9 +758,7 @@ const Reviews = () => {
                       return (
                         <div 
                           key={rating.kpiId} 
-                          className={`bg-white border-2 rounded-lg p-4 ${
-                            isComplete ? 'border-green-200' : 'border-red-200'
-                          }`}
+                          className="bg-white border rounded-lg p-4"
                         >
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex-1">
