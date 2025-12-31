@@ -486,24 +486,16 @@ const Reviews = () => {
 
               {/* Section B: Soft KPI Self-Assessment (Mandatory) */}
               <Card>
-                <CardHeader className="py-3 bg-purple-50 border-b-2 border-purple-600">
+                <CardHeader className="py-2 bg-purple-50 border-b border-purple-600">
                   <div className="flex justify-between items-center">
                     <div>
-                      <CardTitle className="text-lg text-purple-900">Section B: Soft KPI (Values) Self-Assessment (40%)</CardTitle>
-                      <p className="text-xs text-purple-700 mt-1">Mandatory: Rate and provide examples for all Soft KPIs</p>
+                      <CardTitle className="text-base text-purple-900">Section B: Soft KPI (Values) Self-Assessment</CardTitle>
+                      <p className="text-xs text-purple-700 mt-0.5">Rate and provide examples for all Soft KPIs</p>
                     </div>
-                    <span className="text-sm font-bold text-purple-600">Required</span>
                   </div>
                 </CardHeader>
-                <CardContent className="pt-4">
-                  <Alert className="border-purple-300 bg-purple-50 mb-4">
-                    <AlertDescription className="text-sm text-purple-900">
-                      <strong>Important:</strong> You must rate all Soft KPIs (1-5 scale) and provide a specific example/justification for each. 
-                      Submission will be blocked if any Soft KPI is incomplete.
-                    </AlertDescription>
-                  </Alert>
-
-                  <div className="space-y-4">
+                <CardContent className="pt-3">
+                  <div className="space-y-3">
                     {softKPISelfRatings.map((rating, idx) => {
                       const kpiData = softKPIMaster.kpis.find(k => k.id === rating.kpiId);
                       if (!kpiData) return null;
