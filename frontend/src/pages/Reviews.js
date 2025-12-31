@@ -505,15 +505,6 @@ const Reviews = () => {
                               </div>
                               <p className="text-sm text-gray-700 mt-1 ml-8">{kpiData.description}</p>
                             </div>
-                            {isComplete ? (
-                              <span className="ml-2 px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded">
-                                ✓ Complete
-                              </span>
-                            ) : (
-                              <span className="ml-2 px-2 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded">
-                                ⚠ Required
-                              </span>
-                            )}
                           </div>
 
                           <div className="grid grid-cols-1 gap-3 ml-8">
