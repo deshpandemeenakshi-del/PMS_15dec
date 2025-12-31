@@ -431,25 +431,6 @@ const MyGoals = () => {
           </div>
         </div>
       </div>
-                  </div>
-                  {idx < stages.length - 1 && <ChevronRight className="h-3 w-3 text-gray-400" />}
-                </React.Fragment>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="border rounded p-2 bg-white">
-          <p className="text-xs font-semibold text-gray-700 mb-1.5">Reviewers</p>
-          <div className="flex gap-2 flex-wrap">
-            {reviewers.map((r, idx) => (
-              <div key={idx} className="px-2 py-0.5 bg-gray-100 rounded text-xs">
-                <span className="font-semibold">{r.role}:</span> {r.name}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
       {/* KRA Table */}
       <Card>
