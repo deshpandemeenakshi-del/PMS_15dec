@@ -434,13 +434,13 @@ const MyGoals = () => {
         </div>
       </div>
 
-      {/* KRA Table - Section A */}
+      {/* KRA Table */}
       <Card>
         <CardHeader className="py-2 bg-blue-50 border-b border-blue-600">
           <div className="flex justify-between items-center">
             <div>
               <CardTitle className="text-base text-blue-900">
-                Section A: Role / Profile KRAs
+                Role / Profile KRAs
               </CardTitle>
               <p className="text-xs text-blue-700 mt-0.5">Key Result Areas specific to your role</p>
             </div>
