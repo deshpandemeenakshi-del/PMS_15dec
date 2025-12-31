@@ -286,7 +286,7 @@ const Reviews = () => {
               <TabsContent value="approved-kras" className="mt-3 space-y-3">
                 <Card>
                   <CardHeader className="bg-blue-50 border-b border-blue-600 py-2">
-                    <CardTitle className="text-base text-blue-900">Section A: Role KRA Self-Assessment</CardTitle>
+                    <CardTitle className="text-base text-blue-900">Role KRA Self-Assessment</CardTitle>
                     <p className="text-xs text-blue-700 mt-0.5">Rate each KRA individually and provide achievement details</p>
                   </CardHeader>
                   <CardContent className="pt-3">
