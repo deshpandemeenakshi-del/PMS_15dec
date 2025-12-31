@@ -665,17 +665,17 @@ const Reviews = () => {
 
       {/* Manager Review Detail - When a review is selected */}
       {currentRole !== 'Employee' && selectedReview && (
-        <div className="space-y-4">
+        <div className="space-y-3">
           <Card>
-            <CardHeader>
-              <CardTitle>Assessment for {selectedReview.employeeCode}</CardTitle>
-              <p className="text-sm text-gray-600">Review employee's performance on KRAs and Soft KPIs</p>
+            <CardHeader className="py-2">
+              <CardTitle className="text-lg">Assessment for {selectedReview.employeeCode}</CardTitle>
+              <p className="text-xs text-gray-600">Review employee's performance on KRAs and Soft KPIs</p>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-4">
               {/* Section A: KRA Overall Rating */}
-              <div className="border-2 border-blue-200 rounded-lg p-4 bg-blue-50">
-                <h3 className="text-lg font-semibold text-blue-900 mb-3">Section A: Role KRA Rating (60%)</h3>
-                <div className="bg-white rounded p-4 space-y-3">
+              <div className="border border-blue-200 rounded-lg p-3 bg-blue-50">
+                <h3 className="text-base font-semibold text-blue-900 mb-2">Section A: Role KRA Rating</h3>
+                <div className="bg-white rounded p-3 space-y-2">
                   <div>
                     <Label className="text-sm font-medium">Employee Self-Rating: <span className="text-blue-600 font-bold">{selectedReview.selfRating || 'Not provided'}/5</span></Label>
                     {selectedReview.selfRemarks && (
