@@ -366,6 +366,25 @@ const MyGoals = () => {
 
   return (
     <div className="space-y-3">
+      {/* PMS Stage Timeline - Moved to Top */}
+      <div className="border rounded-lg p-3 bg-white">
+        <div className="flex items-center justify-center gap-2">
+          {stages.map((stage, idx) => {
+            const isActive = stage.id === currentStage;
+            return (
+              <React.Fragment key={stage.id}>
+                <div className={`px-4 py-2 rounded text-sm font-medium ${
+                  isActive ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600'
+                }`}>
+                  {stage.label}
+                </div>
+                {idx < stages.length - 1 && <ChevronRight className="h-4 w-4 text-gray-400" />}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Compact Header */}
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-3">
         <div className="flex justify-between items-center">
@@ -399,20 +418,19 @@ const MyGoals = () => {
         </div>
       </div>
 
-      {/* Timeline & Actions Row */}
-      <div className="grid grid-cols-2 gap-3">
+      {/* Reviewers Row */}
+      <div className="grid grid-cols-1 gap-3">
         <div className="border rounded p-2 bg-white">
-          <p className="text-xs font-semibold text-gray-700 mb-1.5">PMS Stage</p>
-          <div className="flex items-center gap-1.5">
-            {stages.map((stage, idx) => {
-              const isActive = stage.id === currentStage;
-              const isCompleted = stages.findIndex(s => s.id === currentStage) > idx;
-              return (
-                <React.Fragment key={stage.id}>
-                  <div className={`px-2 py-0.5 rounded text-xs font-medium ${
-                    isActive ? 'bg-blue-600 text-white' : isCompleted ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-600'
-                  }`}>
-                    {stage.label}
+          <p className="text-xs font-semibold text-gray-700 mb-1.5">Reviewers</p>
+          <div className="flex gap-2 flex-wrap">
+            {reviewers.map((r, idx) => (
+              <div key={idx} className="px-2 py-0.5 bg-gray-100 rounded text-xs">
+                <span className="font-semibold">{r.role}:</span> {r.name}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
                   </div>
                   {idx < stages.length - 1 && <ChevronRight className="h-3 w-3 text-gray-400" />}
                 </React.Fragment>
