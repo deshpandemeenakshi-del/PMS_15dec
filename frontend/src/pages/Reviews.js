@@ -148,6 +148,9 @@ const Reviews = () => {
   };
 
   const handleSubmitSelfAssessment = () => {
+    // Show validation messages
+    setShowValidation(true);
+    
     // Validate all KRAs are rated
     const incompleteKRAs = kraRatings.filter(kra => !kra.rating || !kra.achievement || kra.achievement.trim() === '');
     
