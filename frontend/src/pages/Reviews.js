@@ -444,12 +444,12 @@ const Reviews = () => {
               {/* Tab 2: Self-Assessment Forms */}
               <TabsContent value="self-assessment" className="mt-3 space-y-3">
               
-              {/* Section B: Soft KPI Self-Assessment (Mandatory) */}
+              {/* Soft KPI Self-Assessment */}
               <Card>
                 <CardHeader className="py-2 bg-purple-50 border-b border-purple-600">
                   <div className="flex justify-between items-center">
                     <div>
-                      <CardTitle className="text-base text-purple-900">Section B: Soft KPI (Values) Self-Assessment</CardTitle>
+                      <CardTitle className="text-base text-purple-900">Soft KPI (Values) Self-Assessment</CardTitle>
                       <p className="text-xs text-purple-700 mt-0.5">Rate and provide examples for all Soft KPIs</p>
                     </div>
                   </div>
