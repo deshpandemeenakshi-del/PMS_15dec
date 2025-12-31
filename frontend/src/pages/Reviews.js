@@ -19,6 +19,9 @@ const Reviews = () => {
   const [remarks, setRemarks] = useState('');
   const [activeTab, setActiveTab] = useState('approved-kras');
   
+  // Validation state - only show warnings after submit attempt
+  const [showValidation, setShowValidation] = useState(false);
+  
   // Self-assessment overall state (for old UI compatibility)
   const [selfAssessment, setSelfAssessment] = useState({
     rating: '',
