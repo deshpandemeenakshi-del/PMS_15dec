@@ -674,63 +674,234 @@ const Reviews = () => {
 
       {/* Manager Review Detail - When a review is selected */}
       {currentRole !== 'Employee' && selectedReview && (
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              {currentRole === 'Employee' ? 'Self Assessment' : `Assessment for ${selectedReview.employeeCode}`}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label>Rating (1-5)</Label>
-              <div className="flex gap-2 mt-2">
-                {[1, 2, 3, 4, 5].map(val => (
-                  <Button
-                    key={val}
-                    variant={rating === val ? 'default' : 'outline'}
-                    onClick={() => setRating(val)}
-                    className="w-12 h-12"
-                  >
-                    {val}
-                  </Button>
-                ))}
+        <div className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Assessment for {selectedReview.employeeCode}</CardTitle>
+              <p className="text-sm text-gray-600">Review employee's performance on KRAs and Soft KPIs</p>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Section A: KRA Overall Rating */}
+              <div className="border-2 border-blue-200 rounded-lg p-4 bg-blue-50">
+                <h3 className="text-lg font-semibold text-blue-900 mb-3">Section A: Role KRA Rating (60%)</h3>
+                <div className="bg-white rounded p-4 space-y-3">
+                  <div>
+                    <Label className="text-sm font-medium">Employee Self-Rating: <span className="text-blue-600 font-bold">{selectedReview.selfRating || 'Not provided'}/5</span></Label>
+                    {selectedReview.selfRemarks && (
+                      <p className="text-sm text-gray-600 mt-1">Employee Remarks: {selectedReview.selfRemarks}</p>
+                    )}
+                  </div>
+                  
+                  {/* Display individual KRA ratings from employee */}
+                  {selectedReview.kraRatings && selectedReview.kraRatings.length > 0 && (
+                    <div className="mt-3 border-t pt-3">
+                      <Label className="text-sm font-semibold text-gray-700 mb-2 block">Individual KRA Ratings</Label>
+                      <div className="space-y-2">
+                        {selectedReview.kraRatings.map((kra, idx) => (
+                          <div key={kra.kraId} className="bg-gray-50 p-3 rounded">
+                            <div className="flex justify-between items-start">
+                              <div className="flex-1">
+                                <p className="font-medium text-gray-900">{idx + 1}. {kra.kraTitle}</p>
+                                <p className="text-xs text-gray-600 mt-1">{kra.achievement}</p>
+                              </div>
+                              <span className="ml-2 px-3 py-1 bg-blue-100 text-blue-700 font-bold rounded">
+                                {kra.rating}/5
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t pt-3 mt-3">
+                    <Label className="text-sm font-medium mb-2 block">Your Overall KRA Rating (1-5) <span className="text-red-600">*</span></Label>
+                    <div className="flex gap-2">
+                      {[1, 2, 3, 4, 5].map(val => (
+                        <Button
+                          key={val}
+                          variant={rating === val ? 'default' : 'outline'}
+                          onClick={() => setRating(val)}
+                          className="w-12 h-12"
+                        >
+                          {val}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="text-sm font-medium">Overall Remarks on KRAs <span className="text-red-600">*</span></Label>
+                    <Textarea
+                      rows={4}
+                      placeholder="Enter your detailed feedback on employee's KRA performance..."
+                      value={remarks}
+                      onChange={(e) => setRemarks(e.target.value)}
+                      className="mt-1"
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div>
-              <Label>Remarks</Label>
-              <Textarea
-                rows={6}
-                placeholder="Enter your detailed feedback and remarks..."
-                value={remarks}
-                onChange={(e) => setRemarks(e.target.value)}
-              />
-            </div>
+              {/* Section B: Soft KPI Ratings */}
+              <div className="border-2 border-purple-200 rounded-lg p-4 bg-purple-50">
+                <h3 className="text-lg font-semibold text-purple-900 mb-3">Section B: Soft KPI (Values) Rating (40%)</h3>
+                <p className="text-sm text-purple-700 mb-4">Rate each Soft KPI based on employee's demonstration of organizational values</p>
+                
+                {reviewerSoftKPIRatings.length === 0 ? (
+                  <Alert className="border-orange-300 bg-orange-50">
+                    <AlertCircle className="h-4 w-4 text-orange-600" />
+                    <AlertDescription className="text-sm text-orange-800">
+                      Employee has not completed Soft KPI self-assessment yet.
+                    </AlertDescription>
+                  </Alert>
+                ) : (
+                  <div className="space-y-4">
+                    {reviewerSoftKPIRatings.map((rating, idx) => {
+                      const kpiData = softKPIMaster.kpis.find(k => k.id === rating.kpiId);
+                      const selfRating = selectedReview.softKPISelfRatings?.find(sr => sr.kpiId === rating.kpiId);
+                      const hasRating = rating.rating !== null && rating.rating !== undefined;
+                      const hasRemarks = rating.remarks && rating.remarks.trim() !== '';
+                      const isComplete = hasRating && hasRemarks;
 
-            {currentRole === 'Employee' && (
-              <div>
-                <Label>Evidence/Attachments</Label>
-                <Input type="file" multiple className="mt-2" />
-                <p className="text-xs text-gray-500 mt-1">Upload documents, screenshots, or other evidence</p>
+                      return (
+                        <div 
+                          key={rating.kpiId} 
+                          className={`bg-white border-2 rounded-lg p-4 ${
+                            isComplete ? 'border-green-200' : 'border-red-200'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2">
+                                <span className="text-sm font-semibold text-gray-600">#{idx + 1}</span>
+                                <h4 className="text-base font-bold text-gray-900">{kpiData?.name || rating.kpiName}</h4>
+                                <span className="inline-block px-2 py-0.5 bg-purple-100 text-purple-700 text-xs font-semibold rounded">
+                                  {kpiData?.weightage}%
+                                </span>
+                              </div>
+                              <p className="text-sm text-gray-700 mt-1 ml-8">{kpiData?.description}</p>
+                            </div>
+                            {isComplete ? (
+                              <span className="ml-2 px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded">
+                                ✓ Complete
+                              </span>
+                            ) : (
+                              <span className="ml-2 px-2 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded">
+                                ⚠ Required
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Employee's Self-Rating */}
+                          {selfRating && (
+                            <div className="ml-8 mb-3 p-3 bg-blue-50 border border-blue-200 rounded">
+                              <div className="flex items-center justify-between mb-2">
+                                <Label className="text-sm font-medium text-blue-900">Employee Self-Rating</Label>
+                                <span className="px-3 py-1 bg-blue-600 text-white font-bold rounded">
+                                  {selfRating.rating}/5
+                                </span>
+                              </div>
+                              <p className="text-sm text-gray-700">
+                                <span className="font-medium">Example: </span>{selfRating.example}
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Reviewer's Rating */}
+                          <div className="ml-8 space-y-3">
+                            <div>
+                              <Label className="text-sm font-medium">
+                                Your Rating <span className="text-red-600">*</span>
+                              </Label>
+                              <div className="flex gap-2 mt-2">
+                                {[1, 2, 3, 4, 5].map(val => (
+                                  <Button
+                                    key={val}
+                                    type="button"
+                                    variant={rating.rating === val ? 'default' : 'outline'}
+                                    className={`w-12 h-12 rounded-full text-lg font-bold ${
+                                      rating.rating === val 
+                                        ? 'bg-purple-600 text-white hover:bg-purple-700' 
+                                        : 'hover:bg-purple-100 hover:border-purple-400'
+                                    }`}
+                                    onClick={() => handleReviewerSoftKPIRatingChange(rating.kpiId, val)}
+                                  >
+                                    {val}
+                                  </Button>
+                                ))}
+                              </div>
+                              {!hasRating && (
+                                <p className="text-xs text-red-600 mt-1">⚠ Rating is required</p>
+                              )}
+                              <p className="text-xs text-gray-500 mt-1">
+                                1 = Needs Improvement, 5 = Outstanding
+                              </p>
+                            </div>
+
+                            <div>
+                              <Label className="text-sm font-medium">
+                                Your Remarks <span className="text-red-600">*</span>
+                              </Label>
+                              <Textarea
+                                rows={3}
+                                placeholder="Provide your assessment and justification for this rating..."
+                                className="text-sm mt-1"
+                                value={rating.remarks}
+                                onChange={(e) => handleReviewerSoftKPIRemarksChange(rating.kpiId, e.target.value)}
+                              />
+                              {!hasRemarks && (
+                                <p className="text-xs text-red-600 mt-1">⚠ Remarks are required</p>
+                              )}
+                              <p className="text-xs text-gray-500 mt-1">
+                                {rating.remarks?.length || 0} characters
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    {/* Completion Status */}
+                    <div className="p-3 border-2 rounded bg-white">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-gray-700">
+                          Soft KPI Review Completion:
+                        </span>
+                        <span className={`text-sm font-bold ${
+                          reviewerSoftKPIRatings.every(r => r.rating && r.remarks && r.remarks.trim() !== '') 
+                            ? 'text-green-600' 
+                            : 'text-red-600'
+                        }`}>
+                          {reviewerSoftKPIRatings.filter(r => r.rating && r.remarks && r.remarks.trim() !== '').length} / {reviewerSoftKPIRatings.length} Complete
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-            )}
 
-            <div className="flex gap-2">
-              <Button onClick={() => {
-                if (currentRole === 'Employee') {
-                  handleSubmitSelfAssessment();
-                } else {
-                  handleReviewerSubmit(selectedReview.id);
-                }
-              }}>
-                Submit
-              </Button>
-              <Button variant="outline" onClick={() => setSelectedReview(null)}>
-                Cancel
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+              {/* Submit Actions */}
+              <div className="flex gap-2 pt-4 border-t">
+                <Button 
+                  onClick={() => handleReviewerSubmit(selectedReview.id)}
+                  disabled={!rating || !remarks || reviewerSoftKPIRatings.some(r => !r.rating || !r.remarks)}
+                >
+                  <Send className="h-4 w-4 mr-2" />
+                  Submit Assessment
+                </Button>
+                <Button variant="outline" onClick={() => {
+                  setSelectedReview(null);
+                  setRating(0);
+                  setRemarks('');
+                  setReviewerSoftKPIRatings([]);
+                }}>
+                  Cancel
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       )}
     </div>
   );
