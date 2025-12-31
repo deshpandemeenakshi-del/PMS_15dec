@@ -632,9 +632,9 @@ const Reviews = () => {
               <p className="text-xs text-gray-600">Review employee's performance on KRAs and Soft KPIs</p>
             </CardHeader>
             <CardContent className="space-y-4">
-              {/* Section A: KRA Overall Rating */}
+              {/* KRA Overall Rating */}
               <div className="border border-blue-200 rounded-lg p-3 bg-blue-50">
-                <h3 className="text-base font-semibold text-blue-900 mb-2">Section A: Role KRA Rating</h3>
+                <h3 className="text-base font-semibold text-blue-900 mb-2">Role KRA Rating</h3>
                 <div className="bg-white rounded p-3 space-y-2">
                   <div>
                     <Label className="text-sm font-medium">Employee Self-Rating: <span className="text-blue-600 font-bold">{selectedReview.selfRating || 'Not provided'}/5</span></Label>
