@@ -210,6 +210,7 @@ const Reviews = () => {
     }
 
     toast({ title: 'Success', description: 'Self-assessment submitted successfully' });
+    setShowValidation(false); // Reset validation state
   };
 
   const relevantReviews = currentRole === 'Employee'
@@ -220,6 +221,9 @@ const Reviews = () => {
       });
 
   const handleReviewerSubmit = (reviewId) => {
+    // Show validation messages
+    setShowValidation(true);
+    
     // Validate Soft KPI ratings
     const incompleteSoftKPIs = reviewerSoftKPIRatings.filter(rating => 
       !rating.rating || !rating.remarks || rating.remarks.trim() === ''
