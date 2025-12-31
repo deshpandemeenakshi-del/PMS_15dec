@@ -443,47 +443,7 @@ const Reviews = () => {
 
               {/* Tab 2: Self-Assessment Forms */}
               <TabsContent value="self-assessment" className="mt-3 space-y-3">
-              {/* Section A: Role KRA Self-Assessment */}
-              <Card>
-                <CardHeader className="py-2 bg-blue-50 border-b border-blue-600">
-                  <CardTitle className="text-base text-blue-900">Section A: Role KRA Self-Assessment</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3 pt-3">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <Label className="text-sm">Self-Rating (Overall for Role KRAs)</Label>
-                      <Select value={selfAssessment.rating} onValueChange={(val) => setSelfAssessment({ ...selfAssessment, rating: val })}>
-                        <SelectTrigger className="h-9">
-                          <SelectValue placeholder="Select rating" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="1">1 - Needs Improvement</SelectItem>
-                          <SelectItem value="2">2 - Below Expectations</SelectItem>
-                          <SelectItem value="3">3 - Meets Expectations</SelectItem>
-                          <SelectItem value="4">4 - Exceeds Expectations</SelectItem>
-                          <SelectItem value="5">5 - Outstanding</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label className="text-sm">Evidence (Mock)</Label>
-                      <Input type="file" multiple className="h-9 text-sm" />
-                    </div>
-                  </div>
-
-                  <div>
-                    <Label className="text-sm">Achievement Summary</Label>
-                    <Textarea
-                      rows={4}
-                      placeholder="Describe your achievements across all Role KRAs..."
-                      className="text-sm"
-                      value={selfAssessment.summary}
-                      onChange={(e) => setSelfAssessment({ ...selfAssessment, summary: e.target.value })}
-                    />
-                  </div>
-                </CardContent>
-              </Card>
-
+              
               {/* Section B: Soft KPI Self-Assessment (Mandatory) */}
               <Card>
                 <CardHeader className="py-2 bg-purple-50 border-b border-purple-600">
