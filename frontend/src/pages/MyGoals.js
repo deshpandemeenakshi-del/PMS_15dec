@@ -453,23 +453,16 @@ const MyGoals = () => {
         </CardHeader>
         <CardHeader className="py-2">
           <div className="flex justify-between items-center">
-            <CardTitle className="text-lg">
+            <CardTitle className="text-base">
               KRAs & KPIs 
               {currentGoal?.status === 'Approved' && (
                 <span className="ml-2 text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
-                  Approved - View Only
+                  Approved
                 </span>
               )}
             </CardTitle>
             <div className="flex gap-2">
-              {currentGoal?.status === 'Approved' ? (
-                <Alert className="border-green-300 bg-green-50 py-2 px-3">
-                  <AlertDescription className="text-xs text-green-800">
-                    <CheckCircle className="h-3 w-3 inline mr-1" />
-                    KRAs approved by manager. You can now submit self-assessment.
-                  </AlertDescription>
-                </Alert>
-              ) : (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
+              {currentGoal?.status === 'Approved' ? null : (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
                 <>
                   <Dialog open={isAddKRAModalOpen} onOpenChange={setIsAddKRAModalOpen}>
                     <DialogTrigger asChild>
