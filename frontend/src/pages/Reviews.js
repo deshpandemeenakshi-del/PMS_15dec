@@ -735,19 +735,19 @@ const Reviews = () => {
               </div>
 
               {/* Section B: Soft KPI Ratings */}
-              <div className="border-2 border-purple-200 rounded-lg p-4 bg-purple-50">
-                <h3 className="text-lg font-semibold text-purple-900 mb-3">Section B: Soft KPI (Values) Rating (40%)</h3>
-                <p className="text-sm text-purple-700 mb-4">Rate each Soft KPI based on employee's demonstration of organizational values</p>
+              <div className="border border-purple-200 rounded-lg p-3 bg-purple-50">
+                <h3 className="text-base font-semibold text-purple-900 mb-2">Section B: Soft KPI (Values) Rating</h3>
+                <p className="text-xs text-purple-700 mb-3">Rate each Soft KPI based on employee's demonstration of organizational values</p>
                 
                 {reviewerSoftKPIRatings.length === 0 ? (
-                  <Alert className="border-orange-300 bg-orange-50">
-                    <AlertCircle className="h-4 w-4 text-orange-600" />
-                    <AlertDescription className="text-sm text-orange-800">
+                  <Alert className="border-orange-300 bg-orange-50 py-2">
+                    <AlertCircle className="h-3 w-3 text-orange-600" />
+                    <AlertDescription className="text-xs text-orange-800">
                       Employee has not completed Soft KPI self-assessment yet.
                     </AlertDescription>
                   </Alert>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     {reviewerSoftKPIRatings.map((rating, idx) => {
                       const kpiData = softKPIMaster.kpis.find(k => k.id === rating.kpiId);
                       const selfRating = selectedReview.softKPISelfRatings?.find(sr => sr.kpiId === rating.kpiId);
