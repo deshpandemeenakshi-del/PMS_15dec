@@ -365,24 +365,33 @@ const Reviews = () => {
                                 <Label className="text-sm font-semibold text-gray-900 mb-2 block">
                                   Your Self-Rating <span className="text-red-600">*</span>
                                 </Label>
-                                <p className="text-xs text-gray-600 mb-3">Rate your performance for this KRA (1 = Needs Improvement, 5 = Outstanding)</p>
                                 
-                                {/* Rating Buttons 1-5 */}
-                                <div className="flex gap-2 mb-4">
-                                  {[1, 2, 3, 4, 5].map(val => (
-                                    <Button
-                                      key={val}
-                                      type="button"
-                                      variant={kraRating?.rating === val ? 'default' : 'outline'}
-                                      className={`w-14 h-14 rounded-full text-lg font-bold ${
-                                        kraRating?.rating === val 
-                                          ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                                          : 'hover:bg-blue-100 hover:border-blue-400'
-                                      }`}
-                                      onClick={() => handleKRARatingChange(kra.id, val)}
-                                    >
-                                      {val}
-                                    </Button>
+                                {/* Rating Buttons 1-5 with Labels */}
+                                <div className="flex gap-3 mb-4">
+                                  {[
+                                    { val: 1, label: 'Below Average' },
+                                    { val: 2, label: 'Average' },
+                                    { val: 3, label: 'Good' },
+                                    { val: 4, label: 'Very Good' },
+                                    { val: 5, label: 'Excellent' }
+                                  ].map(({ val, label }) => (
+                                    <div key={val} className="flex flex-col items-center">
+                                      <Button
+                                        type="button"
+                                        variant={kraRating?.rating === val ? 'default' : 'outline'}
+                                        className={`w-14 h-14 rounded-full text-lg font-bold ${
+                                          kraRating?.rating === val 
+                                            ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                                            : 'hover:bg-blue-100 hover:border-blue-400'
+                                        }`}
+                                        onClick={() => handleKRARatingChange(kra.id, val)}
+                                      >
+                                        {val}
+                                      </Button>
+                                      <span className="text-xs text-gray-600 mt-1 text-center leading-tight">
+                                        {label}
+                                      </span>
+                                    </div>
                                   ))}
                                 </div>
                                 {!hasRating && (
