@@ -436,25 +436,22 @@ const MyGoals = () => {
 
       {/* KRA Table - Section A */}
       <Card>
-        <CardHeader className="py-3 bg-blue-50 border-b-2 border-blue-600">
+        <CardHeader className="py-2 bg-blue-50 border-b border-blue-600">
           <div className="flex justify-between items-center">
             <div>
-              <CardTitle className="text-lg text-blue-900">
-                Section A: Role / Profile KRAs - 60%
+              <CardTitle className="text-base text-blue-900">
+                Section A: Role / Profile KRAs
               </CardTitle>
-              <p className="text-xs text-blue-700 mt-1">Key Result Areas specific to your role</p>
+              <p className="text-xs text-blue-700 mt-0.5">Key Result Areas specific to your role</p>
             </div>
-            <div className="flex items-center gap-4">
-              <span className={`text-sm ${kras.length >= 2 && kras.length <= 10 ? 'text-green-600' : 'text-orange-600'}`}>
-                KRAs: {kras.length}/10
-              </span>
-              <span className={`text-sm font-bold ${totalWeightage === 60 ? 'text-green-600' : 'text-red-600'}`}>
-                {totalWeightage}% / 60%
+            <div className="flex items-center gap-3">
+              <span className={`text-xs ${kras.length >= 2 && kras.length <= 10 ? 'text-green-600' : 'text-orange-600'}`}>
+                {kras.length}/10 KRAs
               </span>
             </div>
           </div>
         </CardHeader>
-        <CardHeader className="py-3">
+        <CardHeader className="py-2">
           <div className="flex justify-between items-center">
             <CardTitle className="text-lg">
               KRAs & KPIs 
