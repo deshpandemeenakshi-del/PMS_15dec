@@ -901,6 +901,7 @@ const Reviews = () => {
                   setRating(0);
                   setRemarks('');
                   setReviewerSoftKPIRatings([]);
+                  setShowValidation(false);
                 }}>
                   Cancel
                 </Button>
