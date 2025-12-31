@@ -262,6 +262,7 @@ const Reviews = () => {
     setRating(0);
     setRemarks('');
     setReviewerSoftKPIRatings([]);
+    setShowValidation(false); // Reset validation state
     toast({ title: 'Success', description: 'Assessment submitted successfully' });
   };
 
