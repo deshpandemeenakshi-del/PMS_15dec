@@ -431,12 +431,10 @@ const Reviews = () => {
                       })}
                     </div>
 
-                    <Alert className="mt-4 border-blue-300 bg-blue-50">
-                      <CheckCircle className="h-4 w-4 text-blue-600" />
-                      <AlertDescription className="text-sm text-blue-800">
+                    <Alert className="mt-3 border-blue-300 bg-blue-50 py-2">
+                      <CheckCircle className="h-3 w-3 text-blue-600" />
+                      <AlertDescription className="text-xs text-blue-800">
                         <strong>Progress:</strong> {kraRatings.filter(r => r.rating && r.achievement && r.achievement.trim() !== '').length} / {myGoal.kras.length} KRAs completed
-                        <br/>
-                        Total KRA Weightage: <strong>60%</strong> (Section A of total appraisal)
                       </AlertDescription>
                     </Alert>
                   </CardContent>
@@ -444,13 +442,13 @@ const Reviews = () => {
               </TabsContent>
 
               {/* Tab 2: Self-Assessment Forms */}
-              <TabsContent value="self-assessment" className="mt-4 space-y-4">
+              <TabsContent value="self-assessment" className="mt-3 space-y-3">
               {/* Section A: Role KRA Self-Assessment */}
               <Card>
-                <CardHeader className="py-3 bg-blue-50 border-b-2 border-blue-600">
-                  <CardTitle className="text-lg text-blue-900">Section A: Role KRA Self-Assessment (60%)</CardTitle>
+                <CardHeader className="py-2 bg-blue-50 border-b border-blue-600">
+                  <CardTitle className="text-base text-blue-900">Section A: Role KRA Self-Assessment</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3 pt-4">
+                <CardContent className="space-y-3 pt-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <Label className="text-sm">Self-Rating (Overall for Role KRAs)</Label>
