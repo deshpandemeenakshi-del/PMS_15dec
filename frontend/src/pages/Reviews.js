@@ -281,7 +281,10 @@ const Reviews = () => {
               </AlertDescription>
             </Alert>
           ) : (
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <Tabs value={activeTab} onValueChange={(val) => {
+              setActiveTab(val);
+              setShowValidation(false); // Reset validation when switching tabs
+            }} className="w-full">
               <TabsList className="grid w-full grid-cols-2 max-w-md">
                 <TabsTrigger value="approved-kras">
                   <FileText className="h-4 w-4 mr-2" />
