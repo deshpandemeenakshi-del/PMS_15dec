@@ -405,7 +405,7 @@ const Reviews = () => {
                                     </div>
                                   ))}
                                 </div>
-                                {!hasRating && (
+                                {showValidation && !hasRating && (
                                   <p className="text-xs text-red-600 mb-2">⚠ Rating is required</p>
                                 )}
 
@@ -421,7 +421,7 @@ const Reviews = () => {
                                     value={kraRating?.achievement || ''}
                                     onChange={(e) => handleKRAAchievementChange(kra.id, e.target.value)}
                                   />
-                                  {!hasAchievement && (
+                                  {showValidation && !hasAchievement && (
                                     <p className="text-xs text-red-600 mt-1">⚠ Achievement description is required</p>
                                   )}
                                   <p className="text-xs text-gray-500 mt-1">
