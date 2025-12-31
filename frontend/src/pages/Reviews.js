@@ -338,24 +338,6 @@ const Reviews = () => {
                               </div>
                             </CardHeader>
                             <CardContent className="pt-3 space-y-4">
-                              {/* KRA Details */}
-                              <div className="grid grid-cols-2 gap-4 text-sm bg-white p-3 rounded">
-                                <div>
-                                  <Label className="text-xs text-gray-600">Target / Benchmark</Label>
-                                  <p className="text-gray-900 font-medium">{kra.target || 'Not specified'}</p>
-                                </div>
-                                {kra.kpis && kra.kpis.length > 0 && (
-                                  <div>
-                                    <Label className="text-xs text-gray-600">KPIs</Label>
-                                    <ul className="list-disc list-inside text-gray-700">
-                                      {kra.kpis.map((kpi, kpiIdx) => (
-                                        <li key={kpiIdx} className="text-xs">{kpi.kpi}</li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                )}
-                              </div>
-
                               {/* Rating Section */}
                               <div className="bg-white p-4 rounded border-2 border-blue-200">
                                 <Label className="text-sm font-semibold text-gray-900 mb-2 block">
