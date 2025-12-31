@@ -547,7 +547,7 @@ const Reviews = () => {
                                   </div>
                                 ))}
                               </div>
-                              {!hasRating && (
+                              {showValidation && !hasRating && (
                                 <p className="text-xs text-red-600 mt-1">⚠ Rating is required</p>
                               )}
                             </div>
@@ -563,7 +563,7 @@ const Reviews = () => {
                                 value={rating.example}
                                 onChange={(e) => handleSoftKPIExampleChange(rating.kpiId, e.target.value)}
                               />
-                              {!hasExample && (
+                              {showValidation && !hasExample && (
                                 <p className="text-xs text-red-600 mt-1">⚠ Example is required (minimum 10 characters)</p>
                               )}
                               <p className="text-xs text-gray-500 mt-1">
