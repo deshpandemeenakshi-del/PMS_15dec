@@ -802,29 +802,36 @@ const Reviews = () => {
                               <Label className="text-sm font-medium">
                                 Your Rating <span className="text-red-600">*</span>
                               </Label>
-                              <div className="flex gap-2 mt-2">
-                                {[1, 2, 3, 4, 5].map(val => (
-                                  <Button
-                                    key={val}
-                                    type="button"
-                                    variant={rating.rating === val ? 'default' : 'outline'}
-                                    className={`w-12 h-12 rounded-full text-lg font-bold ${
-                                      rating.rating === val 
-                                        ? 'bg-purple-600 text-white hover:bg-purple-700' 
-                                        : 'hover:bg-purple-100 hover:border-purple-400'
-                                    }`}
-                                    onClick={() => handleReviewerSoftKPIRatingChange(rating.kpiId, val)}
-                                  >
-                                    {val}
-                                  </Button>
+                              <div className="flex gap-3 mt-2">
+                                {[
+                                  { val: 1, label: 'Below Average' },
+                                  { val: 2, label: 'Average' },
+                                  { val: 3, label: 'Good' },
+                                  { val: 4, label: 'Very Good' },
+                                  { val: 5, label: 'Excellent' }
+                                ].map(({ val, label }) => (
+                                  <div key={val} className="flex flex-col items-center">
+                                    <Button
+                                      type="button"
+                                      variant={rating.rating === val ? 'default' : 'outline'}
+                                      className={`w-12 h-12 rounded-full text-lg font-bold ${
+                                        rating.rating === val 
+                                          ? 'bg-purple-600 text-white hover:bg-purple-700' 
+                                          : 'hover:bg-purple-100 hover:border-purple-400'
+                                      }`}
+                                      onClick={() => handleReviewerSoftKPIRatingChange(rating.kpiId, val)}
+                                    >
+                                      {val}
+                                    </Button>
+                                    <span className="text-xs text-gray-600 mt-1 text-center leading-tight">
+                                      {label}
+                                    </span>
+                                  </div>
                                 ))}
                               </div>
                               {!hasRating && (
                                 <p className="text-xs text-red-600 mt-1">⚠ Rating is required</p>
                               )}
-                              <p className="text-xs text-gray-500 mt-1">
-                                1 = Needs Improvement, 5 = Outstanding
-                              </p>
                             </div>
 
                             <div>
