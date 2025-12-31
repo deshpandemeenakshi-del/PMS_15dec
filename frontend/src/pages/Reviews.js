@@ -172,8 +172,26 @@ const Reviews = () => {
       });
 
   const handleReviewerSubmit = (reviewId) => {
+    // Validate Soft KPI ratings
+    const incompleteSoftKPIs = reviewerSoftKPIRatings.filter(rating => 
+      !rating.rating || !rating.remarks || rating.remarks.trim() === ''
+    );
+
+    if (incompleteSoftKPIs.length > 0) {
+      const missingItems = incompleteSoftKPIs.map(r => r.kpiName).join(', ');
+      toast({ 
+        title: 'Soft KPIs Incomplete', 
+        description: `Please provide ratings and remarks for all Soft KPIs. Missing: ${missingItems}`,
+        variant: 'destructive' 
+      });
+      return;
+    }
+
     const reviewerKey = currentRole.toLowerCase().replace(' ', '');
     const nextReviewerKey = `reviewer${parseInt(reviewerKey.replace('reviewer', '')) + 1}`;
+    
+    // Prepare Soft KPI reviewer ratings field name
+    const softKPIReviewerKey = `softKPI${reviewerKey.charAt(0).toUpperCase() + reviewerKey.slice(1)}Ratings`;
     
     updateReview(reviewId, {
       [reviewerKey]: {
@@ -182,6 +200,7 @@ const Reviews = () => {
         status: 'Completed',
         reviewedAt: new Date().toISOString()
       },
+      [softKPIReviewerKey]: reviewerSoftKPIRatings,
       [nextReviewerKey]: selectedReview[nextReviewerKey] 
         ? { ...selectedReview[nextReviewerKey], status: 'Pending' }
         : undefined
@@ -190,6 +209,7 @@ const Reviews = () => {
     setSelectedReview(null);
     setRating(0);
     setRemarks('');
+    setReviewerSoftKPIRatings([]);
     toast({ title: 'Success', description: 'Assessment submitted successfully' });
   };
 
