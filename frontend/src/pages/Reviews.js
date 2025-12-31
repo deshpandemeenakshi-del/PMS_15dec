@@ -71,6 +71,28 @@ const Reviews = () => {
     }
   }, [myReview, softKPIMaster]);
 
+  // Initialize reviewer Soft KPI ratings when review is selected
+  useEffect(() => {
+    if (selectedReview && currentRole !== 'Employee' && softKPIMaster && softKPIMaster.kpis) {
+      const reviewerKey = currentRole.toLowerCase().replace(' ', '');
+      const softKPIReviewerKey = `softKPI${reviewerKey.charAt(0).toUpperCase() + reviewerKey.slice(1)}Ratings`;
+      
+      // Check if reviewer has already rated
+      if (selectedReview[softKPIReviewerKey] && selectedReview[softKPIReviewerKey].length > 0) {
+        setReviewerSoftKPIRatings(selectedReview[softKPIReviewerKey]);
+      } else {
+        // Initialize from employee's self-ratings
+        const initialRatings = (selectedReview.softKPISelfRatings || []).map(selfRating => ({
+          kpiId: selfRating.kpiId,
+          kpiName: selfRating.kpiName,
+          rating: null,
+          remarks: ''
+        }));
+        setReviewerSoftKPIRatings(initialRatings);
+      }
+    }
+  }, [selectedReview, currentRole, softKPIMaster]);
+
   // Handlers for Soft KPI
   const handleSoftKPIRatingChange = (kpiId, rating) => {
     setSoftKPISelfRatings(prev => 
