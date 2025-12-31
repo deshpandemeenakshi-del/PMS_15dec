@@ -312,7 +312,7 @@ const Reviews = () => {
                         const isComplete = hasRating && hasAchievement;
 
                         return (
-                          <Card key={kra.id} className={`border-2 ${isComplete ? 'border-green-200 bg-green-50' : 'border-orange-200 bg-orange-50'}`}>
+                          <Card key={kra.id} className="border-2 border-gray-200 bg-white">
                             <CardHeader className="bg-gray-50 py-3">
                               <div className="flex justify-between items-start">
                                 <div className="flex-1">
@@ -325,15 +325,6 @@ const Reviews = () => {
                                   <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-semibold rounded">
                                     {kra.weightage}%
                                   </span>
-                                  {isComplete ? (
-                                    <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">
-                                      ✓ Rated
-                                    </span>
-                                  ) : (
-                                    <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs font-semibold rounded">
-                                      ⚠ Pending
-                                    </span>
-                                  )}
                                 </div>
                               </div>
                             </CardHeader>
