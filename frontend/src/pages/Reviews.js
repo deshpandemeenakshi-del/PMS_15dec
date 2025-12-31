@@ -110,6 +110,23 @@ const Reviews = () => {
     );
   };
 
+  // Handlers for Reviewer Soft KPI ratings
+  const handleReviewerSoftKPIRatingChange = (kpiId, rating) => {
+    setReviewerSoftKPIRatings(prev => 
+      prev.map(item => 
+        item.kpiId === kpiId ? { ...item, rating: parseInt(rating) } : item
+      )
+    );
+  };
+
+  const handleReviewerSoftKPIRemarksChange = (kpiId, remarks) => {
+    setReviewerSoftKPIRatings(prev => 
+      prev.map(item => 
+        item.kpiId === kpiId ? { ...item, remarks } : item
+      )
+    );
+  };
+
   // Handlers for individual KRA ratings
   const handleKRARatingChange = (kraId, rating) => {
     setKraRatings(prev =>
