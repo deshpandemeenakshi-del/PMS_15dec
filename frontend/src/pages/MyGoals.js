@@ -697,15 +697,7 @@ const MyGoals = () => {
         </CardContent>
       </Card>
 
-      {/* Message when goals are approved - direct to Assessment tab */}
-      {currentGoal?.status === 'Approved' && (
-        <Alert className="border-green-300 bg-green-50">
-          <CheckCircle className="h-4 w-4 text-green-600" />
-          <AlertDescription className="text-sm text-green-800">
-            <strong>Goals Approved!</strong> Your KRAs have been approved. Please go to the <strong>Assessment</strong> tab to complete your performance self-assessment (Role KRAs + Soft KPIs).
-          </AlertDescription>
-        </Alert>
-      )}
+      {/* Message when goals are approved - REMOVED to declutter */}
 
       {/* Submission Summary Modal */}
       <Dialog open={showSubmitSummary} onOpenChange={setShowSubmitSummary}>
