@@ -256,8 +256,8 @@ const Reviews = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-3xl font-bold text-gray-900">Performance Assessment</h2>
+    <div className="space-y-4">
+      <h2 className="text-2xl font-bold text-gray-900">Performance Assessment</h2>
 
       {/* Employee View - Self Assessment */}
       {currentRole === 'Employee' && (
@@ -266,9 +266,7 @@ const Reviews = () => {
             <Alert className="border-orange-300 bg-orange-50">
               <Lock className="h-4 w-4 text-orange-600" />
               <AlertDescription className="text-sm text-orange-800">
-                <strong>Assessment Locked</strong><br/>
-                Assessment will open once your goals are approved by your Reporting Manager.<br/>
-                Current Goal Status: {myGoal?.status || 'Not Submitted'}
+                <strong>Assessment Locked</strong> - Goals must be approved first. Current Status: {myGoal?.status || 'Not Submitted'}
               </AlertDescription>
             </Alert>
           ) : (
@@ -285,9 +283,9 @@ const Reviews = () => {
               </TabsList>
 
               {/* Tab 1: Approved KRAs - Read Only */}
-              <TabsContent value="approved-kras" className="mt-4 space-y-4">
+              <TabsContent value="approved-kras" className="mt-3 space-y-3">
                 <Card>
-                  <CardHeader className="bg-blue-50 border-b-2 border-blue-600">
+                  <CardHeader className="bg-blue-50 border-b border-blue-600 py-2">
                     <CardTitle className="text-lg text-blue-900">Section A: Role KRA Self-Assessment (60%)</CardTitle>
                     <p className="text-xs text-blue-700 mt-1">Rate each KRA individually and provide achievement details</p>
                   </CardHeader>
