@@ -366,35 +366,29 @@ const MyGoals = () => {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Compact Header */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4">
+      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-3">
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">{currentUser?.name}</h2>
-            <p className="text-sm text-gray-600">{currentUser?.dept} - {currentUser?.subDept} | {currentUser?.employeeCode}</p>
+            <h2 className="text-xl font-bold text-gray-900">{currentUser?.name}</h2>
+            <p className="text-xs text-gray-600">{currentUser?.dept} - {currentUser?.subDept} | {currentUser?.employeeCode}</p>
           </div>
           <div className="text-right">
-            <p className="text-lg font-semibold text-blue-600">{currentCycle?.name}</p>
+            <p className="text-base font-semibold text-blue-600">{currentCycle?.name}</p>
             <p className="text-xs text-gray-600">{currentCycle?.period}</p>
           </div>
         </div>
       </div>
 
-      {/* Compact Status Row */}
-      <div className="grid grid-cols-4 gap-3">
+      {/* Compact Status Row - Removed Role KRAs Weightage card and 60%/60% display */}
+      <div className="grid grid-cols-3 gap-3">
         <div className="border rounded p-3 bg-white">
           <p className="text-xs text-gray-600 mb-1">KRAs</p>
           <div className="flex items-center justify-between">
             <p className="text-xl font-bold">{kras.length}</p>
             <StatusBadge status={currentGoal?.status || 'Draft'} />
           </div>
-        </div>
-        <div className="border rounded p-3 bg-white">
-          <p className="text-xs text-gray-600 mb-1">Role KRAs Weightage</p>
-          <p className={`text-xl font-bold ${totalWeightage === 60 ? 'text-green-600' : 'text-red-600'}`}>
-            {totalWeightage}% / 60%
-          </p>
         </div>
         <div className="border rounded p-3 bg-white">
           <p className="text-xs text-gray-600 mb-1">Self-Rating</p>
@@ -408,15 +402,15 @@ const MyGoals = () => {
 
       {/* Timeline & Actions Row */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="border rounded p-3 bg-white">
-          <p className="text-xs font-semibold text-gray-700 mb-2">PMS Stage</p>
-          <div className="flex items-center gap-2">
+        <div className="border rounded p-2 bg-white">
+          <p className="text-xs font-semibold text-gray-700 mb-1.5">PMS Stage</p>
+          <div className="flex items-center gap-1.5">
             {stages.map((stage, idx) => {
               const isActive = stage.id === currentStage;
               const isCompleted = stages.findIndex(s => s.id === currentStage) > idx;
               return (
                 <React.Fragment key={stage.id}>
-                  <div className={`px-2 py-1 rounded text-xs font-medium ${
+                  <div className={`px-2 py-0.5 rounded text-xs font-medium ${
                     isActive ? 'bg-blue-600 text-white' : isCompleted ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-600'
                   }`}>
                     {stage.label}
@@ -428,62 +422,17 @@ const MyGoals = () => {
           </div>
         </div>
 
-        <div className="border rounded p-3 bg-white">
-          <p className="text-xs font-semibold text-gray-700 mb-2">Reviewers</p>
-          <div className="flex gap-2">
+        <div className="border rounded p-2 bg-white">
+          <p className="text-xs font-semibold text-gray-700 mb-1.5">Reviewers</p>
+          <div className="flex gap-2 flex-wrap">
             {reviewers.map((r, idx) => (
-              <div key={idx} className="px-2 py-1 bg-gray-100 rounded text-xs">
+              <div key={idx} className="px-2 py-0.5 bg-gray-100 rounded text-xs">
                 <span className="font-semibold">{r.role}:</span> {r.name}
               </div>
             ))}
           </div>
         </div>
       </div>
-
-      {/* Weightage Alert */}
-      {kras.length > 0 && totalWeightage !== 60 && (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
-        <Alert variant="destructive" className="border-red-300 bg-red-50 py-2">
-          <AlertDescription className="text-sm text-red-800">
-            <AlertCircle className="h-4 w-4 inline mr-1" />
-            <strong>Weightage Alert:</strong> Total Role KRA weightage is {totalWeightage}%. It must equal 60% before submission.
-            {totalWeightage < 60 && ` Add ${60 - totalWeightage}% more.`}
-            {totalWeightage > 60 && ` Reduce by ${totalWeightage - 60}%.`}
-          </AlertDescription>
-        </Alert>
-      )}
-
-      {/* Workflow Info */}
-      {(!currentGoal || currentGoal.status === 'Draft') && (
-        <Alert className="border-blue-300 bg-blue-50 py-2">
-          <AlertDescription className="text-xs text-blue-800">
-            <strong>Workflow:</strong> Add 2-10 Role KRAs (total 60% weightage) → Submit to Reviewer 1 → 
-            After approval, complete performance assessment
-          </AlertDescription>
-        </Alert>
-      )}
-
-      {/* Pending Actions */}
-      {pendingActions.length > 0 && (
-        <Alert className={`py-2 ${
-          currentGoal?.status === 'Submitted' ? 'border-blue-300 bg-blue-50' :
-          currentGoal?.status === 'Approved' ? 'border-green-300 bg-green-50' :
-          currentGoal?.status === 'Rejected' ? 'border-red-300 bg-red-50' :
-          'border-orange-300 bg-orange-50'
-        }`}>
-          <AlertDescription className="text-sm">
-            <strong className={
-              currentGoal?.status === 'Submitted' ? 'text-blue-800' :
-              currentGoal?.status === 'Approved' ? 'text-green-800' :
-              currentGoal?.status === 'Rejected' ? 'text-red-800' :
-              'text-orange-800'
-            }>
-              {currentGoal?.status === 'Submitted' ? 'Status:' : 
-               currentGoal?.status === 'Approved' ? 'Next Step:' :
-               currentGoal?.status === 'Rejected' ? 'Action Required:' : 'Pending:'}
-            </strong> {pendingActions.join(' • ')}
-          </AlertDescription>
-        </Alert>
-      )}
 
       {/* KRA Table - Section A */}
       <Card>
