@@ -840,7 +840,7 @@ const Reviews = () => {
                                   </div>
                                 ))}
                               </div>
-                              {!hasRating && (
+                              {showValidation && !hasRating && (
                                 <p className="text-xs text-red-600 mt-1">⚠ Rating is required</p>
                               )}
                             </div>
@@ -856,7 +856,7 @@ const Reviews = () => {
                                 value={rating.remarks}
                                 onChange={(e) => handleReviewerSoftKPIRemarksChange(rating.kpiId, e.target.value)}
                               />
-                              {!hasRemarks && (
+                              {showValidation && !hasRemarks && (
                                 <p className="text-xs text-red-600 mt-1">⚠ Remarks are required</p>
                               )}
                               <p className="text-xs text-gray-500 mt-1">
