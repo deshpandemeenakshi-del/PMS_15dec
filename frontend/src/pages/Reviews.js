@@ -690,16 +690,30 @@ const Reviews = () => {
 
                   <div className="border-t pt-3 mt-3">
                     <Label className="text-sm font-medium mb-2 block">Your Overall KRA Rating (1-5) <span className="text-red-600">*</span></Label>
-                    <div className="flex gap-2">
-                      {[1, 2, 3, 4, 5].map(val => (
-                        <Button
-                          key={val}
-                          variant={rating === val ? 'default' : 'outline'}
-                          onClick={() => setRating(val)}
-                          className="w-12 h-12"
-                        >
-                          {val}
-                        </Button>
+                    <div className="flex gap-3">
+                      {[
+                        { val: 1, label: 'Below Average' },
+                        { val: 2, label: 'Average' },
+                        { val: 3, label: 'Good' },
+                        { val: 4, label: 'Very Good' },
+                        { val: 5, label: 'Excellent' }
+                      ].map(({ val, label }) => (
+                        <div key={val} className="flex flex-col items-center">
+                          <Button
+                            variant={rating === val ? 'default' : 'outline'}
+                            onClick={() => setRating(val)}
+                            className={`w-12 h-12 rounded-full text-base font-bold ${
+                              rating === val 
+                                ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                                : 'hover:bg-blue-100 hover:border-blue-400'
+                            }`}
+                          >
+                            {val}
+                          </Button>
+                          <span className="text-xs text-gray-600 mt-1 text-center leading-tight">
+                            {label}
+                          </span>
+                        </div>
                       ))}
                     </div>
                   </div>
