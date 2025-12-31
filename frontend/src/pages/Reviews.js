@@ -286,11 +286,11 @@ const Reviews = () => {
               <TabsContent value="approved-kras" className="mt-3 space-y-3">
                 <Card>
                   <CardHeader className="bg-blue-50 border-b border-blue-600 py-2">
-                    <CardTitle className="text-lg text-blue-900">Section A: Role KRA Self-Assessment (60%)</CardTitle>
-                    <p className="text-xs text-blue-700 mt-1">Rate each KRA individually and provide achievement details</p>
+                    <CardTitle className="text-base text-blue-900">Section A: Role KRA Self-Assessment</CardTitle>
+                    <p className="text-xs text-blue-700 mt-0.5">Rate each KRA individually and provide achievement details</p>
                   </CardHeader>
-                  <CardContent className="pt-4">
-                    <div className="space-y-4">
+                  <CardContent className="pt-3">
+                    <div className="space-y-3">
                       {myGoal.kras && myGoal.kras.map((kra, idx) => {
                         const kraRating = kraRatings.find(r => r.kraId === kra.id);
                         const hasRating = kraRating && kraRating.rating;
