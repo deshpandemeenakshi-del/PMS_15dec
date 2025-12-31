@@ -694,9 +694,9 @@ const Reviews = () => {
                 </div>
               </div>
 
-              {/* Section B: Soft KPI Ratings */}
+              {/* Soft KPI Ratings */}
               <div className="border border-purple-200 rounded-lg p-3 bg-purple-50">
-                <h3 className="text-base font-semibold text-purple-900 mb-2">Section B: Soft KPI (Values) Rating</h3>
+                <h3 className="text-base font-semibold text-purple-900 mb-2">Soft KPI (Values) Rating</h3>
                 <p className="text-xs text-purple-700 mb-3">Rate each Soft KPI based on employee's demonstration of organizational values</p>
                 
                 {reviewerSoftKPIRatings.length === 0 ? (
