@@ -355,24 +355,6 @@ const Reviews = () => {
                                   </div>
                                 )}
                               </div>
-                              
-                              {/* Sub-KRAs if present */}
-                              {kra.subKRAs && kra.subKRAs.length > 0 && (
-                                <div className="bg-white p-3 rounded">
-                                  <Label className="text-xs text-gray-600 mb-2 block">Sub-KRAs</Label>
-                                  <div className="space-y-2">
-                                    {kra.subKRAs.map((subKra, subIdx) => (
-                                      <div key={subKra.id} className="ml-4 p-2 bg-gray-50 rounded text-xs">
-                                        <div className="flex justify-between">
-                                          <span className="font-medium text-gray-900">{subIdx + 1}. {subKra.title}</span>
-                                          <span className="text-gray-600">{subKra.weightage}%</span>
-                                        </div>
-                                        <p className="text-gray-600 mt-1">{subKra.description}</p>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
 
                               {/* Rating Section */}
                               <div className="bg-white p-4 rounded border-2 border-blue-200">
