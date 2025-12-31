@@ -31,6 +31,9 @@ const Reviews = () => {
   
   // Soft KPI ratings state
   const [softKPISelfRatings, setSoftKPISelfRatings] = useState([]);
+  
+  // Reviewer Soft KPI ratings state
+  const [reviewerSoftKPIRatings, setReviewerSoftKPIRatings] = useState([]);
 
   // Get current cycle and goal
   const currentCycle = cycles.cycles.find(c => c.isActive);
