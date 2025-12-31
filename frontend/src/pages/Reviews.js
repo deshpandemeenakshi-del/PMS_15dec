@@ -498,21 +498,26 @@ const Reviews = () => {
                               <Label className="text-sm font-medium">
                                 Your Rating <span className="text-red-600">*</span>
                               </Label>
-                              <Select 
-                                value={rating.rating?.toString() || ''} 
-                                onValueChange={(val) => handleSoftKPIRatingChange(rating.kpiId, val)}
-                              >
-                                <SelectTrigger className="h-9 mt-1">
-                                  <SelectValue placeholder="Select rating (1-5)" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="1">1 - Needs Improvement</SelectItem>
-                                  <SelectItem value="2">2 - Below Expectations</SelectItem>
-                                  <SelectItem value="3">3 - Meets Expectations</SelectItem>
-                                  <SelectItem value="4">4 - Exceeds Expectations</SelectItem>
-                                  <SelectItem value="5">5 - Outstanding</SelectItem>
-                                </SelectContent>
-                              </Select>
+                              <p className="text-xs text-gray-600 mt-1 mb-2">Rate this Soft KPI (1 = Needs Improvement, 5 = Outstanding)</p>
+                              
+                              {/* Rating Buttons 1-5 */}
+                              <div className="flex gap-2 mb-2">
+                                {[1, 2, 3, 4, 5].map(val => (
+                                  <Button
+                                    key={val}
+                                    type="button"
+                                    variant={rating.rating === val ? 'default' : 'outline'}
+                                    className={`w-14 h-14 rounded-full text-lg font-bold ${
+                                      rating.rating === val 
+                                        ? 'bg-purple-600 text-white hover:bg-purple-700' 
+                                        : 'hover:bg-purple-100 hover:border-purple-400'
+                                    }`}
+                                    onClick={() => handleSoftKPIRatingChange(rating.kpiId, val)}
+                                  >
+                                    {val}
+                                  </Button>
+                                ))}
+                              </div>
                               {!hasRating && (
                                 <p className="text-xs text-red-600 mt-1">⚠ Rating is required</p>
                               )}
