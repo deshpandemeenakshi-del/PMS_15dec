@@ -247,11 +247,20 @@ export const mockData = {
       evidence: [],
       // Soft KPI Self Ratings (Employee)
       softKPISelfRatings: [
-        // { kpiId: 'SOFT_KPI_1', rating: null, example: '' }
+        // { kpiId: 'SOFT_KPI_1', kpiName: 'Integrity', rating: null, example: '' }
       ],
-      // Soft KPI Manager Ratings
-      softKPIManagerRatings: [
-        // { kpiId: 'SOFT_KPI_1', rating: null, remarks: '' }
+      // Soft KPI Reviewer Ratings (each reviewer rates separately)
+      softKPIReviewer1Ratings: [
+        // { kpiId: 'SOFT_KPI_1', kpiName: 'Integrity', rating: null, remarks: '' }
+      ],
+      softKPIReviewer2Ratings: [
+        // { kpiId: 'SOFT_KPI_1', kpiName: 'Integrity', rating: null, remarks: '' }
+      ],
+      softKPIReviewer3Ratings: [
+        // { kpiId: 'SOFT_KPI_1', kpiName: 'Integrity', rating: null, remarks: '' }
+      ],
+      softKPIReviewer4Ratings: [
+        // { kpiId: 'SOFT_KPI_1', kpiName: 'Integrity', rating: null, remarks: '' }
       ],
       reviewer1: {
         rating: null,
