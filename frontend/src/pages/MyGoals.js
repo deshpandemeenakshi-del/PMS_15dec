@@ -131,8 +131,7 @@ const MyGoals = () => {
   const stages = [
     { id: 'goal-setting', label: 'Goal Setting' },
     { id: 'reviewer-approval', label: 'Review' },
-    { id: 'self-assessment', label: 'Self-Assess' },
-    { id: 'final-review', label: 'Final' }
+    { id: 'self-assessment', label: 'Self-Assess' }
   ];
 
   const getPendingActions = () => {
