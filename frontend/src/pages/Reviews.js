@@ -717,19 +717,18 @@ const Reviews = () => {
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex-1">
                               <div className="flex items-center gap-2">
-                                <span className="text-sm font-semibold text-gray-600">#{idx + 1}</span>
                                 <h4 className="text-base font-bold text-gray-900">{kpiData?.name || rating.kpiName}</h4>
                                 <span className="inline-block px-2 py-0.5 bg-purple-100 text-purple-700 text-xs font-semibold rounded">
                                   {kpiData?.weightage}%
                                 </span>
                               </div>
-                              <p className="text-sm text-gray-700 mt-1 ml-8">{kpiData?.description}</p>
+                              <p className="text-sm text-gray-700 mt-1">{kpiData?.description}</p>
                             </div>
                           </div>
 
                           {/* Employee's Self-Rating */}
                           {selfRating && (
-                            <div className="ml-8 mb-3 p-3 bg-blue-50 border border-blue-200 rounded">
+                            <div className="mb-3 p-3 bg-blue-50 border border-blue-200 rounded">
                               <div className="flex items-center justify-between mb-2">
                                 <Label className="text-sm font-medium text-blue-900">Employee Self-Rating</Label>
                                 <span className="px-3 py-1 bg-blue-600 text-white font-bold rounded">
