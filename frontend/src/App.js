@@ -74,7 +74,7 @@ const AppLayout = () => {
           sidebarCollapsed ? 'ml-16' : 'ml-64'
         }`}
       >
-        <div className="px-4 sm:px-6 lg:px-8 py-8">
+        <div className="px-4 sm:px-6 lg:px-8 py-3">
           <Routes>
             <Route path="/" element={<RoleBasedRedirect />} />
             <Route path="/home" element={<Dashboard />} />
