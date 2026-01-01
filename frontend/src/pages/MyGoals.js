@@ -313,6 +313,39 @@ const MyGoals = () => {
     );
   };
 
+  // Goal Library: Auto-fill KRAs from library
+  const handleAutoFillFromLibrary = (libraryEntry) => {
+    const newKRAs = libraryEntry.kras.map(kra => ({
+      ...kra,
+      id: `KRA${Date.now()}_${Math.random()}`,
+      status: 'Draft'
+    }));
+
+    // Add all KRAs from library to current goals
+    const updatedKRAs = [...kras, ...newKRAs];
+    
+    if (currentGoal) {
+      updateGoal(currentGoal.id, { kras: updatedKRAs });
+    } else {
+      const newGoal = {
+        id: `GOAL${Date.now()}`,
+        employeeCode: currentUser.employeeCode,
+        cycle: currentCycle.id,
+        kras: updatedKRAs,
+        status: 'Draft',
+        createdAt: new Date().toISOString()
+      };
+      addGoal(newGoal);
+      setCurrentGoal(newGoal);
+    }
+
+    setIsGoalLibraryModalOpen(false);
+    toast({ 
+      title: 'Success', 
+      description: `Added ${newKRAs.length} KRAs from Goal Library. You can now edit them as needed.` 
+    });
+  };
+
   const handleSubmitSelfAssessment = () => {
     // Validate Role KRA rating
     if (!selfAssessment.rating) {
