@@ -77,6 +77,7 @@ const AppLayout = () => {
         <div className="px-4 sm:px-6 lg:px-8 py-8">
           <Routes>
             <Route path="/" element={<RoleBasedRedirect />} />
+            <Route path="/home" element={<Dashboard />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/hr-dashboard" element={<HRDashboard />} />
             <Route path="/reviewer-dashboard" element={<ReviewerDashboard />} />
