@@ -30,16 +30,16 @@ const Sidebar = () => {
   }, [isCollapsed]);
 
   const navItems = [
-    { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, module: 'Dashboard' },
+    { path: '/home', label: 'Home', icon: LayoutDashboard, module: 'Dashboard' },
+    { path: '/my-goals', label: 'Goals', icon: Target, module: 'My Goals' },
+    { path: '/reviews', label: 'Assessment', icon: ClipboardCheck, module: 'Self Review' },
     { path: '/hr-dashboard', label: 'HR Dashboard', icon: LayoutDashboard, module: 'HR Dashboard' },
     { path: '/reviewer-dashboard', label: 'Reviewer Dashboard', icon: LayoutDashboard, module: 'Dashboard' },
-    { path: '/my-goals', label: 'My Goals', icon: Target, module: 'My Goals' },
     { path: '/employees', label: 'Employees', icon: Users, module: 'Employees' },
     { path: '/cycles', label: 'PMS Cycles', icon: Calendar, module: 'PMS Cycles' },
     { path: '/rating-config', label: 'Rating Config', icon: Settings, module: 'PMS Cycles' },
     { path: '/calibration', label: 'Calibration', icon: Settings, module: 'Calibration' },
     { path: '/analytics', label: 'Analytics', icon: BarChart3, module: 'Analytics' },
-    { path: '/reviews', label: 'Assessment', icon: ClipboardCheck, module: 'Self Review' },
     { path: '/reports', label: 'Reports', icon: BarChart3, module: 'Reports' },
     { path: '/reminders', label: 'Reminders', icon: Bell, module: 'Reminders' },
     { path: '/audit', label: 'Audit Log', icon: FileText, module: 'Audit Log' },
