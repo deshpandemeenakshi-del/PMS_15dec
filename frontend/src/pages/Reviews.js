@@ -147,10 +147,88 @@ const Reviews = () => {
     );
   };
 
+  // Comprehensive validation for Assessment submission
+  const validateAssessmentCompletion = () => {
+    const validation = {
+      kraSection: {
+        isComplete: false,
+        issues: []
+      },
+      softKPISection: {
+        isComplete: false,
+        issues: []
+      }
+    };
+
+    // KRA Section Validation (60% contribution)
+    const incompleteKRAs = kraRatings.filter(kra => !kra.rating || !kra.achievement || kra.achievement.trim() === '');
+    
+    if (incompleteKRAs.length > 0) {
+      validation.kraSection.issues.push(`${incompleteKRAs.length} KRA(s) not completed`);
+    }
+
+    // Check KRA internal weightage (should total to 60%)
+    const kraWeightageTotal = myGoal.kras.reduce((sum, kra) => sum + (kra.weightage || 0), 0);
+    if (kraWeightageTotal !== 60) {
+      validation.kraSection.issues.push(`KRA weightage is ${kraWeightageTotal}% (should be 60%)`);
+    }
+
+    // KRA section is complete if no issues
+    validation.kraSection.isComplete = validation.kraSection.issues.length === 0;
+
+    // Soft KPI Section Validation (40% contribution)
+    const incompleteSoftKPIs = softKPISelfRatings.filter(rating => 
+      !rating.rating || !rating.example || rating.example.trim() === '' || rating.example.length < 10
+    );
+    
+    if (incompleteSoftKPIs.length > 0) {
+      validation.softKPISection.issues.push(`${incompleteSoftKPIs.length} Soft KPI(s) not completed`);
+    }
+
+    // Check Soft KPI internal weightage (should total to 100% internally, represents 40% of final score)
+    const softKPIWeightageTotal = softKPIMaster.kpis
+      .filter(kpi => kpi.isActive)
+      .reduce((sum, kpi) => sum + (kpi.weightage || 0), 0);
+    
+    if (softKPIWeightageTotal !== 100) {
+      validation.softKPISection.issues.push(`Soft KPI weightage is ${softKPIWeightageTotal}% (should be 100%)`);
+    }
+
+    // Soft KPI section is complete if no issues
+    validation.softKPISection.isComplete = validation.softKPISection.issues.length === 0;
+
+    // Overall assessment is complete only if BOTH sections are complete
+    validation.isComplete = validation.kraSection.isComplete && validation.softKPISection.isComplete;
+
+    return validation;
+  };
+
   const handleSubmitSelfAssessment = () => {
     // Show validation messages
     setShowValidation(true);
     
+    // Comprehensive validation
+    const validation = validateAssessmentCompletion();
+
+    if (!validation.isComplete) {
+      const errorMessages = [];
+      
+      if (!validation.kraSection.isComplete) {
+        errorMessages.push('KRA Section Issues: ' + validation.kraSection.issues.join(', '));
+      }
+      
+      if (!validation.softKPISection.isComplete) {
+        errorMessages.push('Soft KPI Section Issues: ' + validation.softKPISection.issues.join(', '));
+      }
+
+      toast({ 
+        title: 'Assessment Incomplete', 
+        description: errorMessages.join(' | '),
+        variant: 'destructive' 
+      });
+      return;
+    }
+
     // Validate all KRAs are rated
     const incompleteKRAs = kraRatings.filter(kra => !kra.rating || !kra.achievement || kra.achievement.trim() === '');
     
