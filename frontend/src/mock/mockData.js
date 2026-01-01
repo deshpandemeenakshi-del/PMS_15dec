@@ -398,6 +398,7 @@ export const mockData = {
       'My Goals': { view: true, edit: true, override: false },
       'Self Review': { view: true, edit: true, override: false },
       'Dashboard': { view: true, edit: false, override: false },
+      'Reviewer Dashboard': { view: false, edit: false, override: false },
       'HR Dashboard': { view: false, edit: false, override: false },
       'Employees': { view: false, edit: false, override: false },
       'PMS Cycles': { view: false, edit: false, override: false },
