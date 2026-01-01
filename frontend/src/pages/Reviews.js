@@ -450,17 +450,16 @@ const Reviews = () => {
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex-1">
                               <div className="flex items-center gap-2">
-                                <span className="text-sm font-semibold text-gray-600">#{idx + 1}</span>
                                 <h4 className="text-base font-bold text-gray-900">{kpiData.name}</h4>
                                 <span className="inline-block px-2 py-0.5 bg-purple-100 text-purple-700 text-xs font-semibold rounded">
                                   {kpiData.weightage}%
                                 </span>
                               </div>
-                              <p className="text-sm text-gray-700 mt-1 ml-8">{kpiData.description}</p>
+                              <p className="text-sm text-gray-700 mt-1">{kpiData.description}</p>
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 gap-3 ml-8">
+                          <div className="grid grid-cols-1 gap-3"">
                             <div>
                               <Label className="text-sm font-medium">
                                 Your Rating <span className="text-red-600">*</span>
