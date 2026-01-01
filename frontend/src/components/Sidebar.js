@@ -31,7 +31,7 @@ const Sidebar = () => {
   }, [isCollapsed]);
 
   const navItems = [
-    { path: '/home', label: 'Home', icon: LayoutDashboard, module: 'Dashboard' },
+    { path: '/home', label: 'Home', icon: Home, module: 'Dashboard' },
     { path: '/my-goals', label: 'Goals', icon: Target, module: 'My Goals' },
     { path: '/reviews', label: 'Assessment', icon: ClipboardCheck, module: 'Self Review' },
     { path: '/hr-dashboard', label: 'HR Dashboard', icon: LayoutDashboard, module: 'HR Dashboard' },
