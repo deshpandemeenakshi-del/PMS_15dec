@@ -496,6 +496,102 @@ const MyGoals = () => {
             <div className="flex gap-2">
               {currentGoal?.status === 'Approved' ? null : (!currentGoal || currentGoal.status === 'Draft' || currentGoal.status === 'Rejected') && (
                 <>
+                  {/* Goal Library Button */}
+                  <Dialog open={isGoalLibraryModalOpen} onOpenChange={setIsGoalLibraryModalOpen}>
+                    <DialogTrigger asChild>
+                      <Button size="sm" variant="outline">
+                        <Library className="h-3 w-3 mr-1" />
+                        Goal Library
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle>Goal Library - Auto-fill KRAs</DialogTitle>
+                        <p className="text-sm text-gray-600">Select pre-defined KRAs based on your role</p>
+                      </DialogHeader>
+                      
+                      <div className="space-y-4">
+                        {/* User's Current Role Info */}
+                        <div className="bg-blue-50 border border-blue-200 rounded p-3">
+                          <Label className="text-sm font-semibold text-blue-900 block mb-1">Your Role</Label>
+                          <div className="text-sm text-blue-800">
+                            <p><strong>Department:</strong> {currentUser.dept}</p>
+                            <p><strong>Sub-Department:</strong> {currentUser.subDept}</p>
+                            <p><strong>Designation:</strong> {currentUser.designation}</p>
+                          </div>
+                        </div>
+
+                        {/* Available Goal Library Templates */}
+                        <div className="space-y-3">
+                          {goalLibrary
+                            .filter(lib => 
+                              lib.department === currentUser.dept &&
+                              lib.subDepartment === currentUser.subDept &&
+                              lib.designation === currentUser.designation &&
+                              lib.isActive
+                            )
+                            .map(lib => (
+                              <Card key={lib.id} className="border-2 border-purple-200">
+                                <CardHeader className="bg-purple-50 py-3">
+                                  <CardTitle className="text-base">
+                                    {lib.department} - {lib.subDepartment} - {lib.designation}
+                                  </CardTitle>
+                                  <p className="text-xs text-gray-600">{lib.kras.length} KRAs available</p>
+                                </CardHeader>
+                                <CardContent className="pt-3">
+                                  <div className="space-y-2 mb-3">
+                                    {lib.kras.map((kra, idx) => (
+                                      <div key={idx} className="flex items-start gap-2 p-2 bg-gray-50 rounded">
+                                        <div className="flex-1">
+                                          <p className="text-sm font-semibold text-gray-900">
+                                            {idx + 1}. {kra.kra} ({kra.weightage}%)
+                                          </p>
+                                          <p className="text-xs text-gray-600">{kra.description}</p>
+                                          <p className="text-xs text-gray-500 mt-1">
+                                            <strong>Target:</strong> {kra.target}
+                                          </p>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                  <Button 
+                                    onClick={() => handleAutoFillFromLibrary(lib)}
+                                    className="w-full"
+                                  >
+                                    <Plus className="h-4 w-4 mr-2" />
+                                    Add These {lib.kras.length} KRAs
+                                  </Button>
+                                </CardContent>
+                              </Card>
+                            ))}
+
+                          {/* No templates found */}
+                          {goalLibrary.filter(lib => 
+                            lib.department === currentUser.dept &&
+                            lib.subDepartment === currentUser.subDept &&
+                            lib.designation === currentUser.designation &&
+                            lib.isActive
+                          ).length === 0 && (
+                            <Alert className="border-orange-300 bg-orange-50">
+                              <AlertCircle className="h-4 w-4 text-orange-600" />
+                              <AlertDescription className="text-sm text-orange-800">
+                                <strong>No templates available</strong> for your role ({currentUser.dept} - {currentUser.subDept} - {currentUser.designation}). 
+                                Please add KRAs manually or contact HR to create a template.
+                              </AlertDescription>
+                            </Alert>
+                          )}
+                        </div>
+
+                        <div className="flex gap-2 pt-2 border-t">
+                          <Button variant="outline" onClick={() => setIsGoalLibraryModalOpen(false)}>
+                            Close
+                          </Button>
+                        </div>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+
+                  {/* Manual Add KRA Button */}
                   <Dialog open={isAddKRAModalOpen} onOpenChange={setIsAddKRAModalOpen}>
                     <DialogTrigger asChild>
                       <Button size="sm" onClick={handleOpenAddKRAModal} disabled={kras.length >= 10}>
