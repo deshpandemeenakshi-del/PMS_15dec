@@ -618,12 +618,79 @@ const Reviews = () => {
                 </CardContent>
               </Card>
 
-              {/* Submit Button */}
-              <div className="flex gap-2">
-                <Button size="sm" onClick={handleSubmitSelfAssessment}>
-                  <Send className="h-3 w-3 mr-1" />
-                  Submit Self-Assessment
-                </Button>
+              {/* Submit Button with Validation */}
+              <div className="space-y-3">
+                {/* Validation Summary */}
+                {(() => {
+                  const validation = validateAssessmentCompletion();
+                  const hasIssues = !validation.isComplete;
+                  
+                  return hasIssues ? (
+                    <Alert className="border-red-300 bg-red-50">
+                      <AlertCircle className="h-4 w-4 text-red-600" />
+                      <AlertDescription className="text-sm text-red-800">
+                        <strong>Assessment Incomplete</strong>
+                        <p className="mt-2">Assessment can be submitted only when both KRA and Soft KPI sections are fully completed.</p>
+                        
+                        {!validation.kraSection.isComplete && (
+                          <div className="mt-2">
+                            <strong>KRA Section (60%):</strong>
+                            <ul className="list-disc ml-5 mt-1">
+                              {validation.kraSection.issues.map((issue, idx) => (
+                                <li key={idx}>{issue}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        
+                        {!validation.softKPISection.isComplete && (
+                          <div className="mt-2">
+                            <strong>Soft KPI Section (40%):</strong>
+                            <ul className="list-disc ml-5 mt-1">
+                              {validation.softKPISection.issues.map((issue, idx) => (
+                                <li key={idx}>{issue}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </AlertDescription>
+                    </Alert>
+                  ) : (
+                    <Alert className="border-green-300 bg-green-50">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <AlertDescription className="text-sm text-green-800">
+                        <strong>Assessment Ready</strong>
+                        <p className="mt-1">Both KRA and Soft KPI sections are complete. You can now submit your assessment.</p>
+                      </AlertDescription>
+                    </Alert>
+                  );
+                })()}
+
+                {/* Submit Button */}
+                <div className="flex gap-2">
+                  <Button 
+                    size="sm" 
+                    onClick={handleSubmitSelfAssessment}
+                    disabled={!validateAssessmentCompletion().isComplete}
+                  >
+                    <Send className="h-3 w-3 mr-1" />
+                    Submit Self-Assessment
+                  </Button>
+                </div>
+
+                {/* Calculation Note */}
+                <div className="text-xs text-gray-600 bg-gray-50 p-3 rounded border">
+                  <strong>Final Score Calculation:</strong>
+                  <p className="mt-1">
+                    Your final score will be calculated as: <strong>(KRA Score × 60%) + (Soft KPI Score × 40%)</strong>
+                  </p>
+                  <p className="mt-1">
+                    • KRA Section contributes 60% to final score (internal weightage: 60%)
+                  </p>
+                  <p>
+                    • Soft KPI Section contributes 40% to final score (internal weightage: 100%)
+                  </p>
+                </div>
               </div>
             </TabsContent>
           </Tabs>
