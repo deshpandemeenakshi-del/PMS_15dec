@@ -277,8 +277,8 @@ const MyGoals = () => {
 
     const totalWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
     
-    if (totalWeightage !== 60) { // Changed from 100 to 60
-      toast({ title: 'Validation Error', description: `Total KRA weightage must be 60% (currently ${totalWeightage}%).`, variant: 'destructive' });
+    if (totalWeightage !== 100) {
+      toast({ title: 'Validation Error', description: `Total KRA weightage must be 100% (currently ${totalWeightage}%).`, variant: 'destructive' });
       return;
     }
 
