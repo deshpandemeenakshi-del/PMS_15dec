@@ -474,7 +474,6 @@ const MyGoals = () => {
               <CardTitle className="text-base text-blue-900">
                 Role / Profile KRAs
               </CardTitle>
-              <p className="text-xs text-blue-700 mt-0.5">Key Result Areas specific to your role</p>
             </div>
             <div className="flex items-center gap-3">
               <span className={`text-xs ${kras.length >= 2 && kras.length <= 10 ? 'text-green-600' : 'text-orange-600'}`}>
