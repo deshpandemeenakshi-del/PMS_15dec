@@ -116,7 +116,7 @@ const MyGoals = () => {
 
   // Calculate totals early for use in other functions
   const totalWeightage = kras.reduce((sum, kra) => sum + (parseFloat(kra.weightage) || 0), 0);
-  const canSubmit = totalWeightage === 60 && kras.length >= 2 && kras.length <= 10; // Changed from 100 to 60 (Role KRAs)
+  const canSubmit = totalWeightage === 100 && kras.length >= 2 && kras.length <= 10; // KRA weightage must total 100%
   const progress = kras.length > 0 ? Math.round((kras.filter(k => k.status === 'Approved' || k.status === 'Submitted').length / kras.length) * 100) : 0;
 
   const getCurrentStage = () => {
