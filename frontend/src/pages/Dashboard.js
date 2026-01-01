@@ -158,14 +158,14 @@ const Dashboard = () => {
         {stats.map((stat, index) => {
           const Icon = stat.icon;
           return (
-            <Card key={index}>
+            <Card key={index} className={stat.bgColor}>
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-gray-600">{stat.title}</p>
                     <p className="text-3xl font-bold text-gray-900 mt-2">{stat.value}</p>
                   </div>
-                  <Icon className="h-12 w-12 text-blue-600 opacity-20" />
+                  <Icon className={`h-12 w-12 ${stat.color} opacity-30`} />
                 </div>
               </CardContent>
             </Card>
