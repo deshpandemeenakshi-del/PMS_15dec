@@ -634,7 +634,7 @@ const Reviews = () => {
                         
                         {!validation.kraSection.isComplete && (
                           <div className="mt-2">
-                            <strong>KRA Section (60%):</strong>
+                            <strong>KRA Section:</strong>
                             <ul className="list-disc ml-5 mt-1">
                               {validation.kraSection.issues.map((issue, idx) => (
                                 <li key={idx}>{issue}</li>
