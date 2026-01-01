@@ -87,33 +87,64 @@ const Dashboard = () => {
 
   const pendingTasks = getPendingTasks();
 
-  // Stats
-  const stats = [
-    {
-      title: 'Total Employees',
-      value: employees.length,
-      icon: TrendingUp,
-      visible: currentRole === 'HR' || currentRole === 'CEO'
-    },
-    {
-      title: 'Total Goals',
-      value: goals.length,
-      icon: CheckCircle,
-      visible: true
-    },
-    {
-      title: 'Pending Reviews',
-      value: reviews.filter(r => r.finalStatus === 'In Progress').length,
-      icon: Clock,
-      visible: true
-    },
-    {
-      title: 'My Goals',
-      value: goals.filter(g => g.employeeCode === currentUser.employeeCode).length,
-      icon: TrendingUp,
-      visible: currentRole === 'Employee'
+  // Stats - Employee specific view
+  const getEmployeeStats = () => {
+    if (currentRole === 'Employee') {
+      const myGoals = goals.filter(g => g.employeeCode === currentUser.employeeCode);
+      const myReviews = reviews.filter(r => r.employeeCode === currentUser.employeeCode);
+      
+      return [
+        {
+          title: 'My Goals',
+          value: myGoals.length,
+          icon: Target,
+          color: 'text-blue-600',
+          bgColor: 'bg-blue-50'
+        },
+        {
+          title: 'Pending Reviews',
+          value: myReviews.filter(r => !r.selfRating).length,
+          icon: Clock,
+          color: 'text-orange-600',
+          bgColor: 'bg-orange-50'
+        },
+        {
+          title: 'Completed Reviews',
+          value: myReviews.filter(r => r.selfRating).length,
+          icon: CheckCircle,
+          color: 'text-green-600',
+          bgColor: 'bg-green-50'
+        }
+      ];
+    } else {
+      // For other roles
+      return [
+        {
+          title: 'Total Employees',
+          value: employees.length,
+          icon: TrendingUp,
+          color: 'text-blue-600',
+          bgColor: 'bg-blue-50'
+        },
+        {
+          title: 'Total Goals',
+          value: goals.length,
+          icon: CheckCircle,
+          color: 'text-green-600',
+          bgColor: 'bg-green-50'
+        },
+        {
+          title: 'Pending Reviews',
+          value: reviews.filter(r => r.finalStatus === 'In Progress').length,
+          icon: Clock,
+          color: 'text-orange-600',
+          bgColor: 'bg-orange-50'
+        }
+      ];
     }
-  ].filter(s => s.visible);
+  };
+
+  const stats = getEmployeeStats();
 
   return (
     <div className="space-y-6">
