@@ -427,7 +427,7 @@ const Reviews = () => {
                 <CardHeader className="py-2 bg-purple-50 border-b border-purple-600">
                   <div className="flex justify-between items-center">
                     <div>
-                      <CardTitle className="text-base text-purple-900">Soft KPI (Values) Self-Assessment</CardTitle>
+                      <CardTitle className="text-base text-purple-900">Soft KPI Self-Assessment</CardTitle>
                       <p className="text-xs text-purple-700 mt-0.5">Rate and provide examples for all Soft KPIs</p>
                     </div>
                   </div>
