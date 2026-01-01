@@ -976,5 +976,192 @@ export const mockData = {
     ],
     updatedAt: '2025-01-15T10:00:00Z',
     updatedBy: 'System'
-  }
+  },
+
+  // Goal Library: Pre-defined KRAs by Department, Sub-Department, and Designation
+  goalLibrary: [
+    {
+      id: 'GL001',
+      department: 'Engineering',
+      subDepartment: 'Backend',
+      designation: 'Senior Engineer',
+      kras: [
+        {
+          kra: 'API Development & Optimization',
+          description: 'Design, develop and optimize RESTful APIs ensuring scalability and performance',
+          weightage: 20,
+          target: '95% uptime, <200ms response time',
+          kpis: [
+            { kpi: 'API Response Time', target: '<200ms' },
+            { kpi: 'API Uptime', target: '95%+' }
+          ]
+        },
+        {
+          kra: 'Code Quality & Reviews',
+          description: 'Maintain high code quality standards through reviews and best practices',
+          weightage: 15,
+          target: 'Zero critical bugs, 90%+ code coverage',
+          kpis: [
+            { kpi: 'Code Coverage', target: '90%+' },
+            { kpi: 'Critical Bugs', target: '0' }
+          ]
+        },
+        {
+          kra: 'Database Design & Performance',
+          description: 'Design efficient database schemas and optimize queries',
+          weightage: 15,
+          target: 'Query performance <100ms',
+          kpis: [
+            { kpi: 'Query Performance', target: '<100ms' }
+          ]
+        },
+        {
+          kra: 'Technical Documentation',
+          description: 'Create and maintain comprehensive technical documentation',
+          weightage: 10,
+          target: '100% API documentation coverage',
+          kpis: [
+            { kpi: 'Documentation Coverage', target: '100%' }
+          ]
+        }
+      ],
+      createdBy: 'HR',
+      createdAt: '2025-01-01T10:00:00Z',
+      isActive: true
+    },
+    {
+      id: 'GL002',
+      department: 'Engineering',
+      subDepartment: 'Frontend',
+      designation: 'Lead Engineer',
+      kras: [
+        {
+          kra: 'UI/UX Implementation',
+          description: 'Develop responsive and accessible user interfaces',
+          weightage: 20,
+          target: '100% mobile responsiveness, WCAG AA compliance',
+          kpis: [
+            { kpi: 'Mobile Responsiveness', target: '100%' },
+            { kpi: 'Accessibility Score', target: 'WCAG AA' }
+          ]
+        },
+        {
+          kra: 'Performance Optimization',
+          description: 'Optimize frontend performance metrics',
+          weightage: 15,
+          target: 'Lighthouse score >90',
+          kpis: [
+            { kpi: 'Lighthouse Performance', target: '>90' },
+            { kpi: 'Page Load Time', target: '<2s' }
+          ]
+        },
+        {
+          kra: 'Component Architecture',
+          description: 'Design reusable component architecture',
+          weightage: 15,
+          target: '80%+ component reusability',
+          kpis: [
+            { kpi: 'Component Reusability', target: '80%+' }
+          ]
+        },
+        {
+          kra: 'Team Mentorship',
+          description: 'Mentor junior developers and conduct code reviews',
+          weightage: 10,
+          target: 'Mentor 2-3 junior developers',
+          kpis: [
+            { kpi: 'Mentees', target: '2-3' }
+          ]
+        }
+      ],
+      createdBy: 'HR',
+      createdAt: '2025-01-01T10:00:00Z',
+      isActive: true
+    },
+    {
+      id: 'GL003',
+      department: 'Sales',
+      subDepartment: 'Enterprise Sales',
+      designation: 'Sales Manager',
+      kras: [
+        {
+          kra: 'Revenue Generation',
+          description: 'Achieve quarterly revenue targets',
+          weightage: 25,
+          target: '$500K quarterly revenue',
+          kpis: [
+            { kpi: 'Quarterly Revenue', target: '$500K' }
+          ]
+        },
+        {
+          kra: 'Client Acquisition',
+          description: 'Onboard new enterprise clients',
+          weightage: 20,
+          target: '5 new enterprise clients per quarter',
+          kpis: [
+            { kpi: 'New Clients', target: '5/quarter' }
+          ]
+        },
+        {
+          kra: 'Pipeline Management',
+          description: 'Maintain healthy sales pipeline',
+          weightage: 15,
+          target: '3x pipeline coverage',
+          kpis: [
+            { kpi: 'Pipeline Coverage', target: '3x' }
+          ]
+        }
+      ],
+      createdBy: 'HR',
+      createdAt: '2025-01-01T10:00:00Z',
+      isActive: true
+    },
+    {
+      id: 'GL004',
+      department: 'HR',
+      subDepartment: 'Talent Acquisition',
+      designation: 'Recruiter',
+      kras: [
+        {
+          kra: 'Hiring Targets',
+          description: 'Meet monthly hiring targets',
+          weightage: 25,
+          target: '10 hires per month',
+          kpis: [
+            { kpi: 'Monthly Hires', target: '10' }
+          ]
+        },
+        {
+          kra: 'Time to Hire',
+          description: 'Reduce time to hire',
+          weightage: 15,
+          target: '<30 days',
+          kpis: [
+            { kpi: 'Average Time to Hire', target: '<30 days' }
+          ]
+        },
+        {
+          kra: 'Quality of Hire',
+          description: 'Ensure high quality hires',
+          weightage: 10,
+          target: '90%+ hiring manager satisfaction',
+          kpis: [
+            { kpi: 'Hiring Manager Satisfaction', target: '90%+' }
+          ]
+        },
+        {
+          kra: 'Candidate Experience',
+          description: 'Maintain excellent candidate experience',
+          weightage: 10,
+          target: '4.5+ candidate rating',
+          kpis: [
+            { kpi: 'Candidate Rating', target: '4.5+/5' }
+          ]
+        }
+      ],
+      createdBy: 'HR',
+      createdAt: '2025-01-01T10:00:00Z',
+      isActive: true
+    }
+  ]
 };
