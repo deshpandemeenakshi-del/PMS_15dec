@@ -10,13 +10,14 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Alert, AlertDescription } from '../components/ui/alert';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { Plus, Edit, Trash2, Send, AlertCircle, CheckCircle, Clock, Upload, FileText, ChevronRight, Lock } from 'lucide-react';
+import { Plus, Edit, Trash2, Send, AlertCircle, CheckCircle, Clock, Upload, FileText, ChevronRight, Lock, Library } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import { toast } from '../hooks/use-toast';
 
 const MyGoals = () => {
-  const { goals, addGoal, updateGoal, submitGoal, currentUser, employees, cycles, reviews, addReview, updateReview, softKPIMaster } = useApp();
+  const { goals, addGoal, updateGoal, submitGoal, currentUser, employees, cycles, reviews, addReview, updateReview, softKPIMaster, goalLibrary } = useApp();
   const [isAddKRAModalOpen, setIsAddKRAModalOpen] = useState(false);
+  const [isGoalLibraryModalOpen, setIsGoalLibraryModalOpen] = useState(false);
   const [editingKRAIndex, setEditingKRAIndex] = useState(null);
   const [kraFormData, setKraFormData] = useState({
     kra: '',
