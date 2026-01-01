@@ -742,7 +742,7 @@ const Reviews = () => {
                           )}
 
                           {/* Reviewer's Rating */}
-                          <div className="ml-8 space-y-3">
+                          <div className="space-y-3">
                             <div>
                               <Label className="text-sm font-medium">
                                 Your Rating <span className="text-red-600">*</span>
