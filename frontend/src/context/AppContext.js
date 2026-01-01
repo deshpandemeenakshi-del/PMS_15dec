@@ -185,6 +185,11 @@ export const AppProvider = ({ children }) => {
     return stored ? JSON.parse(stored) : mockData.softKPIMaster;
   });
 
+  const [goalLibrary, setGoalLibrary] = useState(() => {
+    const stored = localStorage.getItem(STORAGE_KEYS.GOAL_LIBRARY);
+    return stored ? JSON.parse(stored) : mockData.goalLibrary;
+  });
+
   // Persist to localStorage whenever state changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(employees));
