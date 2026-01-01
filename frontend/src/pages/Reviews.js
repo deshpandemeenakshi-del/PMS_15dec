@@ -645,7 +645,7 @@ const Reviews = () => {
                         
                         {!validation.softKPISection.isComplete && (
                           <div className="mt-2">
-                            <strong>Soft KPI Section (40%):</strong>
+                            <strong>Soft KPI Section:</strong>
                             <ul className="list-disc ml-5 mt-1">
                               {validation.softKPISection.issues.map((issue, idx) => (
                                 <li key={idx}>{issue}</li>
