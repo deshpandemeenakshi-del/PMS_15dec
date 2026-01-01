@@ -160,23 +160,23 @@ const Reviews = () => {
       }
     };
 
-    // KRA Section Validation (60% contribution)
+    // KRA Section Validation - Total weightage should be 100%
     const incompleteKRAs = kraRatings.filter(kra => !kra.rating || !kra.achievement || kra.achievement.trim() === '');
     
     if (incompleteKRAs.length > 0) {
       validation.kraSection.issues.push(`${incompleteKRAs.length} KRA(s) not completed`);
     }
 
-    // Check KRA internal weightage (should total to 60%)
+    // Check KRA total weightage (should be 100%)
     const kraWeightageTotal = myGoal.kras.reduce((sum, kra) => sum + (kra.weightage || 0), 0);
-    if (kraWeightageTotal !== 60) {
-      validation.kraSection.issues.push(`KRA weightage is ${kraWeightageTotal}% (should be 60%)`);
+    if (kraWeightageTotal !== 100) {
+      validation.kraSection.issues.push(`KRA weightage is ${kraWeightageTotal}% (should be 100%)`);
     }
 
     // KRA section is complete if no issues
     validation.kraSection.isComplete = validation.kraSection.issues.length === 0;
 
-    // Soft KPI Section Validation (40% contribution)
+    // Soft KPI Section Validation
     const incompleteSoftKPIs = softKPISelfRatings.filter(rating => 
       !rating.rating || !rating.example || rating.example.trim() === '' || rating.example.length < 10
     );
