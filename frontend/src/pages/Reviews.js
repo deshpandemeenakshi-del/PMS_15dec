@@ -459,7 +459,7 @@ const Reviews = () => {
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 gap-3"">
+                          <div className="grid grid-cols-1 gap-3">
                             <div>
                               <Label className="text-sm font-medium">
                                 Your Rating <span className="text-red-600">*</span>
