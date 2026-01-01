@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { 
-  LayoutDashboard, 
+  LayoutDashboard,
+  Home,
   Users, 
   Target, 
   ClipboardCheck, 
