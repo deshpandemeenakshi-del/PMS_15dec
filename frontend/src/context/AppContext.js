@@ -1149,6 +1149,8 @@ export const AppProvider = ({ children }) => {
     getManagerAlignmentScore,
     // Soft KPIs
     softKPIMaster,
+    // Goal Library
+    goalLibrary,
     // Authentication
     isAuthenticated,
     login: (credentials) => {
