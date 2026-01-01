@@ -677,20 +677,6 @@ const Reviews = () => {
                     Submit Self-Assessment
                   </Button>
                 </div>
-
-                {/* Calculation Note */}
-                <div className="text-xs text-gray-600 bg-gray-50 p-3 rounded border">
-                  <strong>Final Score Calculation:</strong>
-                  <p className="mt-1">
-                    Your final score will be calculated as: <strong>(KRA Score × 60%) + (Soft KPI Score × 40%)</strong>
-                  </p>
-                  <p className="mt-1">
-                    • KRA Section contributes 60% to final score (internal weightage: 60%)
-                  </p>
-                  <p>
-                    • Soft KPI Section contributes 40% to final score (internal weightage: 100%)
-                  </p>
-                </div>
               </div>
             </TabsContent>
           </Tabs>
