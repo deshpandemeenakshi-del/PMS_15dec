@@ -35,7 +35,7 @@ const Sidebar = () => {
     { path: '/my-goals', label: 'Goals', icon: Target, module: 'My Goals' },
     { path: '/reviews', label: 'Assessment', icon: ClipboardCheck, module: 'Self Review' },
     { path: '/hr-dashboard', label: 'HR Dashboard', icon: LayoutDashboard, module: 'HR Dashboard' },
-    { path: '/reviewer-dashboard', label: 'Reviewer Dashboard', icon: LayoutDashboard, module: 'Dashboard' },
+    { path: '/reviewer-dashboard', label: 'Reviewer Dashboard', icon: LayoutDashboard, module: 'Reviewer Dashboard' },
     { path: '/employees', label: 'Employees', icon: Users, module: 'Employees' },
     { path: '/cycles', label: 'PMS Cycles', icon: Calendar, module: 'PMS Cycles' },
     { path: '/rating-config', label: 'Rating Config', icon: Settings, module: 'PMS Cycles' },
