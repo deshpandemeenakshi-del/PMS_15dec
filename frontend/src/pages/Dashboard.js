@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { useNavigate } from 'react-router-dom';
-import { AlertCircle, CheckCircle, Clock, TrendingUp } from 'lucide-react';
+import { AlertCircle, CheckCircle, Clock, TrendingUp, Target } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 
 const Dashboard = () => {
