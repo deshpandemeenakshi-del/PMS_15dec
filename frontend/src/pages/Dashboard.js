@@ -218,15 +218,31 @@ const Dashboard = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {goals.slice(0, 5).map(goal => (
+            {/* Filter activities based on role */}
+            {(currentRole === 'Employee' 
+              ? goals.filter(g => g.employeeCode === currentUser.employeeCode)
+              : goals
+            )
+            .slice(0, 5)
+            .map(goal => (
               <div key={goal.id} className="flex items-center justify-between p-3 border-b border-gray-100 last:border-0">
                 <div>
-                  <p className="font-medium text-gray-900">{goal.employeeName}</p>
+                  <p className="font-medium text-gray-900">
+                    {currentRole === 'Employee' ? 'My Goals' : goal.employeeName}
+                  </p>
                   <p className="text-sm text-gray-600">{goal.cycle} - Goal Setting</p>
                 </div>
                 <StatusBadge status={goal.status} />
               </div>
             ))}
+            {/* No activity message */}
+            {currentRole === 'Employee' && 
+             goals.filter(g => g.employeeCode === currentUser.employeeCode).length === 0 && (
+              <div className="text-center py-6 text-gray-500">
+                <p className="text-sm">No recent activity</p>
+                <p className="text-xs mt-1">Start by creating your goals</p>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
