@@ -489,6 +489,15 @@ const MyGoals = () => {
                       </DialogHeader>
                       
                       <div className="space-y-4">
+                        {/* Edit Flexibility Notice */}
+                        <Alert className="border-green-300 bg-green-50">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <AlertDescription className="text-sm text-green-800">
+                            <strong>Full Edit Flexibility:</strong> After auto-fill, you can freely edit targets, weightages, add/remove KRAs or KPIs. 
+                            Auto-filled goals behave exactly like manually created goals.
+                          </AlertDescription>
+                        </Alert>
+
                         {/* User's Current Role Info */}
                         <div className="bg-blue-50 border border-blue-200 rounded p-3">
                           <Label className="text-sm font-semibold text-blue-900 block mb-1">Your Role</Label>
