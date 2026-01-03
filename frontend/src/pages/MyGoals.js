@@ -755,11 +755,26 @@ const MyGoals = () => {
                     <tr key={kraIdx} className={`hover:bg-gray-50 ${currentGoal?.status === 'Approved' ? 'bg-gray-50' : ''}`}>
                       <td className="px-3 py-2 text-gray-600">{kraIdx + 1}</td>
                       <td className="px-3 py-2">
-                        <p className="font-semibold text-gray-900">{kra.kra}</p>
-                        {kra.description && <p className="text-xs text-gray-600 mt-1">{kra.description}</p>}
-                        {kra.status === 'Rejected' && kra.rejectionReason && (
-                          <p className="text-xs text-red-600 mt-1 italic">Rejected: {kra.rejectionReason}</p>
-                        )}
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1">
+                            <p className="font-semibold text-gray-900">{kra.kra}</p>
+                            {kra.description && <p className="text-xs text-gray-600 mt-1">{kra.description}</p>}
+                            {kra.autoFilled && (
+                              <div className="mt-1.5">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-700 border border-purple-300">
+                                  <Library className="h-3 w-3 mr-1" />
+                                  Auto-filled from Goal Library
+                                </span>
+                                {kra.autoFilledFrom && (
+                                  <p className="text-xs text-gray-500 mt-1 italic">Source: {kra.autoFilledFrom}</p>
+                                )}
+                              </div>
+                            )}
+                            {kra.status === 'Rejected' && kra.rejectionReason && (
+                              <p className="text-xs text-red-600 mt-1 italic">Rejected: {kra.rejectionReason}</p>
+                            )}
+                          </div>
+                        </div>
                       </td>
                       <td className="px-3 py-2">
                         {kra.kpis.map((kpi, kpiIdx) => (
