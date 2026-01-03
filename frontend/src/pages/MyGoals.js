@@ -400,25 +400,6 @@ const MyGoals = () => {
 
   return (
     <div className="space-y-3">
-      {/* PMS Stage Timeline - Moved to Top */}
-      <div className="border rounded-lg p-3 bg-white">
-        <div className="flex items-center justify-center gap-2">
-          {stages.map((stage, idx) => {
-            const isActive = stage.id === currentStage;
-            return (
-              <React.Fragment key={stage.id}>
-                <div className={`px-4 py-2 rounded text-sm font-medium ${
-                  isActive ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600'
-                }`}>
-                  {stage.label}
-                </div>
-                {idx < stages.length - 1 && <ChevronRight className="h-4 w-4 text-gray-400" />}
-              </React.Fragment>
-            );
-          })}
-        </div>
-      </div>
-
       {/* Compact Header */}
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-3">
         <div className="flex justify-between items-center">
