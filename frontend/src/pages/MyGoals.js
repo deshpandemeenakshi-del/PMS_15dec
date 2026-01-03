@@ -414,8 +414,8 @@ const MyGoals = () => {
         </div>
       </div>
 
-      {/* Compact Status Row - Removed Role KRAs Weightage card and 60%/60% display */}
-      <div className="grid grid-cols-3 gap-3">
+      {/* Compact Status Row with Reviewers */}
+      <div className="grid grid-cols-4 gap-3">
         <div className="border rounded p-3 bg-white">
           <p className="text-xs text-gray-600 mb-1">KRAs</p>
           <div className="flex items-center justify-between">
@@ -431,15 +431,11 @@ const MyGoals = () => {
           <p className="text-xs text-gray-600 mb-1">Progress</p>
           <p className="text-xl font-bold">{progress}%</p>
         </div>
-      </div>
-
-      {/* Reviewers Row */}
-      <div className="grid grid-cols-1 gap-3">
-        <div className="border rounded p-2 bg-white">
-          <p className="text-xs font-semibold text-gray-700 mb-1.5">Reviewers</p>
-          <div className="flex gap-2 flex-wrap">
+        <div className="border rounded p-3 bg-white">
+          <p className="text-xs text-gray-600 mb-1">Reviewers</p>
+          <div className="flex gap-1 flex-wrap mt-1">
             {reviewers.map((r, idx) => (
-              <div key={idx} className="px-2 py-0.5 bg-gray-100 rounded text-xs">
+              <div key={idx} className="px-1.5 py-0.5 bg-gray-100 rounded text-xs">
                 <span className="font-semibold">{r.role}:</span> {r.name}
               </div>
             ))}
