@@ -318,7 +318,9 @@ const MyGoals = () => {
     const newKRAs = libraryEntry.kras.map(kra => ({
       ...kra,
       id: `KRA${Date.now()}_${Math.random()}`,
-      status: 'Draft'
+      status: 'Draft',
+      autoFilled: true, // Flag to indicate this was auto-filled from Goal Library
+      autoFilledFrom: `${libraryEntry.department} - ${libraryEntry.subDepartment} - ${libraryEntry.designation}` // Source info
     }));
 
     // Add all KRAs from library to current goals
